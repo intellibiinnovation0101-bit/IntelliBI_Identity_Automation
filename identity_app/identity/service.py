@@ -198,6 +198,8 @@ class Service:
             out["r"] = int(not row["reminder"] and t - logoff < 2 * 3600)           # owed; it is shown when the time left reaches `rm` minutes
             out["rm"] = self.s.workday_reminder_minutes
             out["al"] = int(self.card_settings()["alert"])           # whether a person in another tab is alerted (notification, flashing title)
+        if live["emp_id"] in self.s.workday_no_clock_for:             # the Director: no clock, no logoff reminder, no alert (the welcome card is kept)
+            out["clock"], out["r"], out["al"] = 0, 0, 0
         return out
 
     def claim_card(self, app: str, secret: str, sid: str, kind: str) -> Optional[Dict[str, Any]]:

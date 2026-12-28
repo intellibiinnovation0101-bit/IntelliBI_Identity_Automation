@@ -349,3 +349,18 @@ def test_a_punch_in_the_future_is_ignored_and_the_welcome_still_follows_the_sign
     _punches(svc, svc2_punch, emp="IBI-0003", bio="24")
     d = svc.day("sales", SECRETS["sales"], sid_of(svc, "IBI-0003"))       # punched at 08:00, signs in at 13:30 -> day started long ago
     assert d["src"] == "punch" and d["w"] == 1                               # the welcome is owed for a first sign-in, whatever the punch time
+
+
+# ---------------------------------------------------------------- the Director gets no clock, no logoff reminder and no alert
+def test_director_gets_no_clock_reminder_or_alert_but_keeps_the_welcome(env):
+    svc, clock, s = env
+    s.workday_no_clock_for = ["IBI-0001"]
+    d = svc.day("sales", SECRETS["sales"], sid_of(svc, "IBI-0001"))
+    assert d["enabled"] and d["clock"] == 0 and d["r"] == 0 and d["al"] == 0 and d["w"] == 1
+    other = svc.day("sales", SECRETS["sales"], sid_of(svc, "IBI-0002"))
+    assert "clock" not in other and other["r"] == 1                      # everybody else is unchanged
+    sid = sid_of(svc, "IBI-0001")
+    assert svc.claim_card("sales", SECRETS["sales"], sid, "welcome")["card"]          # the welcome is still given
+    clock.t += 9 * HOUR - 60
+    assert svc.claim_card("sales", SECRETS["sales"], sid, "reminder") == {"card": None}   # no reminder even at logoff time
+    assert svc.claim_card("sales", SECRETS["sales"], sid, "alert1")["alert"] == 0

@@ -221,6 +221,22 @@ def test_welcome_card_once_a_day_across_portals_and_tabs(browser, stack):
     ctx.close()
 
 
+def test_director_sees_no_clock(browser, stack):
+    urls, svc = stack
+    svc.s.workday_enabled = True
+    svc.s.workday_no_clock_for = ["IBI-0001"]
+    ctx = browser.new_context(viewport={"width": 1280, "height": 700})
+    page = ctx.new_page()
+    login(page, urls, "director")
+    page.wait_for_url(urls["sales"] + "/")
+    page.locator("nav.ibi-sw").wait_for()
+    page.wait_for_timeout(2500)
+    assert page.locator(".ibi-clock").count() == 0
+    assert page.locator("nav.ibi-sw").count() == 1                       # the application names are still there
+    ctx.close()
+    svc.s.workday_no_clock_for = []                                      # the stack is shared with the other tests
+
+
 def test_reminder_card_five_minutes_before_logoff_logs_off_only_on_the_button(browser, stack):
     urls, svc = stack
     svc.s.workday_welcome_until_hour = 24

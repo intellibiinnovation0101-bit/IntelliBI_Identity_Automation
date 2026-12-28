@@ -113,6 +113,7 @@ def build(tmp: str):
                  clients_path=os.path.join(tmp, "credentials", "clients.json"), cookie_secure=False, master_sync_minutes=0, public_url=urls["id"])
     s.apps = {"sales": AppDef("sales", "SalesIntel", urls["sales"], internal_url=inner["sales"]), "hr": AppDef("hr", "HRIntel", urls["hr"], internal_url=inner["hr"]), "ops": AppDef("ops", "OperationsIntel", urls["ops"], internal_url=inner["ops"]),
               "placement": AppDef("placement", "PlacementIntel", "http://placement.localhost:1", enabled=False)}
+    s.workday_no_clock_for = []                       # the demo and its tests show the clock for the demo Director too
     svc = Service(s, Store(s.db_path))
     svc.sync_master("demo")
     svc.apply_matrix(load_matrix(os.path.join(HERE, "config", "access_matrix.json")), "demo")

@@ -50,6 +50,7 @@ class Settings:
     apps: Dict[str, AppDef] = field(default_factory=dict)
     login_statuses: List[str] = field(default_factory=lambda: ["Active", "Probation", "Notice Period"])
     workday_enabled: bool = True           # the header clock; false removes it in every portal at the next page load
+    workday_no_clock_for: List[str] = field(default_factory=lambda: ["IBI-0001"])   # employee IDs (the Director) who get no clock, no logoff time and no logoff reminder or alert; the welcome card stays
     workday_hours: float = 9.0             # length of the working day counted from the first sign-in of the day
     workday_cards_enabled: bool = True     # the start-of-day welcome and the logoff reminder; false keeps only the clock
     workday_reminder_minutes: int = 5      # how long before the logoff time the reminder appears

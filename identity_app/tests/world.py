@@ -52,6 +52,7 @@ def build(tmp_path, real_time=False):
     s = Settings(festival_calendar_path=str(tmp_path / "no_calendar.json"), db_path=str(tmp_path / "id.db"), hr_db_path=hr, key_path=str(tmp_path / "credentials" / "k.key"),
                  clients_path=str(tmp_path / "credentials" / "clients.json"), cookie_secure=False, master_sync_minutes=0)
     s.apps = default_apps()
+    s.workday_no_clock_for = []                      # the clock tests use the Director's login; the Director exception has its own tests
     s.apps["sales"].url, s.apps["hr"].url, s.apps["ops"].url = "http://sales.test", "http://hr.test", "http://ops.test"
     clock = __import__("time").time if real_time else Clock()
     svc = Service(s, Store(s.db_path), now=clock)
