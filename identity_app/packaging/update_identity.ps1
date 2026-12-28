@@ -1,19 +1,21 @@
 # ===========================================================================
-#  IntelliBI Identity Server - UPDATE on the Office PC  (run via "Update Identity.bat")
-#  Same routine as SalesIntel's Update Server:
-#    1. stop the Identity service completely,
-#    2. git fetch + reset the repository to the latest origin/prod
-#       (the very first time it also turns the unzipped folder into the git repository),
-#    3. install new Python packages only if requirements.txt changed,
-#    4. start the service again and check that it answers.
-#  Never touched (untracked / ignored): config.yaml, credentials\, certs\, data\, logs\, config\sso.json,
-#  config\identity_public.pem - the people, passwords, certificate and SSO settings stay as they are.
-#  If anything fails after the stop, the service is started again. Must run as Administrator.
+#  IntelliBI Identity Server - Office PC deployment  (run via deploy\Identity_Deploy_OfficePC.bat)
+#    1. pre-checks,
+#    2. back up the private files (config.yaml, credentials, certs, data) to C:\IntelliBI_Backups\Identity\<date_time>,
+#    3. stop the Identity service,
+#    4. git fetch + reset to the latest origin/prod (the very first time this also turns the unzipped folder into the repository),
+#    5. install Python packages only if requirements.txt changed,
+#    6. start the service and check that it answers; if it does not, the previous code is put back and started.
+#  Never touched (not in git): config.yaml, credentials\, certs\, data\, logs\, config\sso.json, config\identity_public.pem.
+#  -CheckOnly shows what would change and changes nothing.   Must run as Administrator.
 # ===========================================================================
 param(
     [string]$Branch  = 'prod',
-    [string]$RepoUrl = 'https://github.com/intellibiinnovation0101-bit/IntelliBI_Identity_Automation.git'
+    [string]$RepoUrl = 'https://github.com/intellibiinnovation0101-bit/IntelliBI_Identity_Automation.git',
+    [switch]$CheckOnly,
+    [switch]$check
 )
+if ($check) { $CheckOnly = $true }
 $ErrorActionPreference = 'Continue'
 $env:GIT_ASK_YESNO = 'false'
 $env:GIT_TERMINAL_PROMPT = '0'
@@ -23,6 +25,13 @@ $Repo     = Split-Path $App -Parent                       # ...\IntelliBI_Identi
 $Py       = Join-Path $App '.venv\Scripts\python.exe'
 $Req      = Join-Path $App 'requirements.txt'
 $TaskName = 'IntelliBI Identity Server'
+$BackRoot = 'C:\IntelliBI_Backups\Identity'
+$stampNow = Get-Date -Format 'yyyyMMdd_HHmmss'
+$LogDir   = Join-Path $BackRoot 'logs'
+New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
+$Log      = Join-Path $LogDir "office_$stampNow.log"
+try { Start-Transcript -Path $Log | Out-Null } catch {}
+$t0 = Get-Date
 
 function Is-Admin {
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -68,46 +77,98 @@ function Start-Identity {
     }
     return ''
 }
-function Fail([string]$msg, [bool]$restart) {
+function Finish([string]$state, [string]$detail) {
+    # state: DEPLOYED / ROLLED BACK / ALREADY UP TO DATE / NOT DEPLOYED / CHECK ONLY
+    $secs = [int]((Get-Date) - $t0).TotalSeconds
+    $col = switch ($state) { 'DEPLOYED' { 'Green' } 'ALREADY UP TO DATE' { 'Green' } 'CHECK ONLY' { 'Cyan' } default { 'Red' } }
     Write-Host ""
-    Write-Host "NOT UPDATED: $msg" -ForegroundColor Red
-    if ($restart) { Write-Host "Starting the service again ..."; $b = Start-Identity; if ($b) { Write-Host "Service is running again (old code)." -ForegroundColor Yellow } else { Write-Host "Service did NOT answer - check logs\identity_watchdog.log" -ForegroundColor Red } }
-    exit 1
+    Write-Host ("=" * 78)
+    Write-Host "  $state" -ForegroundColor $col
+    Write-Host "  $detail"
+    Write-Host "  ($secs s - log: $Log)"
+    Write-Host ("=" * 78)
+    try { Stop-Transcript | Out-Null } catch {}
+    if ($state -in @('DEPLOYED','ALREADY UP TO DATE','CHECK ONLY')) { exit 0 } else { exit 1 }
 }
 
-Write-Host "=== IntelliBI Identity - update ===" -ForegroundColor Cyan
-if (-not (Is-Admin)) { Fail "Run as Administrator (right-click the .bat > Run as administrator)." $false }
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail "git is not installed on this PC." $false }
-if (-not (Test-Path $Py)) { Fail "Identity is not installed here ($Py is missing). Run 'Install IntelliBI Identity.bat' first." $false }
+Write-Host ("=" * 78)
+Write-Host "  IntelliBI Identity deployment - Office PC" -ForegroundColor Cyan
+Write-Host ("  {0}" -f (Get-Date -Format 'dd-MMM-yyyy HH:mm:ss'))
+Write-Host ("=" * 78)
 
-Write-Host "[1/4] Stopping the Identity service ..."
-if (-not (Stop-Identity)) { Fail "the service did not stop (port still in use)." $true }
+Write-Host "`n[1/6] Pre-checks"
+if (-not (Is-Admin)) { Finish 'NOT DEPLOYED' "Run as Administrator (the .bat asks for it)." }
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Finish 'NOT DEPLOYED' "git is not installed on this PC." }
+if (-not (Test-Path $Py)) { Finish 'NOT DEPLOYED' "Identity is not installed here ($Py is missing). Run 'Install IntelliBI Identity.bat' first." }
+$isRepo = Test-Path (Join-Path $Repo '.git')
+$r = if ($isRepo) { Git-Run @('rev-parse','HEAD') } else { @{ code = 1; out = '' } }
+$prev = if ($r.code -eq 0) { $r.out.Trim() } else { '' }
+if (-not $isRepo) {
+    Write-Host "      first time: this folder is not a git repository yet (it will become one)"
+    $null = Git-Run @('init'); $null = Git-Run @('remote','add','origin',"`"$RepoUrl`"")
+}
+$r = Git-Run @('fetch','origin');                        if ($r.code -ne 0) { Finish 'NOT DEPLOYED' "git fetch failed (is this PC signed in to GitHub?): $($r.out)" }
+$r = Git-Run @('rev-parse','--verify',"origin/$Branch"); if ($r.code -ne 0) { Finish 'NOT DEPLOYED' "origin/$Branch does not exist yet - run Identity_Deploy_Dell.bat on the Dell first." }
+$new = $r.out.Trim()
+$newLine = (Git-Run @('log','-1','--oneline',"origin/$Branch")).out
+Write-Host "      latest release : $newLine"
+if ($prev) { Write-Host "      installed now  : $((Git-Run @('log','-1','--oneline')).out)" } else { Write-Host "      installed now  : (not under git yet)" }
+if ($prev -and $prev -eq $new) {
+    $dirty = (Git-Run @('status','--porcelain','--untracked-files=no')).out
+    if (-not $dirty) { Finish 'ALREADY UP TO DATE' "This PC already has: $newLine" }
+}
+if ($CheckOnly) {
+    if ($prev) { Write-Host "`n      changes coming:"; (Git-Run @('diff','--stat',"$prev","origin/$Branch")).out -split "`n" | ForEach-Object { Write-Host "        $_" } }
+    Finish 'CHECK ONLY' "Nothing was changed. Would install: $newLine"
+}
 
-Write-Host "[2/4] Getting the latest code ($Branch) ..."
+Write-Host "`n[2/6] Backing up the private files"
+$bk = Join-Path $BackRoot $stampNow
+New-Item -ItemType Directory -Force -Path $bk | Out-Null
+foreach ($n in @('config.yaml','credentials','certs','data','config\sso.json','config\identity_public.pem')) {
+    $src = Join-Path $App $n
+    if (Test-Path $src) {
+        $dst = Join-Path $bk $n
+        New-Item -ItemType Directory -Force -Path (Split-Path $dst -Parent) | Out-Null
+        Copy-Item $src $dst -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+Write-Host "      saved to $bk"
+# keep the newest 10 backups
+Get-ChildItem $BackRoot -Directory | Where-Object { $_.Name -match '^\d{8}_\d{6}$' } | Sort-Object Name -Descending | Select-Object -Skip 10 | ForEach-Object { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+
+Write-Host "`n[3/6] Stopping the Identity service"
+if (-not (Stop-Identity)) { $null = Start-Identity; Finish 'NOT DEPLOYED' "the service did not stop (port still in use); it was started again unchanged." }
+
+Write-Host "`n[4/6] Getting the latest code ($Branch)"
 $reqBefore = if (Test-Path $Req) { (Get-FileHash $Req -Algorithm SHA256).Hash } else { '' }
-if (-not (Test-Path (Join-Path $Repo '.git'))) {
-    Write-Host "      first time: turning this folder into the git repository"
-    $r = Git-Run @('init');                                   if ($r.code -ne 0) { Fail "git init failed: $($r.out)" $true }
-    $r = Git-Run @('remote','add','origin',"`"$RepoUrl`"");  if ($r.code -ne 0) { Fail "git remote add failed: $($r.out)" $true }
+$r = Git-Run @('checkout','-f','-B',$Branch,"origin/$Branch"); $okGit = ($r.code -eq 0)
+if ($okGit) { $r = Git-Run @('reset','--hard',"origin/$Branch"); $okGit = ($r.code -eq 0) }
+if (-not $okGit) {
+    $b = Start-Identity
+    Finish 'NOT DEPLOYED' "git could not update the files: $($r.out). The service was started again ($(if ($b) {'it answers'} else {'it does NOT answer - see logs'}))."
 }
-$r = Git-Run @('fetch','origin');                             if ($r.code -ne 0) { Fail "git fetch failed (is the Office PC signed in to GitHub?): $($r.out)" $true }
-$r = Git-Run @('rev-parse','--verify',"origin/$Branch");      if ($r.code -ne 0) { Fail "origin/$Branch does not exist yet - run push_all.ps1 on the Dell first." $true }
-$r = Git-Run @('checkout','-f','-B',$Branch,"origin/$Branch"); if ($r.code -ne 0) { Fail "git checkout failed: $($r.out)" $true }
-$r = Git-Run @('reset','--hard',"origin/$Branch");            if ($r.code -ne 0) { Fail "git reset failed: $($r.out)" $true }
-$head = (Git-Run @('log','-1','--oneline')).out
-Write-Host "      now at: $head"
+Write-Host "      now at: $newLine"
 
-Write-Host "[3/4] Python packages ..."
+Write-Host "`n[5/6] Python packages"
 $reqAfter = if (Test-Path $Req) { (Get-FileHash $Req -Algorithm SHA256).Hash } else { '' }
-if ($reqAfter -ne $reqBefore) {
-    & $Py -m pip install -r $Req
-    if ($LASTEXITCODE -ne 0) { Fail "pip install failed." $true }
-} else { Write-Host "      unchanged" }
+$pipOk = $true
+if ($reqAfter -ne $reqBefore) { & $Py -m pip install -r $Req; $pipOk = ($LASTEXITCODE -eq 0) } else { Write-Host "      unchanged" }
 
-Write-Host "[4/4] Starting the Identity service ..."
-$b = Start-Identity
-if (-not $b) { Fail "the service did not answer after the update - check logs\identity_watchdog.log and logs\identity_server.err.log" $false }
-Write-Host ""
-Write-Host "UPDATED and running. $head" -ForegroundColor Green
-Write-Host "Health: $b"
-exit 0
+Write-Host "`n[6/6] Starting the Identity service and checking it"
+$b = ''
+if ($pipOk) { $b = Start-Identity }
+if ($b) {
+    Write-Host "      health: $b"
+    Finish 'DEPLOYED' "Identity is running: $newLine"
+}
+# it did not come up: put the previous code back
+if ($prev) {
+    Write-Host "      the service did not answer - putting the previous version back ..." -ForegroundColor Yellow
+    $null = Stop-Identity
+    $null = Git-Run @('reset','--hard',$prev)
+    $b2 = Start-Identity
+    if ($b2) { Finish 'ROLLED BACK' "The new version did not start$(if (-not $pipOk) {' (package install failed)'}), the previous one is running again ($prev). Send me the log." }
+    Finish 'NOT DEPLOYED' "The new version did not start and the previous one did not answer either. Check $App\logs\identity_server.err.log. Backup of your private files: $bk"
+}
+Finish 'NOT DEPLOYED' "The service did not answer after the first-time switch to git. Check $App\logs\identity_server.err.log. Backup of your private files: $bk"

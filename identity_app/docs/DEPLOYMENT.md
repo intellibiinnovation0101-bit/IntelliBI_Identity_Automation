@@ -64,15 +64,19 @@ active record with an `employee_id` in `counsellors.json` gets an OperationsInte
 * **Check the whole set-up in one command:** `python tools/check_setup.py --app sales=<folder> --app hr=<folder> --app ops=<folder>` (read only; OK / WARN / FAIL; a WARN for every application still in shadow mode and for every break-glass switch that is ON).
 * **PlacementIntel and later applications:** `docs/NEW_APPLICATION_STANDARD.md`.
 
-## Updating the Identity service (push and pull, like the other apps)
+## Updating the Identity service (one-click, like the other apps)
 
 The Identity service lives in its own GitHub repository (`IntelliBI_Identity_Automation`, branches dev -> main -> prod).
+Both tools are in the `deploy` folder of the repository.
 
-- **Dell:** from the repo folder run `powershell -ExecutionPolicy Bypass -File .\push_all.ps1 -Message "Identity: what changed"`.
-  It refuses to commit any key, certificate, secret or database, then pushes dev, main and prod.
-- **Office PC:** double-click `identity_app\packaging\Update Identity.bat` (Administrator). It stops the service, pulls `origin/prod`,
-  installs packages only if `requirements.txt` changed, starts the service and checks `/healthz`.
-  `config.yaml`, `credentials\`, `certs\`, `data\`, `logs\`, `config\sso.json` and `config\identity_public.pem` are never touched.
-- **First time on a PC that was installed from the zip:** the folder is not yet a git repository. Stop the service, then
-  `git init`, `git remote add origin <repo url>`, `git fetch origin`, `git checkout -f -B prod origin/prod`, start the service
-  (exact commands were given in the 28-Dec-2026 hand-over).
+- **Dell:** double-click `deploy\Identity_Deploy_Dell.bat`. It checks the repository, refuses to commit any key / certificate / secret / database,
+  runs the Identity tests (not the real-browser ones), shows a summary, asks **Y/N**, then pushes dev, main and prod.
+  Ends with PUBLISHED / NOT PUBLISHED.
+- **Office PC:** double-click `deploy\Identity_Deploy_OfficePC.bat` and click Yes. It backs up `config.yaml`, `credentials\`, `certs\`, `data\`
+  to `C:\IntelliBI_Backups\Identity\<date_time>`, stops the service, pulls `origin/prod`, installs packages only if `requirements.txt` changed,
+  starts the service and checks `/healthz`. If the service does not answer, the previous code is put back automatically.
+  Ends with DEPLOYED / ROLLED BACK / ALREADY UP TO DATE / NOT DEPLOYED. `--check` shows what would change and changes nothing.
+- **First time on a PC installed from the zip:** the folder is not yet a git repository. Stop the service, then
+  `git init`, `git remote add origin <repo url>`, `git fetch origin`, `git checkout -f -B prod origin/prod`, start the service.
+  After that only the .bat is needed.
+- Never touched by an update (not in git): `config.yaml`, `credentials\`, `certs\`, `data\`, `logs\`, `config\sso.json`, `config\identity_public.pem`.
