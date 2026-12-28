@@ -23,6 +23,7 @@ $Link      = Join-Path $Desktop 'IntelliBI Sign-in.url'
 if (-not $CaFile) {
     $CaFile = Join-Path $PSScriptRoot 'intellibi_root_ca.crt'
     if (-not (Test-Path $CaFile)) { $CaFile = Join-Path $PSScriptRoot 'certs\intellibi_root_ca.crt' }
+    if (-not (Test-Path $CaFile)) { $CaFile = Join-Path $PSScriptRoot '..\certs\intellibi_root_ca.crt' }
 }
 
 function Get-RootThumbprint([string]$path) {

@@ -112,8 +112,7 @@ Step "[3/5] Approval"
 Write-Host "      Release: $($staged.Count) changed file(s); tests: $summary"
 $a = Read-Host "      Publish this release to GitHub (dev, main, prod)? (Y/N)"
 if ($a -notmatch '^(y|yes)$') { Git @('reset','-q') | Out-Null; Done $false "You answered N - nothing was committed or published." }
-$msg = Read-Host "      Short description for the release (Enter = 'Identity: update')"
-if (-not $msg) { $msg = 'Identity: update' }
+$msg = "Identity release " + (Get-Date -Format 'yyyy.MM.dd HH:mm')
 
 # ---------------------------------------------------------------- 4. commit
 Step "[4/5] Committing on dev"
