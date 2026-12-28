@@ -1,0 +1,7 @@
+{
+  "_note": "Branch name exactly as written in the HRIntel Employee Master -> [latitude, longitude]. Used only for the day's weather in the welcome and reminder cards. Add a line per branch. People whose branch is blank use _default_branch.",
+  "_default_branch": "Pune – Wakad",
+  "locations": {
+    "Pune – Wakad": [18.5990, 73.7600]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "_note": "Default application per employee ID (approved 23-Dec-2026): where a person lands after sign-in.",
+  "IBI-0001": "sales", "IBI-0002": "ops", "IBI-0004": "sales", "IBI-0005": "sales", "IBI-0008": "sales", "IBI-0009": "sales",
+  "IBI-0006": "hr", "IBI-0007": "hr", "IBI-0010": "hr"
+}

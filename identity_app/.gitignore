@@ -1,0 +1,8 @@
+credentials/*
+!credentials/.gitkeep
+data/
+certs/
+config.yaml
+config/identity_public.pem
+__pycache__/
+.pytest_cache/

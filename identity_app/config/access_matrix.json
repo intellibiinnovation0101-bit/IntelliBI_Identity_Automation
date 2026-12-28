@@ -1,0 +1,13 @@
+{
+  "_note": "Application access by employee ID (approved 23-Dec-2026). The Director changes it later in the access screen; this file only seeds a new database.",
+  "IBI-0001": {"sales": true,  "hr": true,  "ops": true,  "placement": true},
+  "IBI-0002": {"sales": false, "hr": true,  "ops": true,  "placement": false},
+  "IBI-0003": {"sales": false, "hr": false, "ops": false, "placement": false},
+  "IBI-0004": {"sales": true,  "hr": true,  "ops": false, "placement": false},
+  "IBI-0005": {"sales": true,  "hr": true,  "ops": false, "placement": false},
+  "IBI-0006": {"sales": false, "hr": true,  "ops": false, "placement": false},
+  "IBI-0007": {"sales": false, "hr": true,  "ops": false, "placement": false},
+  "IBI-0008": {"sales": true,  "hr": true,  "ops": false, "placement": false},
+  "IBI-0009": {"sales": true,  "hr": true,  "ops": false, "placement": false},
+  "IBI-0010": {"sales": false, "hr": true,  "ops": false, "placement": false}
+}

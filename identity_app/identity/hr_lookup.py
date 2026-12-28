@@ -1,0 +1,95 @@
+"""What the daily messages need from HRIntel's database, read-only and tolerant: a missing table or column simply means no branch / no festival."""
+import re
+import sqlite3
+from typing import Dict, List
+
+
+def _con(path: str):
+    return sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5)
+
+
+def branches(path: str) -> Dict[str, str]:
+    """employee ID -> branch as written in the Employee Master ('' when none)."""
+    try:
+        con = _con(path)
+        try:
+            return {r[0]: (r[1] or "").strip() for r in con.execute("SELECT id, branch FROM employee")}
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+
+
+def festival_names(path: str, iso_date: str) -> List[str]:
+    """Names of the holidays on that date (YYYY-MM-DD) in HR's holiday list, cleaned for use in a greeting."""
+    try:
+        con = _con(path)
+        try:
+            rows = [r[0] for r in con.execute("SELECT name FROM holiday WHERE d=?", (iso_date,))]
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return []
+    return [n for n in (re.sub(r"\s*\(.*?\)", "", r or "").strip() for r in rows) if n]
+
+
+def people(path: str) -> Dict[str, Dict[str, str]]:
+    """employee ID -> name, status, dob and doj exactly as written in the Employee Master ('' when a column or value is missing).
+    The caller keeps only day and month of the birth date; the year of birth is never used."""
+    try:
+        con = _con(path)
+        try:
+            have = {r[1] for r in con.execute("PRAGMA table_info(employee)")}
+            cols = [c for c in ("id", "name", "status", "dob", "doj") if c in have]
+            out = {}
+            for r in con.execute("SELECT %s FROM employee" % ",".join(cols)):
+                row = dict(zip(cols, r))
+                out[row["id"]] = {k: (row.get(k) or "").strip() for k in ("name", "status", "dob", "doj")}
+            return out
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+
+
+def holiday_days(path: str, first: str, last: str) -> Dict[str, List[str]]:
+    """Holiday names from HR's list, by date, for first <= date <= last (YYYY-MM-DD), cleaned for use in a greeting."""
+    try:
+        con = _con(path)
+        try:
+            rows = list(con.execute("SELECT d, name FROM holiday WHERE d>=? AND d<=? ORDER BY d", (first, last)))
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+    out: Dict[str, List[str]] = {}
+    for d, n in rows:
+        n = re.sub(r"\s*\(.*?\)", "", n or "").strip()
+        if n:
+            out.setdefault(d, []).append(n)
+    return out
+
+
+def first_punch(path: str, emp_id: str, iso_date: str) -> str:
+    """The person's first biometric punch on that local date, as 'YYYY-MM-DD HH:MM:SS' ('' when there is none or HRIntel's data cannot be read).
+    The device user id is the Employee Master's `bio`; if no raw punch is there, the processed in-time of attendance_day is used."""
+    try:
+        con = _con(path)
+        try:
+            row = con.execute("SELECT bio FROM employee WHERE id=?", (emp_id,)).fetchone()
+            bio = (row[0] or "").strip() if row else ""
+            if not bio:
+                return ""
+            r = con.execute("SELECT MIN(at) FROM raw_punch WHERE user_id=? AND substr(at,1,10)=?", (bio, iso_date)).fetchone()
+            if r and r[0]:
+                return str(r[0])[:19]
+            r = con.execute("SELECT in_m FROM attendance_day WHERE emp_id=? AND d=? AND in_m IS NOT NULL", (emp_id, iso_date)).fetchone()
+            if r and r[0] is not None:
+                m = int(r[0])
+                return "%s %02d:%02d:00" % (iso_date, m // 60, m % 60)
+            return ""
+        finally:
+            con.close()
+    except (sqlite3.Error, ValueError, TypeError):
+        return ""
+

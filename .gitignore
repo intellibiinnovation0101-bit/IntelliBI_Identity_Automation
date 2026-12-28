@@ -1,0 +1,21 @@
+# IntelliBI Identity Automation - never commit secrets, keys, certificates, data or machine-local folders
+**/credentials/*
+!**/credentials/.gitkeep
+**/certs/
+**/data/
+**/logs/
+**/config.yaml
+**/config/identity_public.pem
+**/config/sso.json
+*.key
+*.secret
+*.pfx
+*.p12
+*.db
+*.db-wal
+*.db-shm
+**/_to_delete/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc

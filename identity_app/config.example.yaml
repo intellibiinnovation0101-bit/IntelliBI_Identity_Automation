@@ -1,0 +1,36 @@
+# IntelliBI Identity: copy to config.yaml. Secrets never go here (they live in credentials/).
+host: 0.0.0.0
+port: 8640
+public_url: https://id.intellibi.internal
+db_path: data/identity.db
+hr_db_path: ../../IntelliBI_HR_Automation/data/hrintel.db   # the Employee Master (read-only)
+cookie_secure: true
+tls_cert: certs/identity.crt          # made with the same internal root CA as the other portals
+tls_key: certs/identity.key
+session_hours: 12
+idle_minutes: 60
+admin_roles: [IBI-0001]               # employee IDs that may open /admin (the Director)
+# Working-hours clock and daily cards (all optional; the values shown are the defaults)
+workday_enabled: true                 # the header clock; false removes it from every portal
+workday_hours: 9                      # length of the working day, counted from the first sign-in of the day
+workday_cards_enabled: true           # the start-of-day welcome and the logoff reminder
+workday_reminder_minutes: 5           # how long before the logoff time the reminder appears
+reminder_alerts_enabled: true         # a notification and a flashing tab title when the person is in another tab; the Director can switch it off
+workday_welcome_until_hour: 17        # a first sign-in after this hour (India time) gets no welcome
+daily_weather_provider: "off"         # off | open-meteo  (Open-Meteo's free service is non-commercial: licence it before turning this on)
+daily_job_hour: 2                     # weather and the day's two messages per person are made once, after this hour
+apps:
+  sales:     {name: SalesIntel,      url: "https://crm.intellibi.internal"}
+  hr:        {name: HRIntel,         url: "https://hr.intellibi.internal"}
+  ops:       {name: OperationsIntel, url: "https://ops.intellibi.internal"}
+  placement: {name: PlacementIntel,  url: "https://placement.intellibi.internal", enabled: false}
+wishes_enabled: true                  # birthday and work-anniversary wishes; false switches only these off
+festivals_enabled: true               # festival wishes (the day itself; for holidays also the last working day before)
+remembrance_enabled: true             # the short "On this day" line for leaders and scientists
+occasion_kits_enabled: true      # each festival and remembrance day has its own symbol, colours, sound and wording (config/occasion_kits.json); false returns to the shared festival look
+festival_weekend_lookahead: true       # a non-holiday festival that falls on a Saturday or Sunday is wished on the Friday before ("on Sunday")
+celebration_enabled: true             # confetti, balloons or fireworks on birthday, anniversary and festival welcome cards (Director can change it on the Daily cards page)
+celebration_sound_enabled: false      # the celebration sound; off until the Director switches it on
+celebration_sound_level: normal       # soft | normal | lively
+festival_calendar_path: config/festival_calendar.json    # HR's yearly list of festivals that are not holidays
+wish_belated_days: 14                 # a missed birthday or anniversary is wished at the next sign-in, for up to this many days

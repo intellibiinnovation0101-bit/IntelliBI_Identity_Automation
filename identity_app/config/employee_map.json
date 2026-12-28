@@ -1,0 +1,8 @@
+{
+  "_note": "Which employee ID each existing login / counsellors.json entry belongs to (approved 23-Dec-2026). Matching is by name, never by e-mail.",
+  "counsellors_json_ids": {"C001": "IBI-0004", "C003": "IBI-0005", "C004": "IBI-0008", "C005": "IBI-0009", "IA001": "IBI-0001", "OPS001": "IBI-0002"},
+  "login_names": {
+    "intellibi director": "IBI-0001", "neha tambole": "IBI-0002", "harish rathod": "IBI-0004", "arshkhan pathan": "IBI-0005", "arsh": "IBI-0005",
+    "rajneesh pandey": "IBI-0008", "sales intellibi": "IBI-0008", "saurabh devikar": "IBI-0009"
+  }
+}

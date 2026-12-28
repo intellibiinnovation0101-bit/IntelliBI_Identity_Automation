@@ -1,0 +1,4691 @@
+{
+ "_note": "HR can edit this file. One entry per occasion: the symbol (ic, see occasion_icons.json), the five colours (pal: gradient start, gradient end, accent, heading colour, soft background), the border pattern (mot), the falling pieces (pt), the sound (snd), the tone (celebrate, gentle or quiet) and the wording pools (H headings, W wishes, D suggestions). match lists words that identify the occasion in a festival name; keys lists remembrance-table keys. regional=1 means the full celebration is for the branches listed under featured; everyone else sees the gentle form. Restart is not needed: the file is re-read when it changes.",
+ "version": 1,
+ "featured": {
+  "pune": [
+   "ganesh",
+   "gudi"
+  ],
+  "mumbai": [
+   "ganesh",
+   "gudi"
+  ],
+  "nagpur": [
+   "ganesh",
+   "gudi"
+  ],
+  "nashik": [
+   "ganesh",
+   "gudi"
+  ],
+  "maharashtra": [
+   "ganesh",
+   "gudi"
+  ],
+  "kerala": [
+   "onam"
+  ],
+  "kochi": [
+   "onam"
+  ],
+  "cochin": [
+   "onam"
+  ],
+  "trivandrum": [
+   "onam"
+  ],
+  "thiruvananthapuram": [
+   "onam"
+  ],
+  "kozhikode": [
+   "onam"
+  ],
+  "thrissur": [
+   "onam"
+  ],
+  "odisha": [
+   "rathyatra"
+  ],
+  "bhubaneswar": [
+   "rathyatra"
+  ],
+  "puri": [
+   "rathyatra"
+  ],
+  "cuttack": [
+   "rathyatra"
+  ],
+  "punjab": [
+   "baisakhi"
+  ],
+  "chandigarh": [
+   "baisakhi"
+  ],
+  "ludhiana": [
+   "baisakhi"
+  ],
+  "amritsar": [
+   "baisakhi"
+  ],
+  "jalandhar": [
+   "baisakhi"
+  ]
+ },
+ "kits": {
+  "newyear": {
+   "name": "New Year's Day",
+   "match": [
+    "new year"
+   ],
+   "keys": [],
+   "cat": "National",
+   "tone": "celebrate",
+   "ic": "newyear",
+   "pal": [
+    "#0b1f4d",
+    "#2d4fa8",
+    "#f2c14e",
+    "#7a4e00",
+    "#f1f4ff"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#f2c14e",
+    "#ffffff"
+   ],
+   "pt": {
+    "c": 10,
+    "rain": 4,
+    "fw": 3,
+    "st": 4,
+    "pal": [
+     "#f2c14e",
+     "#fa2378",
+     "#ffffff",
+     "#4a91e3"
+    ]
+   },
+   "snd": "fire",
+   "H": [
+    "Happy New Year, {n}!",
+    "A fresh page, {n}"
+   ],
+   "W": [
+    "Wishing you good health, steady growth and plenty of small joys this year.",
+    "May this year bring you the learning and the luck you have earned.",
+    "Here is to new goals, kind colleagues and a year that surprises you pleasantly."
+   ],
+   "D": [
+    "Write down one goal for the first quarter.",
+    "Thank one person who helped you last year.",
+    "Pick one small habit to start this week."
+   ],
+   "MT": "Why it matters",
+   "mean": "The first day of the year is a good moment to thank the people who helped last year, and to set one small goal.",
+   "mono": "",
+   "regional": 0,
+   "prio": 2
+  },
+  "republic": {
+   "name": "Republic Day",
+   "match": [
+    "republic day"
+   ],
+   "keys": [],
+   "cat": "National",
+   "tone": "celebrate",
+   "ic": "republic",
+   "pal": [
+    "#fff0d4",
+    "#f2c98a",
+    "#07234a",
+    "#0b5a1f",
+    "#fffaf0"
+   ],
+   "dk": 0,
+   "mot": [
+    "stripe",
+    "#ff9933",
+    "#138808"
+   ],
+   "pt": {
+    "c": 8,
+    "rain": 3,
+    "fw": 2,
+    "st": 3,
+    "pal": [
+     "#FF9933",
+     "#ffffff",
+     "#138808",
+     "#000080"
+    ]
+   },
+   "snd": "march",
+   "H": [
+    "Happy Republic Day, {n}!",
+    "Jai Hind, {n}"
+   ],
+   "W": [
+    "Proud of what we build together, and of the country that lets us build it.",
+    "May the spirit of the Constitution guide our work and conduct today.",
+    "Wishing you and your family a proud and peaceful Republic Day."
+   ],
+   "D": [
+    "Read one line of the Preamble today.",
+    "Say Jai Hind to a colleague.",
+    "Take a moment for the people who guard the country."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "On 26 January 1950 the Constitution of India came into force, promising justice, liberty, equality and fraternity to every citizen.",
+   "mono": "",
+   "regional": 0,
+   "prio": 2
+  },
+  "independence": {
+   "name": "Independence Day",
+   "match": [
+    "independence day"
+   ],
+   "keys": [],
+   "cat": "National",
+   "tone": "celebrate",
+   "ic": "independence",
+   "pal": [
+    "#cfe8ff",
+    "#ffd9b0",
+    "#07234a",
+    "#0b5a1f",
+    "#f4faff"
+   ],
+   "dk": 0,
+   "mot": [
+    "bunt",
+    "#ff9933",
+    "#138808"
+   ],
+   "pt": {
+    "c": 8,
+    "rain": 4,
+    "fw": 2,
+    "st": 3,
+    "pal": [
+     "#FF9933",
+     "#ffffff",
+     "#138808",
+     "#000080"
+    ]
+   },
+   "snd": "march",
+   "H": [
+    "Happy Independence Day, {n}!",
+    "Jai Hind, {n}"
+   ],
+   "W": [
+    "Freedom is a responsibility, and we carry it best by doing honest work.",
+    "Wishing you a bright day, full of pride and good company.",
+    "May we keep building the India those freedom fighters dreamed of."
+   ],
+   "D": [
+    "Share one thing you are proud of about India.",
+    "Wear a touch of the tricolour today.",
+    "Thank someone who serves the community."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "India became independent on 15 August 1947, after a long struggle led by millions of ordinary people.",
+   "mono": "",
+   "regional": 0,
+   "prio": 2
+  },
+  "gandhi": {
+   "name": "Gandhi Jayanti",
+   "match": [
+    "gandhi jayanti",
+    "gandhi"
+   ],
+   "keys": [],
+   "cat": "National",
+   "tone": "gentle",
+   "ic": "gandhi",
+   "pal": [
+    "#f6f1e4",
+    "#d9cdb0",
+    "#6b4a2b",
+    "#5a3d20",
+    "#faf7ef"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#8a5a2b",
+    "#c9b88e"
+   ],
+   "pt": {
+    "petal": 6,
+    "pal": [
+     "#ffffff",
+     "#f3e9d2",
+     "#e8dcc0"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "A day of peace, {n}",
+    "Gandhi Jayanti, {n}"
+   ],
+   "W": [
+    "May truth and kindness guide your day, as they guided him.",
+    "A calm word is stronger than a loud one. Wishing you a peaceful day.",
+    "Honest work and a gentle voice go a long way today."
+   ],
+   "D": [
+    "Speak softly in every conversation today.",
+    "Do one small thing for someone without being asked.",
+    "Spend two quiet minutes with your thoughts."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Mahatma Gandhi was born on 2 October 1869. The day is also the International Day of Non-Violence.",
+   "mono": "",
+   "regional": 0,
+   "prio": 2
+  },
+  "maharashtra": {
+   "name": "Maharashtra Day and Labour Day",
+   "match": [
+    "maharashtra day",
+    "labour day",
+    "may day",
+    "maharashtra"
+   ],
+   "keys": [],
+   "cat": "National",
+   "tone": "celebrate",
+   "ic": "maharashtra",
+   "pal": [
+    "#ffe9c2",
+    "#ffb347",
+    "#c24a00",
+    "#8f3500",
+    "#fff6e6"
+   ],
+   "dk": 0,
+   "mot": [
+    "bunt",
+    "#ff7a00",
+    "#138808"
+   ],
+   "pt": {
+    "c": 10,
+    "rain": 4,
+    "st": 3,
+    "pal": [
+     "#ff7a00",
+     "#138808",
+     "#ffffff",
+     "#f2a900"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Maharashtra Din chya hardik shubhechha, {n}!",
+    "Happy Maharashtra Day, {n}!"
+   ],
+   "W": [
+    "Proud of the land of saints, forts and hard work.",
+    "A happy Maharashtra Day, and a happy Labour Day to every hand that builds.",
+    "Jai Maharashtra! May the day bring you rest and good food."
+   ],
+   "D": [
+    "Share a favourite Maharashtrian dish with the team.",
+    "Thank someone whose work usually goes unseen.",
+    "Speak a little Marathi with a colleague today."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Maharashtra state was formed on 1 May 1960. The same day is Labour Day, honouring everyone who works with their hands and minds.",
+   "mono": "",
+   "regional": 0,
+   "prio": 2
+  },
+  "christmas": {
+   "name": "Christmas",
+   "match": [
+    "christmas",
+    "xmas"
+   ],
+   "keys": [],
+   "cat": "National",
+   "tone": "celebrate",
+   "ic": "christmas",
+   "pal": [
+    "#d6f0da",
+    "#f6b3b3",
+    "#b3202b",
+    "#8f1620",
+    "#fff1f1"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "pt": {
+    "c": 5,
+    "rain": 2,
+    "snow": 10,
+    "st": 3,
+    "pal": [
+     "#b3202b",
+     "#1f8a4c",
+     "#f2a900",
+     "#ffffff"
+    ]
+   },
+   "snd": "jingle",
+   "H": [
+    "Merry Christmas, {n}!",
+    "Season's greetings, {n}"
+   ],
+   "W": [
+    "Wishing you warmth, good food and the company of people you love.",
+    "May your day be calm and bright, and your heart full.",
+    "Merry Christmas to you and your family, from all of us."
+   ],
+   "D": [
+    "Send a kind note to someone who is far from home.",
+    "Share something sweet with a colleague.",
+    "Put your phone away for one good meal."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Christmas celebrates the birth of Jesus Christ and is a season of giving, family and goodwill.",
+   "mono": "",
+   "regional": 0,
+   "prio": 2
+  },
+  "women": {
+   "name": "International Women's Day",
+   "match": [
+    "women's day",
+    "womens day",
+    "women"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "women",
+   "pal": [
+    "#e6d6ff",
+    "#c9a7ff",
+    "#6a1fc2",
+    "#52179a",
+    "#f6efff"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#ffffff",
+    "#c9a7ff"
+   ],
+   "pt": {
+    "c": 8,
+    "petal": 8,
+    "st": 3,
+    "pal": [
+     "#6a1fc2",
+     "#f2c14e",
+     "#fa2378",
+     "#c9a7ff"
+    ]
+   },
+   "snd": "party",
+   "H": [
+    "Happy International Women's Day, {n}!",
+    "Celebrating the women of IntelliBI"
+   ],
+   "W": [
+    "Thank you to the women of our team for the ideas, effort and care that make us stronger.",
+    "Today we celebrate the women of IntelliBI, and the many who came before them.",
+    "May every woman at work be heard, respected and fairly rewarded."
+   ],
+   "D": [
+    "Thank a woman who has helped you at work.",
+    "Share one thing you learnt from a woman mentor.",
+    "Give credit where it is due, out loud."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "International Women's Day on 8 March recognises women's achievements and calls for equal opportunity everywhere.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "valentine": {
+   "name": "Valentine's Day",
+   "match": [
+    "valentine's day",
+    "valentines day",
+    "valentine"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "valentine",
+   "pal": [
+    "#ffd6e0",
+    "#ff9eb8",
+    "#d81b4a",
+    "#a8123a",
+    "#fff0f3"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffffff",
+    "#ffc2d1"
+   ],
+   "pt": {
+    "heart": 8,
+    "rain": 3,
+    "st": 2,
+    "pal": [
+     "#d81b4a",
+     "#fa2378",
+     "#f7a1b0",
+     "#f2a900"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "Happy Valentine's Day, {n}!",
+    "Spread a little love, {n}"
+   ],
+   "W": [
+    "Wishing you a day full of warmth and kind words.",
+    "May someone make you smile today, and may you return it.",
+    "A little appreciation goes a long way."
+   ],
+   "D": [
+    "Tell a colleague one thing you appreciate about them.",
+    "Call a family member just to say hello.",
+    "Do one small kind thing today."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Valentine's Day is a day to show care. It is not only for couples: friends, family and colleagues count too.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "mother": {
+   "name": "Mother's Day",
+   "match": [
+    "mother's day",
+    "mothers day"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "mother",
+   "pal": [
+    "#ffe0ea",
+    "#ffb7c9",
+    "#d6336c",
+    "#a51c4f",
+    "#fff3f7"
+   ],
+   "dk": 0,
+   "mot": [
+    "leaf",
+    "#ffffff",
+    "#ffc6da"
+   ],
+   "pt": {
+    "petal": 10,
+    "heart": 3,
+    "pal": [
+     "#ff5f93",
+     "#ff8fb3",
+     "#ffd1e0",
+     "#f2a900"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "Happy Mother's Day, {n}!",
+    "Warm wishes, {n}"
+   ],
+   "W": [
+    "Wishing every mother, and everyone who mothers, a day of rest and love.",
+    "A thought for the person who first believed in you.",
+    "Thank you to the mothers of our team. You do two jobs well."
+   ],
+   "D": [
+    "Call your mother, or the person who raised you.",
+    "Write a two-line thank-you note.",
+    "Help with one chore at home today."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Mother's Day honours mothers, and everyone who has cared for us like one.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "father": {
+   "name": "Father's Day",
+   "match": [
+    "father's day",
+    "fathers day"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "father",
+   "pal": [
+    "#d6e8ff",
+    "#9cc4f0",
+    "#0346b8",
+    "#07408a",
+    "#eef5ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#ffffff",
+    "#6bb8ff"
+   ],
+   "pt": {
+    "c": 6,
+    "rain": 2,
+    "st": 3,
+    "pal": [
+     "#0346b8",
+     "#4a91e3",
+     "#f2a900",
+     "#ffffff"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "Happy Father's Day, {n}!",
+    "A day for fathers, {n}"
+   ],
+   "W": [
+    "Wishing the fathers of our team a relaxed and happy day.",
+    "To everyone guided by a father or a father figure: be thankful today.",
+    "Thank you to the dads who juggle work and home so well."
+   ],
+   "D": [
+    "Call your father or a father figure.",
+    "Ask him for one story from his youth.",
+    "Say thank you for something small he did."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Father's Day honours fathers, grandfathers and father figures for their quiet support.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "friendship": {
+   "name": "Friendship Day",
+   "match": [
+    "friendship day"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "friendship",
+   "pal": [
+    "#fff0b8",
+    "#ffb7d5",
+    "#fa2378",
+    "#a8124f",
+    "#fff8f0"
+   ],
+   "dk": 0,
+   "mot": [
+    "bunt",
+    "#fa2378",
+    "#2d7ff0"
+   ],
+   "pt": {
+    "c": 12,
+    "rain": 4,
+    "bal": 3,
+    "st": 3,
+    "pal": [
+     "#fa2378",
+     "#035fff",
+     "#f45e1e",
+     "#0085a6",
+     "#391387",
+     "#f2a900"
+    ]
+   },
+   "snd": "party",
+   "H": [
+    "Happy Friendship Day, {n}!",
+    "Cheers to friends, {n}"
+   ],
+   "W": [
+    "Good friends make hard days lighter. Thank you for being one.",
+    "Wishing you a day with plenty of laughter.",
+    "Our team works better because we like each other."
+   ],
+   "D": [
+    "Message an old friend you have not spoken to.",
+    "Have lunch with a teammate today.",
+    "Tie a band, or just give a high five."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Friendship Day celebrates the people who stand by us. Friendship bands are tied as a sign of that bond.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "teachers": {
+   "name": "Teachers' Day",
+   "match": [
+    "teachers' day",
+    "teacher's day",
+    "teachers day"
+   ],
+   "keys": [
+    "teachers",
+    "radhakrishnan"
+   ],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "teachers",
+   "pal": [
+    "#d6f0e0",
+    "#8fd0b0",
+    "#1c6b4a",
+    "#14523a",
+    "#eefaf3"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffffff",
+    "#a8e0c0"
+   ],
+   "pt": {
+    "c": 4,
+    "st": 8,
+    "pal": [
+     "#f2c14e",
+     "#ffffff",
+     "#3aa05b",
+     "#4a91e3"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Teachers' Day, {n}!",
+    "Thank you, teachers, {n}"
+   ],
+   "W": [
+    "To everyone who has taught us something, a sincere thank you.",
+    "We all learn from each other. Today we say thanks to our teachers.",
+    "Our counsellors guide learners every day. Thank you for that."
+   ],
+   "D": [
+    "Write to one teacher who shaped you.",
+    "Teach a colleague a small trick you know.",
+    "Say thanks to a mentor today."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Teachers' Day on 5 September marks the birth of Dr. Sarvepalli Radhakrishnan, a teacher who became President of India.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "engineers": {
+   "name": "Engineers' Day",
+   "match": [
+    "engineers' day",
+    "engineer's day",
+    "engineers day"
+   ],
+   "keys": [
+    "engineers",
+    "visvesvaraya"
+   ],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "engineers",
+   "pal": [
+    "#d3e3ff",
+    "#84b3ff",
+    "#0346b8",
+    "#07408a",
+    "#eef4ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "grid",
+    "#ffffff",
+    "#4a91e3"
+   ],
+   "pt": {
+    "c": 8,
+    "st": 6,
+    "pal": [
+     "#035fff",
+     "#f45e1e",
+     "#ffffff",
+     "#4a91e3"
+    ]
+   },
+   "snd": "party",
+   "H": [
+    "Happy Engineers' Day, {n}!",
+    "Builders' day, {n}"
+   ],
+   "W": [
+    "Thank you to everyone who builds, fixes and improves things around us.",
+    "May your problems be small and your solutions elegant.",
+    "Wishing you a day when every system works the first time."
+   ],
+   "D": [
+    "Fix one small annoyance today.",
+    "Document something you built.",
+    "Thank the person who keeps our systems running."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Engineers' Day on 15 September honours Sir M. Visvesvaraya, who built dams, drainage and cities that still serve us.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "children": {
+   "name": "Children's Day",
+   "match": [
+    "children's day",
+    "childrens day",
+    "bal diwas"
+   ],
+   "keys": [
+    "children"
+   ],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "children",
+   "pal": [
+    "#d8f0ff",
+    "#ffe27a",
+    "#fa2378",
+    "#a8124f",
+    "#fffaf0"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffffff",
+    "#ff9ec4"
+   ],
+   "pt": {
+    "bub": 10,
+    "bal": 5,
+    "c": 6,
+    "pal": [
+     "#fa2378",
+     "#035fff",
+     "#f45e1e",
+     "#0085a6",
+     "#391387",
+     "#f2a900"
+    ]
+   },
+   "snd": "party",
+   "H": [
+    "Happy Children's Day, {n}!",
+    "Stay curious, {n}"
+   ],
+   "W": [
+    "Wishing you a day with a little play in it.",
+    "May we all keep the curiosity we had as children.",
+    "A happy day to you, and to all the children in your life."
+   ],
+   "D": [
+    "Ask a child one big question today.",
+    "Do something playful, even for five minutes.",
+    "Share a childhood memory with a colleague."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Children's Day on 14 November honours Pandit Jawaharlal Nehru, who was fond of children, and reminds us that every child needs care and good schooling.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "men": {
+   "name": "International Men's Day",
+   "match": [
+    "men's day",
+    "mens day"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "celebrate",
+   "ic": "men",
+   "pal": [
+    "#dbe9ff",
+    "#a6c6f2",
+    "#0b5fc5",
+    "#0a4fa3",
+    "#eef5ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "wave",
+    "#ffffff",
+    "#7fa8e0"
+   ],
+   "pt": {
+    "c": 4,
+    "st": 4,
+    "pal": [
+     "#0b5fc5",
+     "#4a91e3",
+     "#ffffff"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "Happy International Men's Day, {n}!",
+    "Thank you, {n}"
+   ],
+   "W": [
+    "Wishing a good day to every man on the team, and to those who support them.",
+    "Strength includes asking for help. Take care of yourself today.",
+    "Thank you to the men of our team who set a good example."
+   ],
+   "D": [
+    "Check in with a friend who has been quiet.",
+    "Book the health check you keep postponing.",
+    "Say a good word about a colleague."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "International Men's Day on 19 November highlights men's health, positive role models and equality.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "environment": {
+   "name": "World Environment Day",
+   "match": [
+    "environment day",
+    "environment"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "gentle",
+   "ic": "environment",
+   "pal": [
+    "#d9f2dc",
+    "#8fd89f",
+    "#1f7a3c",
+    "#155c2d",
+    "#effaf1"
+   ],
+   "dk": 0,
+   "mot": [
+    "leaf",
+    "#ffffff",
+    "#7bc98a"
+   ],
+   "pt": {
+    "leaf": 14,
+    "pal": [
+     "#2f8a4a",
+     "#4ab86e",
+     "#9ad48a",
+     "#f2c14e"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy World Environment Day, {n}!",
+    "Go green today, {n}"
+   ],
+   "W": [
+    "One small green habit, repeated, is worth more than a big speech.",
+    "May we leave the world a little greener than we found it.",
+    "Thank you for every sheet of paper and unit of power you save."
+   ],
+   "D": [
+    "Carry your own bottle today.",
+    "Plant a seed or water a plant.",
+    "Print nothing today."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "World Environment Day on 5 June is led by the United Nations and asks us to protect nature and the climate.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "yoga": {
+   "name": "International Yoga Day",
+   "match": [
+    "yoga day",
+    "yoga"
+   ],
+   "keys": [],
+   "cat": "Awareness day",
+   "tone": "gentle",
+   "ic": "yoga",
+   "pal": [
+    "#ffe9b8",
+    "#d3b6ff",
+    "#5b2bb5",
+    "#4a1f98",
+    "#f6f0ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "rays",
+    "#ffd27a",
+    "#ffffff"
+   ],
+   "pt": {
+    "petal": 8,
+    "fly": 5,
+    "pal": [
+     "#c9a7ff",
+     "#ffd27a",
+     "#ffffff"
+    ]
+   },
+   "snd": "bowl",
+   "H": [
+    "Happy Yoga Day, {n}!",
+    "Breathe, {n}"
+   ],
+   "W": [
+    "A few slow breaths can change a whole morning.",
+    "Wishing you a body that moves easily and a mind that rests.",
+    "Strength, balance and calm: a good start to the day."
+   ],
+   "D": [
+    "Stretch your shoulders for two minutes.",
+    "Take five slow breaths before your first call.",
+    "Stand up and walk once every hour."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "International Yoga Day is on 21 June. India proposed it and the United Nations adopted it in 2014.",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "gurupurnima": {
+   "name": "Guru Purnima",
+   "match": [
+    "guru purnima",
+    "vyasa purnima"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "gurupurnima",
+   "pal": [
+    "#1b1f5e",
+    "#4b4fb0",
+    "#ffe27a",
+    "#7a4e00",
+    "#f4f2ff"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#ffe27a",
+    "#ffffff"
+   ],
+   "pt": {
+    "fly": 10,
+    "st": 6,
+    "pal": [
+     "#fff4c2",
+     "#ffe27a",
+     "#ffffff"
+    ]
+   },
+   "snd": "bell",
+   "H": [
+    "Happy Guru Purnima, {n}!",
+    "Thank you, teachers, {n}"
+   ],
+   "W": [
+    "Gratitude is the best gift for a teacher. Wishing you a bright full moon.",
+    "May the guidance you received come back to you through those you guide.",
+    "Wishing you a peaceful Guru Purnima."
+   ],
+   "D": [
+    "Thank a mentor, in person if you can.",
+    "Guide a new joiner today.",
+    "Sit quietly for a minute."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Guru Purnima falls on the full moon of Ashadha. It is a day to thank the teachers and mentors who showed us the way.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "akshaya": {
+   "name": "Akshaya Tritiya",
+   "match": [
+    "akshaya tritiya",
+    "akshaya",
+    "akha teej"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "akshaya",
+   "pal": [
+    "#fff0b8",
+    "#f2c14e",
+    "#8a5a00",
+    "#6b4300",
+    "#fff9e6"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#ffffff",
+    "#e7b43c"
+   ],
+   "pt": {
+    "coin": 12,
+    "st": 6,
+    "fw": 1,
+    "pal": [
+     "#f2c14e",
+     "#e7b43c",
+     "#fff0a8",
+     "#d99a1a"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Akshaya Tritiya, {n}!",
+    "A day of good beginnings, {n}"
+   ],
+   "W": [
+    "May your effort and good fortune never run low.",
+    "Wishing you lasting health, wealth and happiness.",
+    "A good beginning today, and a good result later."
+   ],
+   "D": [
+    "Begin something you have been putting off.",
+    "Learn one new skill today.",
+    "Share a gift of food with someone."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Akshaya means never-diminishing. People begin new ventures and buy gold on this day, hoping for lasting prosperity.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "buddha": {
+   "name": "Buddha Purnima",
+   "match": [
+    "buddha purnima",
+    "buddha jayanti",
+    "vesak",
+    "vaisakha purnima"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "buddha",
+   "pal": [
+    "#fff3d0",
+    "#ffc77a",
+    "#c98d12",
+    "#8a5a00",
+    "#fffaf0"
+   ],
+   "dk": 0,
+   "mot": [
+    "rays",
+    "#fff3c4",
+    "#ffffff"
+   ],
+   "pt": {
+    "petal": 12,
+    "fly": 4,
+    "pal": [
+     "#ffc6da",
+     "#ffffff",
+     "#ffd27a"
+    ]
+   },
+   "snd": "bell",
+   "H": [
+    "Happy Buddha Purnima, {n}!",
+    "Peace be with you, {n}"
+   ],
+   "W": [
+    "May compassion guide your words today.",
+    "Wishing you a calm mind and a kind heart.",
+    "Peace begins with a gentle thought. Wishing you a quiet day."
+   ],
+   "D": [
+    "Listen without interrupting.",
+    "Say a kind word to a stranger.",
+    "Sit in silence for two minutes."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Buddha Purnima marks the birth, enlightenment and passing of Gautama Buddha, and speaks of compassion and peace.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "shivratri": {
+   "name": "Maha Shivratri",
+   "match": [
+    "shivratri",
+    "shivaratri"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "shivratri",
+   "pal": [
+    "#1c1b4e",
+    "#5a4fb0",
+    "#e8ecff",
+    "#3a3a8a",
+    "#f1f0ff"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#9aa9ff"
+   ],
+   "pt": {
+    "fly": 12,
+    "st": 6,
+    "pal": [
+     "#cfd6ff",
+     "#ffffff",
+     "#6ad08a"
+    ]
+   },
+   "snd": "bell",
+   "H": [
+    "Happy Maha Shivratri, {n}!",
+    "Har Har Mahadev, {n}"
+   ],
+   "W": [
+    "Wishing you strength, calm and devotion on this holy night.",
+    "May the night bring you peace and a clear mind.",
+    "Wishing you and your family a blessed Maha Shivratri."
+   ],
+   "D": [
+    "Take a quiet moment of prayer or reflection.",
+    "Keep the evening unhurried.",
+    "Offer a kind word to someone who is fasting."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Maha Shivratri is the great night of Lord Shiva, observed with prayer, fasting and a night of wakefulness.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "sankranti": {
+   "name": "Makar Sankranti and Pongal",
+   "match": [
+    "sankranti",
+    "pongal",
+    "makar",
+    "uttarayan",
+    "lohri",
+    "bhogi"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "sankranti",
+   "pal": [
+    "#cfe6ff",
+    "#ffd27a",
+    "#e05a00",
+    "#a84300",
+    "#fff7e8"
+   ],
+   "dk": 0,
+   "mot": [
+    "wave",
+    "#ffffff",
+    "#a8d0ff"
+   ],
+   "pt": {
+    "c": 6,
+    "kite": 6,
+    "rain": 3,
+    "st": 2,
+    "pal": [
+     "#e05a00",
+     "#035fff",
+     "#fa2378",
+     "#f2a900"
+    ]
+   },
+   "snd": "party",
+   "H": [
+    "Happy Makar Sankranti and Pongal, {n}!",
+    "Til gul ghya, god god bola, {n}!"
+   ],
+   "W": [
+    "Let us exchange sweetness and speak sweetly.",
+    "May your kites fly high and your plans rise with them.",
+    "Wishing you a harvest of good news."
+   ],
+   "D": [
+    "Share a til-gul laddoo with a colleague.",
+    "Fly a kite, or just look up.",
+    "Be generous with praise today."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Sankranti marks the sun's move into Makar (Capricorn) and the harvest season, with kites, sesame sweets and the Pongal feast.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "vasant": {
+   "name": "Vasant Panchami",
+   "match": [
+    "vasant panchami",
+    "basant panchami",
+    "saraswati puja"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "vasant",
+   "pal": [
+    "#fff4a8",
+    "#ffd24d",
+    "#c98d12",
+    "#8a5a00",
+    "#fffbe6"
+   ],
+   "dk": 0,
+   "mot": [
+    "leaf",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "petal": 14,
+    "st": 2,
+    "pal": [
+     "#ffd24d",
+     "#ffe27a",
+     "#f2a900",
+     "#ffffff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Vasant Panchami, {n}!",
+    "Spring is here, {n}"
+   ],
+   "W": [
+    "May knowledge and kindness grow together for you.",
+    "Wishing you a bright, creative spring.",
+    "May your mind be as fresh as a spring morning."
+   ],
+   "D": [
+    "Wear something yellow.",
+    "Open a book, or a course, today.",
+    "Teach someone a small thing."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Vasant Panchami welcomes spring and honours Goddess Saraswati, the giver of knowledge. Many people wear yellow today.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "holi": {
+   "name": "Holi and Dhulivandan",
+   "match": [
+    "holi",
+    "dhulivandan",
+    "dhuleti",
+    "holika",
+    "dol purnima"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "holi",
+   "pal": [
+    "#ffd3ec",
+    "#a9c8ff",
+    "#c0178a",
+    "#8e0f66",
+    "#fdf1fb"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#fa2378",
+    "#2d7ff0"
+   ],
+   "pt": {
+    "c": 9,
+    "pw": 6,
+    "rain": 2,
+    "pal": [
+     "#fa2378",
+     "#035fff",
+     "#f45e1e",
+     "#0085a6",
+     "#391387",
+     "#f2a900"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Happy Holi, {n}!",
+    "Holi hai, {n}!"
+   ],
+   "W": [
+    "May your life be as colourful as the day.",
+    "Wishing you joy, laughter and a little bit of colour.",
+    "Forgive an old quarrel today, and start fresh."
+   ],
+   "D": [
+    "Play safe with skin-friendly colours.",
+    "Make up with someone, or just smile.",
+    "Share gujiya with the team."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Holi celebrates the victory of good over evil and the arrival of spring. People play with colours and forgive old quarrels.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "gudi": {
+   "name": "Gudi Padwa and Ugadi",
+   "match": [
+    "gudi padwa",
+    "ugadi",
+    "yugadi"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "gudi",
+   "pal": [
+    "#fff0a0",
+    "#ffcb3d",
+    "#b34a00",
+    "#8a3500",
+    "#fff9e0"
+   ],
+   "dk": 0,
+   "mot": [
+    "bunt",
+    "#e0301e",
+    "#ffd24d"
+   ],
+   "pt": {
+    "c": 8,
+    "rain": 3,
+    "mari": 8,
+    "st": 3,
+    "pal": [
+     "#ffd24d",
+     "#e0301e",
+     "#ff9933",
+     "#3aa05b"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Gudi Padwa chya hardik shubhechha, {n}!",
+    "Happy Ugadi, {n}!"
+   ],
+   "W": [
+    "Wishing you a new year of victories.",
+    "May the new year taste mostly sweet.",
+    "Happy new year to you and your family."
+   ],
+   "D": [
+    "Share neem and jaggery, or any sweet.",
+    "Set one goal for the new year.",
+    "Wear something traditional."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Gudi Padwa and Ugadi mark the new year in Maharashtra and the Deccan. A gudi is raised, and neem with jaggery is shared for life's bitter and sweet.",
+   "mono": "",
+   "regional": 1,
+   "prio": 1
+  },
+  "ramnavami": {
+   "name": "Ram Navami",
+   "match": [
+    "ram navami",
+    "ramnavami"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "ramnavami",
+   "pal": [
+    "#ffd8a8",
+    "#ff8c42",
+    "#d9480f",
+    "#9c3a07",
+    "#fff7ec"
+   ],
+   "dk": 0,
+   "mot": [
+    "rays",
+    "#fff3c4",
+    "#ffffff"
+   ],
+   "pt": {
+    "mari": 10,
+    "st": 4,
+    "fly": 3,
+    "pal": [
+     "#ff9933",
+     "#ffd24d",
+     "#ffffff"
+    ]
+   },
+   "snd": "bell",
+   "H": [
+    "Happy Ram Navami, {n}!",
+    "Jai Shri Ram, {n}"
+   ],
+   "W": [
+    "May honesty and courage guide your day.",
+    "Wishing you peace and devotion.",
+    "Keep your word today, as he did."
+   ],
+   "D": [
+    "Keep one promise you made.",
+    "Offer a quiet prayer.",
+    "Help someone without being asked."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Ram Navami celebrates the birth of Lord Rama, remembered for keeping his word and for living by dharma.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "mahavir": {
+   "name": "Mahavir Jayanti",
+   "match": [
+    "mahavir",
+    "mahavira"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "mahavir",
+   "pal": [
+    "#fff6e8",
+    "#ffd9b3",
+    "#d4380d",
+    "#a82a08",
+    "#fffaf3"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffffff",
+    "#ffd9b3"
+   ],
+   "pt": {
+    "petal": 8,
+    "pal": [
+     "#ffffff",
+     "#ffe08a",
+     "#ffb3a0"
+    ]
+   },
+   "snd": "bell",
+   "H": [
+    "Happy Mahavir Jayanti, {n}!",
+    "Ahimsa paramo dharma, {n}"
+   ],
+   "W": [
+    "May non-violence guide your words as well as your deeds.",
+    "Wishing you a calm and truthful day.",
+    "Live and let live. Wishing you a peaceful day."
+   ],
+   "D": [
+    "Choose a gentle word.",
+    "Waste nothing today.",
+    "Be kind to a living creature."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Mahavir Jayanti marks the birth of Lord Mahavira, the 24th Jain Tirthankar, who taught non-violence and truth.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "baisakhi": {
+   "name": "Baisakhi",
+   "match": [
+    "baisakhi",
+    "vaisakhi"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "baisakhi",
+   "pal": [
+    "#fff2a8",
+    "#9ed36a",
+    "#4a7c12",
+    "#35590d",
+    "#f7fbe9"
+   ],
+   "dk": 0,
+   "mot": [
+    "wave",
+    "#e0b030",
+    "#9ed36a"
+   ],
+   "pt": {
+    "c": 8,
+    "rain": 3,
+    "mari": 6,
+    "st": 3,
+    "pal": [
+     "#f2c14e",
+     "#9ed36a",
+     "#e0301e",
+     "#ffffff"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Happy Baisakhi, {n}!",
+    "Vaisakhi diyan vadhaiyan, {n}"
+   ],
+   "W": [
+    "May your fields, and your plans, be golden.",
+    "Wishing you a bumper harvest of happiness.",
+    "Eat well, dance a little, share generously."
+   ],
+   "D": [
+    "Share a meal with someone today.",
+    "Dance for one song.",
+    "Appreciate the work of farmers."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Baisakhi marks the wheat harvest in Punjab and the founding of the Khalsa in 1699. It is a time for bhangra and langar.",
+   "mono": "",
+   "regional": 1,
+   "prio": 1
+  },
+  "rathyatra": {
+   "name": "Rath Yatra",
+   "match": [
+    "rath yatra",
+    "ratha yatra"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "rathyatra",
+   "pal": [
+    "#ffd9d0",
+    "#ff9a8a",
+    "#c92a1a",
+    "#8f1d11",
+    "#fff1ee"
+   ],
+   "dk": 0,
+   "mot": [
+    "bunt",
+    "#e0301e",
+    "#ffd24d"
+   ],
+   "pt": {
+    "mari": 8,
+    "petal": 6,
+    "st": 3,
+    "c": 4,
+    "pal": [
+     "#e0301e",
+     "#ffd24d",
+     "#ffffff"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Happy Rath Yatra, {n}!",
+    "Jai Jagannath, {n}"
+   ],
+   "W": [
+    "May the journey ahead be smooth and joyful.",
+    "Wishing you a blessed Rath Yatra.",
+    "Everyone pulls together on this day. May it be so at work too."
+   ],
+   "D": [
+    "Pull together on one team task.",
+    "Say a kind word.",
+    "Share prasad, or any sweet."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Rath Yatra is the annual chariot festival of Lord Jagannath in Puri, when devotees pull the great chariots through the streets.",
+   "mono": "",
+   "regional": 1,
+   "prio": 1
+  },
+  "janmashtami": {
+   "name": "Janmashtami",
+   "match": [
+    "janmashtami",
+    "gokulashtami",
+    "krishna jayanti"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "janmashtami",
+   "pal": [
+    "#cfeff2",
+    "#7ad0c8",
+    "#0b7a8a",
+    "#085a66",
+    "#eefafb"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#1d4ed8",
+    "#0b9a8a"
+   ],
+   "pt": {
+    "petal": 10,
+    "fly": 4,
+    "st": 3,
+    "pal": [
+     "#1d4ed8",
+     "#0b9a8a",
+     "#ffd24d",
+     "#ffffff"
+    ]
+   },
+   "snd": "flute",
+   "H": [
+    "Happy Janmashtami, {n}!",
+    "Radhe Radhe, {n}"
+   ],
+   "W": [
+    "Wishing you joy, music and a lot of butter.",
+    "May you play your part with wisdom, as the Gita teaches.",
+    "Wishing you a blessed Janmashtami."
+   ],
+   "D": [
+    "Do your work well and let go of worry.",
+    "Share something sweet.",
+    "Hum a favourite song."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Janmashtami celebrates the birth of Lord Krishna, with songs, midnight prayers and the breaking of the dahi handi.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "ganesh": {
+   "name": "Ganesh Chaturthi",
+   "match": [
+    "ganesh",
+    "ganpati",
+    "vinayaka"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "ganesh",
+   "pal": [
+    "#ffe1d6",
+    "#ff8d6b",
+    "#d1371a",
+    "#9c2710",
+    "#fff2ee"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#ffffff",
+    "#ffb08a"
+   ],
+   "pt": {
+    "c": 8,
+    "mari": 10,
+    "st": 3,
+    "pal": [
+     "#e0301e",
+     "#ffd24d",
+     "#ff7a00",
+     "#ffffff"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Ganpati Bappa Morya, {n}!",
+    "Happy Ganesh Chaturthi, {n}!"
+   ],
+   "W": [
+    "May every obstacle in your path become small.",
+    "Wishing you wisdom and a prosperous year ahead.",
+    "Mangal murti morya! Wishing you a joyful festival."
+   ],
+   "D": [
+    "Take on one task you have been avoiding.",
+    "Share a modak.",
+    "Visit a mandal, or visit someone's home."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Ganesh Chaturthi welcomes Lord Ganesha, the remover of obstacles, with modaks, music and processions across Maharashtra.",
+   "mono": "",
+   "regional": 1,
+   "prio": 1
+  },
+  "onam": {
+   "name": "Onam",
+   "match": [
+    "onam",
+    "thiruvonam"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "onam",
+   "pal": [
+    "#fffbd0",
+    "#ffd27a",
+    "#c24a00",
+    "#8f3500",
+    "#fffdf0"
+   ],
+   "dk": 0,
+   "mot": [
+    "leaf",
+    "#3aa05b",
+    "#ffd24d"
+   ],
+   "pt": {
+    "petal": 14,
+    "mari": 6,
+    "st": 2,
+    "pal": [
+     "#ff8a00",
+     "#ffd24d",
+     "#e0301e",
+     "#ffffff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Onam, {n}!",
+    "Onashamsakal, {n}!"
+   ],
+   "W": [
+    "May your home be filled with flowers and your plate with good food.",
+    "Wishing you a joyful ten days of Onam.",
+    "Wishing you equality and plenty, as in Mahabali's time."
+   ],
+   "D": [
+    "Make a small flower pattern at your desk.",
+    "Share a sweet payasam.",
+    "Call a friend from Kerala."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Onam is Kerala's harvest festival, welcoming King Mahabali with flower carpets (pookalam), boat races and the feast, the Onasadya.",
+   "mono": "",
+   "regional": 1,
+   "prio": 1
+  },
+  "navratri": {
+   "name": "Navratri begins",
+   "match": [
+    "navratri",
+    "navaratri",
+    "durga puja",
+    "durga pooja"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "navratri",
+   "pal": [
+    "#ffd3ec",
+    "#ffb347",
+    "#c0178a",
+    "#8e0f66",
+    "#fff0f8"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#fa2378",
+    "#ffd24d"
+   ],
+   "pt": {
+    "c": 10,
+    "st": 6,
+    "rain": 4,
+    "pal": [
+     "#fa2378",
+     "#ffd24d",
+     "#2db36b",
+     "#2d7ff0",
+     "#7a3fd0",
+     "#ff7a00"
+    ]
+   },
+   "snd": "click",
+   "H": [
+    "Happy Navratri, {n}!",
+    "Shubh Navratri, {n}!"
+   ],
+   "W": [
+    "May the nine nights bring you energy and courage.",
+    "Wishing you joy in every colour of the nine days.",
+    "Dance a little, pray a little. Wishing you a lovely Navratri."
+   ],
+   "D": [
+    "Wear the colour of the day.",
+    "Try a step of garba.",
+    "Pick one good habit for nine days."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Navratri is nine nights of worship of Goddess Durga, with fasting, garba and dandiya in many states.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "dussehra": {
+   "name": "Dussehra",
+   "match": [
+    "dussehra",
+    "dasara",
+    "dasehra",
+    "vijayadashami"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "dussehra",
+   "pal": [
+    "#ffd0a0",
+    "#ff7a3d",
+    "#b34a00",
+    "#8a3500",
+    "#fff4e6"
+   ],
+   "dk": 0,
+   "mot": [
+    "rays",
+    "#fff0c0",
+    "#ffffff"
+   ],
+   "pt": {
+    "c": 6,
+    "fw": 2,
+    "mari": 8,
+    "coin": 5,
+    "st": 3,
+    "pal": [
+     "#f2c14e",
+     "#ff7a00",
+     "#e0301e",
+     "#ffffff"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Happy Dussehra, {n}!",
+    "Vijayadashami chya shubhechha, {n}!"
+   ],
+   "W": [
+    "May good always win in your work and life.",
+    "Sone ghya, sonyasarkhe raha. Take gold and stay golden.",
+    "Wishing you victory over whatever holds you back."
+   ],
+   "D": [
+    "Give a colleague an apta leaf, or a kind word.",
+    "Start a new task.",
+    "Drop one bad habit."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Dussehra celebrates the victory of good over evil. In Maharashtra people exchange apta leaves as a symbol of gold.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "diwali": {
+   "name": "Diwali / Lakshmi Pujan",
+   "match": [
+    "diwali",
+    "deepavali",
+    "lakshmi pujan",
+    "lakshmi puja"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "diwali",
+   "pal": [
+    "#3b1a78",
+    "#ff8a2a",
+    "#ffd24d",
+    "#7a3300",
+    "#fff3e0"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#ffd24d",
+    "#ffffff"
+   ],
+   "pt": {
+    "lan": 8,
+    "fw": 3,
+    "st": 6,
+    "pal": [
+     "#ffd24d",
+     "#ff9f43",
+     "#fa2378",
+     "#ffffff"
+    ]
+   },
+   "snd": "fire",
+   "H": [
+    "Shubh Deepavali, {n}!",
+    "Happy Diwali, {n}!"
+   ],
+   "W": [
+    "May your home be bright and your heart brighter.",
+    "Wishing you and your family health, wealth and happiness.",
+    "May a thousand lamps light your way."
+   ],
+   "D": [
+    "Light a diya, or switch on a string light.",
+    "Visit a neighbour with sweets.",
+    "Clear your desk, a fresh start for the year."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Diwali, the festival of lights, celebrates light over darkness. Homes are lit with diyas, and Lakshmi Pujan invites prosperity.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "padwa": {
+   "name": "Diwali Padwa and Govardhan Puja",
+   "match": [
+    "diwali padwa",
+    "govardhan",
+    "annakut",
+    "bali pratipada",
+    "padwa"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "padwa",
+   "pal": [
+    "#e8f3d0",
+    "#f2c98a",
+    "#8a5a2b",
+    "#6b4423",
+    "#fbf6e8"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffffff",
+    "#e0b46b"
+   ],
+   "pt": {
+    "mari": 10,
+    "coin": 4,
+    "st": 4,
+    "pal": [
+     "#ffd24d",
+     "#ff9f43",
+     "#fa2378",
+     "#ffffff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Diwali Padwa, {n}!",
+    "Govardhan Puja greetings, {n}"
+   ],
+   "W": [
+    "Wishing you and your family a prosperous new year.",
+    "Wishing you a sweet start to the new year.",
+    "May the new year bring you good fortune."
+   ],
+   "D": [
+    "Make a plan for the new year.",
+    "Share a meal with a neighbour.",
+    "Thank someone who feeds others."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Diwali Padwa is the first day of the new year in the Vikram era. Govardhan Puja remembers Krishna lifting the hill, with a mountain of food offered as annakut.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "bhaidooj": {
+   "name": "Bhai Dooj",
+   "match": [
+    "bhai dooj",
+    "bhau beej",
+    "bhai bij"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "bhaidooj",
+   "pal": [
+    "#ffe3ec",
+    "#ffc27a",
+    "#c92a52",
+    "#9c1c3c",
+    "#fff3f6"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#ffffff",
+    "#ffc27a"
+   ],
+   "pt": {
+    "petal": 8,
+    "heart": 4,
+    "mari": 4,
+    "pal": [
+     "#fa2378",
+     "#ffd24d",
+     "#e0301e"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "Happy Bhai Dooj, {n}!",
+    "Bhau Beej chya shubhechha, {n}"
+   ],
+   "W": [
+    "May the bond stay strong, however far apart you are.",
+    "Wishing you a sweet and happy Bhai Dooj.",
+    "Wishing you the best of siblings, born or chosen."
+   ],
+   "D": [
+    "Call your brother or sister.",
+    "Send a small gift or note.",
+    "Share a laddoo."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Bhai Dooj, or Bhau Beej, celebrates the bond of brothers and sisters. Sisters apply a tilak and pray for their brothers' long life.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "rakhi": {
+   "name": "Raksha Bandhan",
+   "match": [
+    "raksha bandhan",
+    "rakhi"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "rakhi",
+   "pal": [
+    "#ffe2c8",
+    "#ff8f7a",
+    "#c4161c",
+    "#8f1015",
+    "#fff3ee"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffd24d",
+    "#ffffff"
+   ],
+   "pt": {
+    "heart": 8,
+    "c": 6,
+    "rain": 3,
+    "pal": [
+     "#e0301e",
+     "#ffd24d",
+     "#fa2378"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "Happy Raksha Bandhan, {n}!",
+    "Rakhi greetings, {n}"
+   ],
+   "W": [
+    "May you always have someone to tie the thread for you.",
+    "Wishing you a day of sweets, gifts and old stories.",
+    "Wishing you a happy Raksha Bandhan."
+   ],
+   "D": [
+    "Tie a rakhi, or call the sibling you cannot reach.",
+    "Share a sweet.",
+    "Thank someone who watches your back."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Raksha Bandhan celebrates the bond of protection between siblings, with a rakhi tied on the wrist and a promise to stand by each other.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "gurunanak": {
+   "name": "Guru Nanak Jayanti",
+   "match": [
+    "guru nanak",
+    "gurpurab",
+    "prakash purab"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "gurunanak",
+   "pal": [
+    "#d6e4ff",
+    "#ffd54a",
+    "#1d4ed8",
+    "#173ea8",
+    "#f0f5ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "rays",
+    "#fff3b0",
+    "#ffffff"
+   ],
+   "pt": {
+    "fly": 8,
+    "st": 5,
+    "petal": 5,
+    "pal": [
+     "#ffd54a",
+     "#1d4ed8",
+     "#ffffff"
+    ]
+   },
+   "snd": "bell",
+   "H": [
+    "Gurpurab diyan vadhaiyan, {n}!",
+    "Happy Guru Nanak Jayanti, {n}"
+   ],
+   "W": [
+    "Naam japo, kirat karo, vand chhako: pray, work honestly, share.",
+    "May his teaching of service guide your day.",
+    "Wishing you peace and prosperity."
+   ],
+   "D": [
+    "Share your food.",
+    "Work honestly and help one person.",
+    "Serve someone with a smile."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Guru Nanak Jayanti marks the birth of Guru Nanak Dev Ji, who taught one God, honest work, sharing and service.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "goodfriday": {
+   "name": "Good Friday",
+   "match": [
+    "good friday"
+   ],
+   "keys": [],
+   "cat": "Solemn",
+   "tone": "quiet",
+   "ic": "goodfriday",
+   "pal": [
+    "#2c2340",
+    "#5b4b86",
+    "#e9e1ff",
+    "#4b3a78",
+    "#f4f1fb"
+   ],
+   "dk": 1,
+   "mot": [
+    "glow",
+    "#b9a8e8",
+    "#ffffff"
+   ],
+   "pt": {},
+   "snd": "",
+   "H": [
+    "A quiet Good Friday, {n}",
+    "Good Friday, {n}"
+   ],
+   "W": [
+    "Wishing you a calm and reflective day.",
+    "Our thoughts are with those who observe the day.",
+    "May you find peace and rest."
+   ],
+   "D": [
+    "Take a moment of quiet.",
+    "Be gentle with the people around you.",
+    "Keep today unhurried."
+   ],
+   "MT": "About today",
+   "mean": "Good Friday remembers the crucifixion of Jesus Christ. For Christians it is a day of reflection, prayer and sacrifice.",
+   "mono": "",
+   "regional": 0,
+   "prio": 0
+  },
+  "easter": {
+   "name": "Easter",
+   "match": [
+    "easter"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "easter",
+   "pal": [
+    "#e8f7ee",
+    "#ffe0ea",
+    "#7a5ad8",
+    "#5b3fb5",
+    "#fbf7ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "dots",
+    "#ffffff",
+    "#ffd1e0"
+   ],
+   "pt": {
+    "c": 8,
+    "rain": 3,
+    "petal": 6,
+    "pal": [
+     "#ffb3c8",
+     "#b9a2ee",
+     "#7ad0b0",
+     "#ffe27a"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Easter, {n}!",
+    "Easter blessings, {n}"
+   ],
+   "W": [
+    "Wishing you new hope and a gentle spring.",
+    "May the day be full of joy and good food.",
+    "Happy Easter to you and your family."
+   ],
+   "D": [
+    "Share a sweet treat.",
+    "Begin something new.",
+    "Spend time with family."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Easter celebrates the resurrection of Jesus Christ, a message of hope and new life.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "eidfitr": {
+   "name": "Eid-ul-Fitr",
+   "match": [
+    "eid-ul-fitr",
+    "eid ul fitr",
+    "eid al-fitr",
+    "id-ul-fitr",
+    "ramzan-id",
+    "ramzan",
+    "ramadan"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "celebrate",
+   "ic": "eidfitr",
+   "pal": [
+    "#0e4d3a",
+    "#2f9e7a",
+    "#f2c14e",
+    "#075239",
+    "#eaf7f2"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#f2c14e",
+    "#ffffff"
+   ],
+   "pt": {
+    "fw": 2,
+    "lan": 6,
+    "st": 6,
+    "pal": [
+     "#f2c14e",
+     "#ffffff",
+     "#7fcfb0"
+    ]
+   },
+   "snd": "fire",
+   "H": [
+    "Eid Mubarak, {n}!",
+    "Eid-ul-Fitr greetings, {n}"
+   ],
+   "W": [
+    "May Allah accept your prayers and bless your home.",
+    "Wishing you joy, health and sweet sewaiyan.",
+    "Eid Mubarak to you and your family."
+   ],
+   "D": [
+    "Share sheer khurma or sewaiyan.",
+    "Give to someone in need.",
+    "Embrace a friend."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Eid-ul-Fitr ends the month of Ramzan, a month of fasting and prayer, with a day of thanks, sweets and giving.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "bakrid": {
+   "name": "Bakri Eid (Eid-ul-Adha)",
+   "match": [
+    "bakri",
+    "eid-ul-adha",
+    "eid ul adha",
+    "eid al-adha",
+    "id-ul-adha",
+    "id-ul-zuha",
+    "bakrid"
+   ],
+   "keys": [],
+   "cat": "Festival",
+   "tone": "gentle",
+   "ic": "bakrid",
+   "pal": [
+    "#d6f0ee",
+    "#7fd0c4",
+    "#0d6a5a",
+    "#08493e",
+    "#effaf8"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#ffffff",
+    "#7fd0c4"
+   ],
+   "pt": {
+    "st": 8,
+    "fly": 6,
+    "pal": [
+     "#ffffff",
+     "#7fd0c4",
+     "#f2c14e"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Eid Mubarak, {n}!",
+    "Eid-ul-Adha greetings, {n}"
+   ],
+   "W": [
+    "Wishing you a blessed Eid-ul-Adha.",
+    "May the day bring peace and sharing.",
+    "Wishing you and your family a joyful day."
+   ],
+   "D": [
+    "Share a meal.",
+    "Give to charity.",
+    "Visit a friend or relative."
+   ],
+   "MT": "Why we celebrate",
+   "mean": "Eid-ul-Adha remembers Prophet Ibrahim's willingness to sacrifice, and is a day of prayer, charity and sharing food.",
+   "mono": "",
+   "regional": 0,
+   "prio": 1
+  },
+  "muharram": {
+   "name": "Muharram",
+   "match": [
+    "muharram",
+    "ashura"
+   ],
+   "keys": [],
+   "cat": "Solemn",
+   "tone": "quiet",
+   "ic": "muharram",
+   "pal": [
+    "#233a36",
+    "#4a6f66",
+    "#cfe7de",
+    "#2f4f48",
+    "#f1f6f4"
+   ],
+   "dk": 1,
+   "mot": [
+    "glow",
+    "#9fcfc0",
+    "#ffffff"
+   ],
+   "pt": {},
+   "snd": "",
+   "H": [
+    "A quiet Muharram, {n}",
+    "Muharram, {n}"
+   ],
+   "W": [
+    "Wishing you peace and calm.",
+    "Our thoughts are with those who observe the day.",
+    "May the new Hijri year bring peace."
+   ],
+   "D": [
+    "Keep the day quiet and gentle.",
+    "Be considerate of colleagues who are observing.",
+    "Take a moment of reflection."
+   ],
+   "MT": "About today",
+   "mean": "Muharram is the first month of the Islamic year. Its tenth day, Ashura, is observed with remembrance and reflection, especially by Shia Muslims.",
+   "mono": "",
+   "regional": 0,
+   "prio": 0
+  },
+  "shivaji": {
+   "name": "Chhatrapati Shivaji Maharaj Jayanti",
+   "match": [
+    "shivaji"
+   ],
+   "keys": [
+    "shivaji"
+   ],
+   "cat": "Remembrance",
+   "tone": "gentle",
+   "ic": "shivaji",
+   "pal": [
+    "#ffd29a",
+    "#e8590c",
+    "#a83a00",
+    "#7a2a00",
+    "#fff4e6"
+   ],
+   "dk": 0,
+   "mot": [
+    "bunt",
+    "#ff7a00",
+    "#ffd24d"
+   ],
+   "pt": {
+    "petal": 10,
+    "st": 3,
+    "pal": [
+     "#ff7a00",
+     "#ffd24d",
+     "#ffffff"
+    ]
+   },
+   "snd": "dhol",
+   "H": [
+    "Jai Bhavani, Jai Shivaji, {n}!",
+    "Shiv Jayanti, {n}"
+   ],
+   "W": [
+    "Let his courage and fairness guide our work.",
+    "Wishing you a proud Shiv Jayanti.",
+    "Careful planning and care for his people: a good model for any team."
+   ],
+   "D": [
+    "Show courage in one decision today.",
+    "Treat everyone fairly.",
+    "Learn one fact about his forts."
+   ],
+   "MT": "Remembering",
+   "mean": "Chhatrapati Shivaji Maharaj founded the Maratha empire, and is remembered for courage, fair rule and respect for people of every faith.",
+   "mono": "",
+   "regional": 0,
+   "prio": 3
+  },
+  "ambedkar": {
+   "name": "Dr. B. R. Ambedkar Jayanti",
+   "match": [
+    "ambedkar jayanti",
+    "ambedkar"
+   ],
+   "keys": [
+    "ambedkar"
+   ],
+   "cat": "Remembrance",
+   "tone": "gentle",
+   "ic": "ambedkar",
+   "pal": [
+    "#cfe3ff",
+    "#6fa3ee",
+    "#0b5fc5",
+    "#07408a",
+    "#eef4ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "diam",
+    "#ffffff",
+    "#6fa3ee"
+   ],
+   "pt": {
+    "petal": 6,
+    "st": 3,
+    "pal": [
+     "#0b5fc5",
+     "#4a91e3",
+     "#ffffff"
+    ]
+   },
+   "snd": "soft",
+   "H": [
+    "Jai Bhim, {n}",
+    "Ambedkar Jayanti, {n}"
+   ],
+   "W": [
+    "Educate, agitate, organise: a motto still worth following.",
+    "Let us respect every colleague equally today.",
+    "Wishing you a thoughtful Ambedkar Jayanti."
+   ],
+   "D": [
+    "Read a page of the Constitution.",
+    "Support someone's learning.",
+    "Treat every person as an equal."
+   ],
+   "MT": "Remembering",
+   "mean": "Dr. B. R. Ambedkar chaired the Drafting Committee of the Constitution of India and championed equality and education.",
+   "mono": "",
+   "regional": 0,
+   "prio": 3
+  },
+  "mahaparinirvan": {
+   "name": "Mahaparinirvan Diwas",
+   "match": [
+    "mahaparinirvan"
+   ],
+   "keys": [
+    "mahaparinirvan"
+   ],
+   "cat": "Solemn",
+   "tone": "quiet",
+   "ic": "mahaparinirvan",
+   "pal": [
+    "#17284d",
+    "#3a5a9a",
+    "#dce8ff",
+    "#2a4a8a",
+    "#f1f5ff"
+   ],
+   "dk": 1,
+   "mot": [
+    "glow",
+    "#8fb4ff",
+    "#ffffff"
+   ],
+   "pt": {},
+   "snd": "",
+   "H": [
+    "Remembering Dr. Ambedkar, {n}",
+    "Mahaparinirvan Diwas, {n}"
+   ],
+   "W": [
+    "A quiet moment of respect for a life given to equality.",
+    "Wishing you a calm and thoughtful day.",
+    "Let his work guide how we treat each other today."
+   ],
+   "D": [
+    "Pause for a minute of respect.",
+    "Read one line he wrote.",
+    "Be fair in every decision today."
+   ],
+   "MT": "Remembering",
+   "mean": "6 December remembers the passing of Dr. B. R. Ambedkar in 1956. Many pay their respects at Chaityabhoomi in Mumbai.",
+   "mono": "",
+   "regional": 0,
+   "prio": 0
+  },
+  "martyrs": {
+   "name": "Martyrs' Day and Shaheed Diwas",
+   "match": [
+    "martyrs' day",
+    "martyrs day",
+    "shaheed"
+   ],
+   "keys": [
+    "martyrs",
+    "shaheed"
+   ],
+   "cat": "Solemn",
+   "tone": "quiet",
+   "ic": "martyrs",
+   "pal": [
+    "#3a1020",
+    "#7a2a3a",
+    "#ffd0d0",
+    "#5a1a2a",
+    "#fff1f1"
+   ],
+   "dk": 1,
+   "mot": [
+    "glow",
+    "#ff9aa8",
+    "#ffffff"
+   ],
+   "pt": {},
+   "snd": "",
+   "H": [
+    "Remembering, {n}",
+    "Shaheed Diwas, {n}"
+   ],
+   "W": [
+    "A quiet moment for those who gave everything for the country.",
+    "Their courage is the reason we can work in freedom today.",
+    "Wishing you a calm and thoughtful day."
+   ],
+   "D": [
+    "Stand for one minute in silence.",
+    "Thank someone who serves the country.",
+    "Do your work honestly today."
+   ],
+   "MT": "Remembering",
+   "mean": "Shaheed Diwas on 23 March remembers Bhagat Singh, Rajguru and Sukhdev. Martyrs' Day on 30 January remembers Mahatma Gandhi and everyone who gave their life for the country.",
+   "mono": "",
+   "regional": 0,
+   "prio": 0
+  },
+  "kalam": {
+   "name": "Dr. A. P. J. Abdul Kalam",
+   "match": [],
+   "keys": [
+    "kalam"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_rocket",
+   "pal": [
+    "#1a3a6e",
+    "#4a7fd0",
+    "#ffe27a",
+    "#7a4e00",
+    "#eef4ff"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Dr. A. P. J. Abdul Kalam, {n}",
+    "Today, Dr. A. P. J. Abdul Kalam"
+   ],
+   "W": [
+    "Dream, then work for it: that was his whole advice.",
+    "He taught that small steps, taken daily, reach big goals.",
+    "Think big, and stay humble while you do."
+   ],
+   "D": [
+    "Write down one big dream.",
+    "Help a student with one doubt.",
+    "Read a page of 'Wings of Fire'."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "APJ",
+   "regional": 0,
+   "prio": 5
+  },
+  "raman": {
+   "name": "Sir C. V. Raman",
+   "match": [],
+   "keys": [
+    "raman"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_prism",
+   "pal": [
+    "#dfe8ff",
+    "#b7a0ff",
+    "#4a1f98",
+    "#3a1678",
+    "#f6f1ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 5,
+    "petal": 6,
+    "pal": [
+     "#e0301e",
+     "#f2a900",
+     "#2db36b",
+     "#2d7ff0",
+     "#7a3fd0"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Sir C. V. Raman, {n}",
+    "Today, Sir C. V. Raman"
+   ],
+   "W": [
+    "Curiosity about an ordinary thing, like the blue of the sea, can change science.",
+    "Good work needs only a sharp mind and a stubborn question.",
+    "Look closely at something familiar today."
+   ],
+   "D": [
+    "Ask 'why' about one everyday thing.",
+    "Share one thing you learnt this week.",
+    "Look at the sky for a minute."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "CVR",
+   "regional": 0,
+   "prio": 5
+  },
+  "ramanujan": {
+   "name": "Srinivasa Ramanujan",
+   "match": [],
+   "keys": [
+    "ramanujan"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_math",
+   "pal": [
+    "#1c2f5e",
+    "#4a6fc0",
+    "#ffe27a",
+    "#7a4e00",
+    "#eef2ff"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Srinivasa Ramanujan, {n}",
+    "Today, Srinivasa Ramanujan"
+   ],
+   "W": [
+    "Talent can bloom anywhere, if someone gives it a chance.",
+    "He saw patterns where others saw only numbers.",
+    "Persistence turns a notebook into a legacy."
+   ],
+   "D": [
+    "Solve one puzzle today.",
+    "Notice a pattern in your work.",
+    "Encourage a junior colleague's idea."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "SR",
+   "regional": 0,
+   "prio": 5
+  },
+  "tagore": {
+   "name": "Rabindranath Tagore",
+   "match": [],
+   "keys": [
+    "tagore"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_quill",
+   "pal": [
+    "#fff0d0",
+    "#e0c590",
+    "#6b4a2b",
+    "#4a3018",
+    "#fffaf0"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Rabindranath Tagore, {n}",
+    "Today, Rabindranath Tagore"
+   ],
+   "W": [
+    "Words can carry a whole country's heart.",
+    "He believed learning should be joyful and free.",
+    "Write one honest line today."
+   ],
+   "D": [
+    "Write one line you are proud of.",
+    "Read a poem.",
+    "Sing, even if only to yourself."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "RT",
+   "regional": 0,
+   "prio": 5
+  },
+  "curie": {
+   "name": "Marie Curie",
+   "match": [],
+   "keys": [
+    "curie"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_atom",
+   "pal": [
+    "#d6f0e8",
+    "#7fcfb0",
+    "#0b6b4b",
+    "#075239",
+    "#effaf5"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Marie Curie, {n}",
+    "Today, Marie Curie"
+   ],
+   "W": [
+    "Courage in the lab and patience at the bench changed medicine.",
+    "She kept working on radioactivity through years of hard conditions.",
+    "Persistence is a form of talent."
+   ],
+   "D": [
+    "Finish one thing you started.",
+    "Support a woman in science.",
+    "Keep a notebook of ideas."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "MC",
+   "regional": 0,
+   "prio": 5
+  },
+  "edison": {
+   "name": "Thomas Edison",
+   "match": [],
+   "keys": [
+    "edison"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_bulb",
+   "pal": [
+    "#fff6c8",
+    "#ffe27a",
+    "#8a5a00",
+    "#6b4300",
+    "#fffbe6"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Thomas Edison, {n}",
+    "Today, Thomas Edison"
+   ],
+   "W": [
+    "Each failed attempt taught him something about the next one.",
+    "Invention is mostly patient testing.",
+    "Try the idea once more, a little differently."
+   ],
+   "D": [
+    "Test one idea today.",
+    "Fix one small thing in your process.",
+    "Turn a failure into a note."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "TE",
+   "regional": 0,
+   "prio": 5
+  },
+  "turing": {
+   "name": "Alan Turing",
+   "match": [],
+   "keys": [
+    "turing"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_chip",
+   "pal": [
+    "#d9e6ff",
+    "#7aa5f0",
+    "#07234a",
+    "#07234a",
+    "#eef4ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Alan Turing, {n}",
+    "Today, Alan Turing"
+   ],
+   "W": [
+    "He asked whether machines can think, and gave us the tools to find out.",
+    "Clear thinking can break the hardest codes.",
+    "Ask the question no one else is asking."
+   ],
+   "D": [
+    "Write a small script for a boring task.",
+    "Ask one 'what if' question.",
+    "Explain one concept simply."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "AT",
+   "regional": 0,
+   "prio": 5
+  },
+  "salk": {
+   "name": "Jonas Salk",
+   "match": [],
+   "keys": [
+    "salk"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_syringe",
+   "pal": [
+    "#e0f4ff",
+    "#9ad0f0",
+    "#0b5a8a",
+    "#07405f",
+    "#eefaff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Jonas Salk, {n}",
+    "Today, Jonas Salk"
+   ],
+   "W": [
+    "The vaccine was offered to the world without a private owner.",
+    "Good science is a gift to everyone.",
+    "Ask: who does my work help?"
+   ],
+   "D": [
+    "Share knowledge freely today.",
+    "Thank a health worker.",
+    "Check your vaccination dates."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "JS",
+   "regional": 0,
+   "prio": 5
+  },
+  "swaminathan": {
+   "name": "Dr. M. S. Swaminathan",
+   "match": [],
+   "keys": [
+    "swaminathan"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_grain",
+   "pal": [
+    "#e9f5d0",
+    "#b5d96a",
+    "#3a6a0a",
+    "#2a4f06",
+    "#f6fbe9"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Dr. M. S. Swaminathan, {n}",
+    "Today, Dr. M. S. Swaminathan"
+   ],
+   "W": [
+    "Work for those who have the least, and results follow.",
+    "Hunger is a problem that science can solve.",
+    "Waste no food today."
+   ],
+   "D": [
+    "Waste no food today.",
+    "Thank someone who grows food.",
+    "Share a meal."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "MSS",
+   "regional": 0,
+   "prio": 5
+  },
+  "doctors": {
+   "name": "National Doctors' Day",
+   "match": [],
+   "keys": [
+    "doctors"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_steth",
+   "pal": [
+    "#ffe0e0",
+    "#ffb0b0",
+    "#c4161c",
+    "#8f1015",
+    "#fff3f3"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering National Doctors' Day, {n}",
+    "Today, National Doctors' Day"
+   ],
+   "W": [
+    "Thank you to those who care for us when we are most worried.",
+    "Good health is the base of everything we do.",
+    "A kind word is part of the treatment."
+   ],
+   "D": [
+    "Thank your family doctor.",
+    "Book a health check.",
+    "Drink a glass of water now."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "DR",
+   "regional": 0,
+   "prio": 5
+  },
+  "vivekananda": {
+   "name": "Swami Vivekananda (National Youth Day)",
+   "match": [],
+   "keys": [
+    "vivekananda"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_torch",
+   "pal": [
+    "#ffe0b0",
+    "#ff9a4d",
+    "#c24a00",
+    "#8f3500",
+    "#fff4e6"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Swami Vivekananda, {n}",
+    "Today, Swami Vivekananda"
+   ],
+   "W": [
+    "He asked young people to arise, awake and keep going.",
+    "Strength comes from believing in yourself.",
+    "Small daily effort wins in the end."
+   ],
+   "D": [
+    "Take the first step on a task you fear.",
+    "Encourage a young colleague.",
+    "Stand tall in a meeting."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "SV",
+   "regional": 0,
+   "prio": 5
+  },
+  "patel": {
+   "name": "Sardar Vallabhbhai Patel (National Unity Day)",
+   "match": [],
+   "keys": [
+    "patel"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_unity",
+   "pal": [
+    "#e4f0e0",
+    "#ffd9b0",
+    "#07234a",
+    "#0b5a1f",
+    "#f4faf4"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Sardar Vallabhbhai Patel, {n}",
+    "Today, Sardar Vallabhbhai Patel"
+   ],
+   "W": [
+    "Unity is built by patient, practical work.",
+    "Many pieces can make one strong whole.",
+    "Work with someone different from you today."
+   ],
+   "D": [
+    "Pair up with a colleague from another team.",
+    "Resolve one small disagreement.",
+    "Say 'we' instead of 'I'."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "SVP",
+   "regional": 0,
+   "prio": 5
+  },
+  "galileo": {
+   "name": "Galileo Galilei",
+   "match": [],
+   "keys": [
+    "galileo"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_telescope",
+   "pal": [
+    "#1a2352",
+    "#4a5fb0",
+    "#ffe27a",
+    "#7a4e00",
+    "#eef1ff"
+   ],
+   "dk": 1,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Galileo Galilei, {n}",
+    "Today, Galileo Galilei"
+   ],
+   "W": [
+    "Look for yourself before you decide.",
+    "Evidence beats habit.",
+    "Change your view when the facts change."
+   ],
+   "D": [
+    "Check one assumption with data.",
+    "Look up at the night sky.",
+    "Admit one thing you got wrong."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "GG",
+   "regional": 0,
+   "prio": 5
+  },
+  "savitribai": {
+   "name": "Savitribai Phule",
+   "match": [],
+   "keys": [
+    "savitribai"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_book",
+   "pal": [
+    "#fff0d0",
+    "#ffc47a",
+    "#8f3500",
+    "#6b2800",
+    "#fff6e6"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Savitribai Phule, {n}",
+    "Today, Savitribai Phule"
+   ],
+   "W": [
+    "She opened a school for girls in Pune in 1848, when few people thought girls should study.",
+    "She believed education was the first step towards fairness, and she taught until it showed.",
+    "Learning is the gift that nobody can take back."
+   ],
+   "D": [
+    "Teach someone one thing you know well.",
+    "Encourage a colleague to learn a new skill.",
+    "Thank a teacher who believed in you."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "SP",
+   "regional": 0,
+   "prio": 5
+  },
+  "newton": {
+   "name": "Sir Isaac Newton",
+   "match": [],
+   "keys": [
+    "newton"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_apple",
+   "pal": [
+    "#e6efff",
+    "#a8c4f0",
+    "#07234a",
+    "#07234a",
+    "#f3f7ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Sir Isaac Newton, {n}",
+    "Today, Sir Isaac Newton"
+   ],
+   "W": [
+    "He showed that one law can explain both a falling object and the orbit of the Moon.",
+    "He said he saw further only by standing on the shoulders of giants.",
+    "Behind many different effects there is often one simple rule."
+   ],
+   "D": [
+    "Look for the one rule behind a problem that keeps coming back.",
+    "Credit someone whose work you built on.",
+    "Notice an everyday motion and ask why it happens."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "IN",
+   "regional": 0,
+   "prio": 5
+  },
+  "hawking": {
+   "name": "Stephen Hawking",
+   "match": [],
+   "keys": [
+    "hawking"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_hole",
+   "pal": [
+    "#14122e",
+    "#4a3f9a",
+    "#ffd27a",
+    "#7a4e00",
+    "#f0efff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Stephen Hawking, {n}",
+    "Today, Stephen Hawking"
+   ],
+   "W": [
+    "He did some of his best work while living with motor neurone disease.",
+    "He explained black holes and the universe in plain words for millions of readers.",
+    "Curiosity does not need a strong body, only an open mind."
+   ],
+   "D": [
+    "Explain your work in two plain sentences.",
+    "Look up at the night sky for a minute.",
+    "Make room for a colleague who works differently."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "SH",
+   "regional": 0,
+   "prio": 5
+  },
+  "bose": {
+   "name": "Netaji Subhas Chandra Bose",
+   "match": [],
+   "keys": [
+    "bose"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_compass",
+   "pal": [
+    "#ffe9cc",
+    "#ff9933",
+    "#07234a",
+    "#8f3500",
+    "#fff6ea"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Netaji Subhas Chandra Bose, {n}",
+    "Today, Netaji Subhas Chandra Bose"
+   ],
+   "W": [
+    "He gave up a promising civil-service career to join the freedom movement.",
+    "He asked people for discipline and a shared purpose.",
+    "Courage is making a hard choice for something bigger than yourself."
+   ],
+   "D": [
+    "Take one decision you have been postponing.",
+    "Be on time for every meeting today.",
+    "Greet a colleague with 'Jai Hind', the greeting he made popular."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "SCB",
+   "regional": 0,
+   "prio": 5
+  },
+  "darwin": {
+   "name": "Charles Darwin",
+   "match": [],
+   "keys": [
+    "darwin"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_leaf",
+   "pal": [
+    "#dff3dc",
+    "#8ccf8a",
+    "#1f6e3a",
+    "#14502a",
+    "#f4fbf3"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Charles Darwin, {n}",
+    "Today, Charles Darwin"
+   ],
+   "W": [
+    "He watched pigeons, barnacles and beetles for years before he shared his big idea.",
+    "Close attention to small things led to one of the biggest ideas in science.",
+    "Patience with evidence beats a quick opinion."
+   ],
+   "D": [
+    "Gather the data before you decide.",
+    "Watch something closely for five minutes.",
+    "Note one thing that has changed since last year."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "CD",
+   "regional": 0,
+   "prio": 5
+  },
+  "science": {
+   "name": "National Science Day",
+   "match": [],
+   "keys": [
+    "science"
+   ],
+   "cat": "Awareness day",
+   "tone": "gentle",
+   "ic": "f_beaker",
+   "pal": [
+    "#dff1ff",
+    "#7ac0f0",
+    "#0b5a8a",
+    "#07405f",
+    "#f0f9ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Science Day, {n}",
+    "Stay curious, {n}"
+   ],
+   "W": [
+    "Sir C. V. Raman announced his discovery on 28 February 1928, working with simple equipment in Kolkata.",
+    "Good science starts with a question about something ordinary.",
+    "Great results often come from modest tools and sharp curiosity."
+   ],
+   "D": [
+    "Ask 'why' about one everyday thing.",
+    "Share one thing you learnt this week.",
+    "Try a small experiment on your own routine."
+   ],
+   "MT": "About today",
+   "mean": "",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "bell": {
+   "name": "Alexander Graham Bell",
+   "match": [],
+   "keys": [
+    "bell"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_phone",
+   "pal": [
+    "#e2e6f2",
+    "#8aa0d0",
+    "#2b3a55",
+    "#1f2a40",
+    "#f3f5fb"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Alexander Graham Bell, {n}",
+    "Today, Alexander Graham Bell"
+   ],
+   "W": [
+    "His telephone began with an interest in sound and in helping people who could not hear well.",
+    "Helping people connect was the point of his work.",
+    "A good idea is one that brings people closer."
+   ],
+   "D": [
+    "Call someone instead of messaging them.",
+    "Listen without interrupting in your next conversation.",
+    "Reconnect with a former colleague."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "AGB",
+   "regional": 0,
+   "prio": 5
+  },
+  "einstein": {
+   "name": "Albert Einstein",
+   "match": [],
+   "keys": [
+    "einstein"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_emc",
+   "pal": [
+    "#d8f0e4",
+    "#6fc4a0",
+    "#0f3a2a",
+    "#0f3a2a",
+    "#f1fbf6"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Albert Einstein, {n}",
+    "Today, Albert Einstein"
+   ],
+   "W": [
+    "He imagined riding a beam of light, and that thought experiment led to relativity.",
+    "He said that imagination matters as much as knowledge.",
+    "Asking an unusual question can open an entire field."
+   ],
+   "D": [
+    "Ask one unusual 'what if' question.",
+    "Explain a hard idea with a simple picture.",
+    "Take a short walk to let an idea settle."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "AE",
+   "regional": 0,
+   "prio": 5
+  },
+  "borlaug": {
+   "name": "Norman Borlaug",
+   "match": [],
+   "keys": [
+    "borlaug"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_wheat",
+   "pal": [
+    "#fdf0c4",
+    "#eac54f",
+    "#6b4a00",
+    "#4a3300",
+    "#fffaea"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Norman Borlaug, {n}",
+    "Today, Norman Borlaug"
+   ],
+   "W": [
+    "His high-yield wheat helped save hundreds of millions of people from hunger.",
+    "He took his science to farmers' fields instead of keeping it in the laboratory.",
+    "Real results are measured in meals on the table."
+   ],
+   "D": [
+    "Waste no food today.",
+    "Thank someone who grows or delivers food.",
+    "Turn one idea into something people can use."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "NB",
+   "regional": 0,
+   "prio": 5
+  },
+  "phule": {
+   "name": "Mahatma Jyotiba Phule",
+   "match": [],
+   "keys": [
+    "phule"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_lamp",
+   "pal": [
+    "#fff0d0",
+    "#ffb36b",
+    "#8f3500",
+    "#6b2800",
+    "#fff7ea"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Mahatma Jyotiba Phule, {n}",
+    "Today, Mahatma Jyotiba Phule"
+   ],
+   "W": [
+    "He and Savitribai Phule opened schools for girls in Pune, when many doors were closed to them.",
+    "He argued that education should reach everyone, whatever their background.",
+    "Fairness begins with giving everybody the same chance to learn."
+   ],
+   "D": [
+    "Share a learning resource with a colleague.",
+    "Include someone who is often left out.",
+    "Ask a quieter teammate for their view."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "JP",
+   "regional": 0,
+   "prio": 5
+  },
+  "jenner": {
+   "name": "Edward Jenner",
+   "match": [],
+   "keys": [
+    "jenner"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_vial",
+   "pal": [
+    "#e0f4ff",
+    "#8cc8f0",
+    "#0b5a8a",
+    "#07405f",
+    "#f0faff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Edward Jenner, {n}",
+    "Today, Edward Jenner"
+   ],
+   "W": [
+    "His smallpox vaccine began a long road that ended with the disease being wiped out.",
+    "He tested his idea carefully, and then shared it widely.",
+    "One careful step can protect millions."
+   ],
+   "D": [
+    "Check that your vaccinations are up to date.",
+    "Thank a health worker.",
+    "Test an idea on a small scale first."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "EJ",
+   "regional": 0,
+   "prio": 5
+  },
+  "berners": {
+   "name": "Tim Berners-Lee",
+   "match": [],
+   "keys": [
+    "berners"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_web",
+   "pal": [
+    "#e0ecff",
+    "#80a8f0",
+    "#035fff",
+    "#0a3f9f",
+    "#f2f6ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Tim Berners-Lee, {n}",
+    "Today, Tim Berners-Lee"
+   ],
+   "W": [
+    "He gave the World Wide Web to everyone, free of charge.",
+    "He wanted the web to be open, so that anyone could add to it.",
+    "Sharing an invention freely can multiply its value."
+   ],
+   "D": [
+    "Share a useful link with a colleague.",
+    "Document one process so others can use it.",
+    "Clean up one folder of shared files."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "TBL",
+   "regional": 0,
+   "prio": 5
+  },
+  "tesla": {
+   "name": "Nikola Tesla",
+   "match": [],
+   "keys": [
+    "tesla"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_bolt",
+   "pal": [
+    "#14223f",
+    "#3a62b8",
+    "#ffe27a",
+    "#7a4e00",
+    "#eef3ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Nikola Tesla, {n}",
+    "Today, Nikola Tesla"
+   ],
+   "W": [
+    "His work on alternating current helped carry electricity to homes and factories.",
+    "He pictured whole machines in his mind before building them.",
+    "Think a plan through completely, then build."
+   ],
+   "D": [
+    "Sketch your plan before you start a task.",
+    "Switch off one light or device you are not using.",
+    "Test one idea with a small prototype."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "NT",
+   "regional": 0,
+   "prio": 5
+  },
+  "mendel": {
+   "name": "Gregor Mendel",
+   "match": [],
+   "keys": [
+    "mendel"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_pea",
+   "pal": [
+    "#e4f5d6",
+    "#a6d86a",
+    "#3a6a0a",
+    "#2a4f06",
+    "#f6fbec"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Gregor Mendel, {n}",
+    "Today, Gregor Mendel"
+   ],
+   "W": [
+    "He grew thousands of pea plants and counted them carefully, and found the patterns of heredity.",
+    "His work was ignored in his lifetime and recognised only after his death.",
+    "Careful, patient work can be right long before anyone notices."
+   ],
+   "D": [
+    "Keep clean records of one task today.",
+    "Look for a pattern in numbers you already have.",
+    "Be patient with a result that is slow to show."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "GM",
+   "regional": 0,
+   "prio": 5
+  },
+  "franklin": {
+   "name": "Rosalind Franklin",
+   "match": [],
+   "keys": [
+    "franklin"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_dna",
+   "pal": [
+    "#ffe6f0",
+    "#ff9ec4",
+    "#8f0b4a",
+    "#6a0838",
+    "#fff3f8"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Rosalind Franklin, {n}",
+    "Today, Rosalind Franklin"
+   ],
+   "W": [
+    "Her X-ray images of DNA were central to finding its double-helix shape.",
+    "She was known for careful and exact laboratory work.",
+    "Credit is slow to come to some people, so give it early."
+   ],
+   "D": [
+    "Credit a colleague's work out loud.",
+    "Check one detail twice before you send it.",
+    "Support a woman in science."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "RF",
+   "regional": 0,
+   "prio": 5
+  },
+  "fleming": {
+   "name": "Alexander Fleming",
+   "match": [],
+   "keys": [
+    "fleming"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_microscope",
+   "pal": [
+    "#e8f4e0",
+    "#a8d890",
+    "#2f6a1a",
+    "#1f4a10",
+    "#f6fbf2"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Alexander Fleming, {n}",
+    "Today, Alexander Fleming"
+   ],
+   "W": [
+    "He noticed a mould that stopped bacteria from growing, and that led to penicillin.",
+    "A sharp eye for a surprise can matter more than a perfect plan.",
+    "Look again at the thing that did not go as expected."
+   ],
+   "D": [
+    "Look again at one thing that did not go to plan.",
+    "Thank a health worker.",
+    "Tidy one corner of your desk and notice what you find."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "AF",
+   "regional": 0,
+   "prio": 5
+  },
+  "sarabhai": {
+   "name": "Dr. Vikram Sarabhai",
+   "match": [],
+   "keys": [
+    "sarabhai"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_satellite",
+   "pal": [
+    "#e0e8ff",
+    "#8aa0e8",
+    "#07234a",
+    "#07234a",
+    "#f1f4ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Dr. Vikram Sarabhai, {n}",
+    "Today, Dr. Vikram Sarabhai"
+   ],
+   "W": [
+    "He helped start India's space programme and its first rocket launching station.",
+    "He wanted space science to serve ordinary people, in education and communication.",
+    "Big technology matters most when it helps everyday life."
+   ],
+   "D": [
+    "Ask how your work helps an ordinary person.",
+    "Learn one fact about India's space programme.",
+    "Encourage a young colleague's big idea."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "VS",
+   "regional": 0,
+   "prio": 5
+  },
+  "space": {
+   "name": "National Space Day",
+   "match": [],
+   "keys": [
+    "space"
+   ],
+   "cat": "Awareness day",
+   "tone": "gentle",
+   "ic": "f_moon",
+   "pal": [
+    "#14163a",
+    "#3a4fb0",
+    "#ffe27a",
+    "#7a4e00",
+    "#eef1ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Space Day, {n}",
+    "Look up, {n}"
+   ],
+   "W": [
+    "On 23 August 2023, Chandrayaan-3 made India the first country to land near the Moon's south pole.",
+    "The mission was built by thousands of people working together over years.",
+    "Teamwork and patience took a small lander to the Moon."
+   ],
+   "D": [
+    "Look up at the sky for a minute.",
+    "Thank someone whose work stays behind the scenes.",
+    "Set one big goal for the quarter."
+   ],
+   "MT": "About today",
+   "mean": "",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "johnson": {
+   "name": "Katherine Johnson",
+   "match": [],
+   "keys": [
+    "johnson"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_orbit",
+   "pal": [
+    "#f0e4ff",
+    "#b88af0",
+    "#4a1f98",
+    "#3a1678",
+    "#f8f1ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Katherine Johnson, {n}",
+    "Today, Katherine Johnson"
+   ],
+   "W": [
+    "Her careful calculations helped astronauts reach space and return safely.",
+    "She checked numbers by hand when others trusted the machine.",
+    "Accuracy is a way of caring for the people who rely on you."
+   ],
+   "D": [
+    "Double-check one number today.",
+    "Support a colleague who is good with details.",
+    "Ask for the working, not only the answer."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "KJ",
+   "regional": 0,
+   "prio": 5
+  },
+  "faraday": {
+   "name": "Michael Faraday",
+   "match": [],
+   "keys": [
+    "faraday"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_magnet",
+   "pal": [
+    "#fbe4e4",
+    "#f0a0a0",
+    "#8f1015",
+    "#6a0b10",
+    "#fff3f3"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Michael Faraday, {n}",
+    "Today, Michael Faraday"
+   ],
+   "W": [
+    "He learnt science from books he bound as an apprentice, with little formal schooling.",
+    "His experiments on magnetism and electricity led to the electric motor and generator.",
+    "A curious learner can go very far from a modest start."
+   ],
+   "D": [
+    "Read one article outside your field.",
+    "Run one small experiment in your work.",
+    "Share what you learnt with a colleague."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "MF",
+   "regional": 0,
+   "prio": 5
+  },
+  "bhabha": {
+   "name": "Dr. Homi J. Bhabha",
+   "match": [],
+   "keys": [
+    "bhabha"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_nucleus",
+   "pal": [
+    "#efe4ff",
+    "#b494f0",
+    "#4a1f98",
+    "#3a1678",
+    "#f8f3ff"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Dr. Homi J. Bhabha, {n}",
+    "Today, Dr. Homi J. Bhabha"
+   ],
+   "W": [
+    "He helped set up research institutes in India so that the country's scientists could work at home.",
+    "He believed a country should build its own centres of learning.",
+    "Good institutions are built by patient, long-term work."
+   ],
+   "D": [
+    "Mentor someone younger.",
+    "Write down a process so it outlasts you.",
+    "Invest an hour in building something long-term."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "HJB",
+   "regional": 0,
+   "prio": 5
+  },
+  "azad": {
+   "name": "National Education Day",
+   "match": [],
+   "keys": [
+    "azad"
+   ],
+   "cat": "Awareness day",
+   "tone": "gentle",
+   "ic": "f_school",
+   "pal": [
+    "#ffefd6",
+    "#f0c07a",
+    "#6b4a2b",
+    "#4a3018",
+    "#fff9ee"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Education Day, {n}",
+    "Keep learning, {n}"
+   ],
+   "W": [
+    "Maulana Abul Kalam Azad, India's first Education Minister, worked to bring schools and colleges to more people.",
+    "He believed education is the foundation of a free country.",
+    "Every child and every adult can keep learning."
+   ],
+   "D": [
+    "Learn one new thing today.",
+    "Help someone with a form or a skill they find hard.",
+    "Thank a teacher."
+   ],
+   "MT": "About today",
+   "mean": "",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "constitution": {
+   "name": "Constitution Day",
+   "match": [],
+   "keys": [
+    "constitution"
+   ],
+   "cat": "Awareness day",
+   "tone": "gentle",
+   "ic": "f_scales",
+   "pal": [
+    "#fff0d4",
+    "#f2c98a",
+    "#07234a",
+    "#0b5a1f",
+    "#fffaf0"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Happy Constitution Day, {n}",
+    "A day for fair rules, {n}"
+   ],
+   "W": [
+    "India adopted its Constitution on 26 November 1949, and it began to be used on 26 January 1950.",
+    "It promises justice, liberty, equality and fraternity to every citizen.",
+    "Fair rules protect everyone, and everyone is asked to keep them."
+   ],
+   "D": [
+    "Read one article of the Constitution.",
+    "Treat a colleague fairly, whatever the situation.",
+    "Keep one promise you made this week."
+   ],
+   "MT": "About today",
+   "mean": "",
+   "mono": "",
+   "regional": 0,
+   "prio": 4
+  },
+  "lovelace": {
+   "name": "Ada Lovelace",
+   "match": [],
+   "keys": [
+    "lovelace"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_punch",
+   "pal": [
+    "#ffe6f6",
+    "#f09ad8",
+    "#6a0b5a",
+    "#4a0840",
+    "#fff3fb"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Ada Lovelace, {n}",
+    "Today, Ada Lovelace"
+   ],
+   "W": [
+    "She wrote what is regarded as the first computer programme, a century before computers existed.",
+    "She saw that a machine for numbers could also work with music and patterns.",
+    "Imagination can run far ahead of the tools."
+   ],
+   "D": [
+    "Write a small checklist for a repeat task.",
+    "Imagine one new use for a tool you already have.",
+    "Encourage a woman in technology."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "AL",
+   "regional": 0,
+   "prio": 5
+  },
+  "pasteur": {
+   "name": "Louis Pasteur",
+   "match": [],
+   "keys": [
+    "pasteur"
+   ],
+   "cat": "Science and people",
+   "tone": "gentle",
+   "ic": "f_flask",
+   "pal": [
+    "#e0f0f4",
+    "#80c4d8",
+    "#0b5a6a",
+    "#07414f",
+    "#f0fafc"
+   ],
+   "dk": 0,
+   "mot": [
+    "star",
+    "#ffffff",
+    "#ffe27a"
+   ],
+   "pt": {
+    "st": 6,
+    "fly": 4,
+    "pal": [
+     "#ffe27a",
+     "#ffffff",
+     "#9ac0ff"
+    ]
+   },
+   "snd": "chime",
+   "H": [
+    "Remembering Louis Pasteur, {n}",
+    "Today, Louis Pasteur"
+   ],
+   "W": [
+    "His work on germs led to vaccines and safer milk and food.",
+    "He said that chance favours the prepared mind.",
+    "Careful preparation is what lets a lucky moment count."
+   ],
+   "D": [
+    "Wash your hands properly today.",
+    "Prepare for tomorrow's first task tonight.",
+    "Thank a health worker."
+   ],
+   "MT": "Who they were",
+   "mean": "",
+   "mono": "LP",
+   "regional": 0,
+   "prio": 5
+  }
+ }
+}
