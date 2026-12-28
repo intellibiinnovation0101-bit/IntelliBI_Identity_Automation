@@ -25,11 +25,11 @@ Remove-Item .git\index.lock -Force -ErrorAction SilentlyContinue
 
 Step "Making sure the repository is set up"
 if (-not (Test-Path .git)) { git init | Out-Null; Must "git init" }
-$remote = (git remote 2>$null)
+$remote = (git remote)
 if (-not $remote) { git remote add origin $Url; Must "git remote add" }
 $cur = (git branch --show-current)
 if ($cur -ne 'dev') {
-    git rev-parse --verify dev 2>$null | Out-Null
+    git show-ref --verify --quiet refs/heads/dev
     if ($LASTEXITCODE -eq 0) { git checkout dev | Out-Null } else { git checkout -b dev | Out-Null }
     Must "git checkout dev"
 }
@@ -61,7 +61,7 @@ git push -u origin dev; Must "git push origin dev"
 foreach ($pair in @(@('main','dev'), @('prod','main'))) {
     $to = $pair[0]; $from = $pair[1]
     Step "Merging $from into $to and pushing"
-    git rev-parse --verify $to 2>$null | Out-Null
+    git show-ref --verify --quiet refs/heads/$to
     if ($LASTEXITCODE -ne 0) { git branch $to $from; Must "git branch $to" }
     git checkout $to | Out-Null; Must "git checkout $to"
     git merge $from --no-edit; Must "git merge $from (resolve the conflict, then run this script again)"
