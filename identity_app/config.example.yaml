@@ -10,6 +10,7 @@ tls_key: certs/identity.key
 session_hours: 12
 idle_minutes: 60
 admin_roles: [IBI-0001]               # employee IDs that may open /admin (the Director)
+setup_link_apps: [hr]                 # applications that may ask for a setup link for the Director signed in there (HRIntel's Users page); [] switches it off
 # Working-hours clock and daily cards (all optional; the values shown are the defaults)
 workday_enabled: true                 # the header clock; false removes it from every portal
 workday_hours: 9                      # length of the working day, counted from the first sign-in of the day

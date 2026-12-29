@@ -22,7 +22,8 @@ from .store import Store
 
 COOKIE = "ibi_idp"
 STATE_RE = re.compile(r"^[A-Za-z0-9_\-]{8,200}$")
-S2S = ("/api/token", "/api/session/check", "/api/revocations", "/api/day", "/api/day/claim", "/api/day/quiet")
+S2S = ("/api/token", "/api/session/check", "/api/revocations", "/api/day", "/api/day/claim", "/api/day/quiet", "/api/theme",
+       "/api/app/people-status", "/api/app/setup-link")      # 29-Dec-2026: HRIntel's Users page, on behalf of the Director signed in there
 log = logging.getLogger("identity")
 
 
@@ -299,11 +300,29 @@ def create_app(settings: Optional[Settings] = None, service: Optional[Service] =
         r = svc.quiet_for_session(str(b.get("app", "")), str(b.get("secret", "")), str(b.get("sid", "")), bool(b.get("on")))
         return JSONResponse(r, headers={"Cache-Control": "no-store"}) if r is not None else err("Not allowed.", 403)
 
+    @app.post("/api/theme")
+    async def api_theme(request: Request):
+        b = await request.json()
+        r = svc.theme_for_session(str(b.get("app", "")), str(b.get("secret", "")), str(b.get("sid", "")), str(b.get("op", "get")), str(b.get("theme", "")))
+        return JSONResponse(r, headers={"Cache-Control": "no-store"}) if r is not None else err("Not allowed.", 403)
+
     @app.post("/api/revocations")
     async def api_rev(request: Request):
         b = await request.json()
         r = svc.revocations(str(b.get("app", "")), str(b.get("secret", "")), int(b.get("since", 0) or 0))
         return JSONResponse(r) if r is not None else err("Not allowed.", 403)
+
+    @app.post("/api/app/people-status")
+    async def api_app_people(request: Request):
+        b = await request.json()
+        r = svc.people_status_for(str(b.get("app", "")), str(b.get("secret", "")), str(b.get("sid", "")))
+        return JSONResponse(r, headers={"Cache-Control": "no-store"}) if r is not None else err("Not allowed.", 403)
+
+    @app.post("/api/app/setup-link")
+    async def api_app_setup_link(request: Request):
+        b = await request.json()
+        r = svc.setup_link_for(str(b.get("app", "")), str(b.get("secret", "")), str(b.get("sid", "")), str(b.get("emp_id", "")), bool(b.get("reset")), ip(request))
+        return JSONResponse(r, headers={"Cache-Control": "no-store"}) if r is not None else err("Not allowed.", 403)
 
     # ------------------------------------------------------------ Director
     def admin(request: Request):

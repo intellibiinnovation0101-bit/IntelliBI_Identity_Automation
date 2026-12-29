@@ -107,7 +107,7 @@ def check_app(s, key: str, root: str) -> None:
         same = os.path.exists(pub) and os.path.exists(mine) and open(pub).read().strip() == open(mine).read().strip()
         say("OK" if same else "FAIL", f"{key}: public key file " + ("is the identity service's current one" if same else "missing or out of date (run tools/enable_sso.py --apply)"))
     for f in ("sso_client.py", "sso_switcher.py"):
-        cands = [os.path.join(root, "app", f), os.path.join(root, "hrintel", f), os.path.join(root, "hrintel_app", "hrintel", f)]
+        cands = [os.path.join(root, "app", f), os.path.join(root, "hrintel", f), os.path.join(root, "hrintel_app", "hrintel", f), os.path.join(root, "placementintel", "crm", f)]
         c = next((x for x in cands if os.path.exists(x)), None)
         if c:
             say("OK" if md5(c) == md5(os.path.join(HERE, "identity", f)) else "FAIL", f"{key}: {f} " + ("identical" if md5(c) == md5(os.path.join(HERE, "identity", f)) else "DIFFERS from the identity service's copy"))

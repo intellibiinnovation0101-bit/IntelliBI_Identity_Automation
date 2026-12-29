@@ -27,7 +27,7 @@ from identity.store import Store  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO_PW = "Demo-pass-12"
-PEOPLE = [("IBI-0001", "Intellibi Director", "director", "Active"), ("IBI-0002", "Neha Tambole", "neha", "Active"), ("IBI-0003", "Rahul Gawade", "rahul", "Active"),
+PEOPLE = [("IBI-0001", "IntelliBI Director", "director", "Active"), ("IBI-0002", "Neha Tambole", "neha", "Active"), ("IBI-0003", "Rahul Gawade", "rahul", "Active"),
           ("IBI-0004", "Harish Rathod", "harish", "Active"), ("IBI-0005", "Arshkhan Pathan", "arshkhan", "Probation"), ("IBI-0006", "Anand Satpute", "anand", "Active"),
           ("IBI-0007", "Vaishnavi Birajdar", "vaishnavi", "Probation"), ("IBI-0008", "Rajneesh Pandey", "rajneesh", "Probation"),
           ("IBI-0009", "Saurabh Devikar", "saurabh", "Probation"), ("IBI-0010", "Sneha Borade", "sneha", "Probation")]

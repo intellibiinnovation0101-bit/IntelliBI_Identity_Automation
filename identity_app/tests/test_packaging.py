@@ -4,9 +4,9 @@ import os
 import re
 
 PK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "packaging")
-PS = ["install_identity.ps1", "install_autostart.ps1", "server_watchdog.ps1", "setup_internal_url.ps1", "setup_pc.ps1", "enable_sso_shadow.ps1"]
+PS = ["install_identity.ps1", "install_autostart.ps1", "server_watchdog.ps1", "setup_internal_url.ps1", "setup_pc.ps1", "enable_sso_shadow.ps1", "enable_placement_sso.ps1"]
 BAT = ["Install IntelliBI Identity.bat", "Install Auto-Start.bat", "Setup Internal URL (Server).bat", "Setup IntelliBI Sign-in PC.bat",
-       "Switch On IntelliBI Sign-in (shadow).bat"]
+       "Switch On IntelliBI Sign-in (shadow).bat", "Switch On PlacementIntel Sign-in (shadow).bat"]
 
 
 def _t(n):
@@ -56,3 +56,11 @@ def test_install_order_and_shadow_default():
     e = _t("enable_sso_shadow.ps1").decode()
     assert "--mode enforce" not in e.replace("(tools\\enable_sso.py --mode enforce)", "")      # enforce is never switched on here
     assert "map_employee_ids.py" in e and "check_setup.py" in e
+
+
+def test_placement_switch_on_is_shadow_only_and_in_the_right_order():
+    e = _t("enable_placement_sso.ps1").decode()
+    assert "--mode enforce" not in e.replace("--mode enforce --apply", "")            # enforce appears only in the comment about the later decision
+    order = [e.index(s) for s in ("list-on --apply", "provision.py')", "Start-ScheduledTask -TaskName $Task", "'map-users'", "enable_sso.py') --app placement", "check_setup.py') --app")]
+    assert order == sorted(order)                                                     # list, secret, restart identity, tie users, switch on, check
+    assert "--app placement" in e and "-NoGrant" in e and "-Check" in e

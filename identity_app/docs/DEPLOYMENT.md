@@ -8,7 +8,7 @@ Order matters; every step can be run again.
 3. **Office PC, identity:** unzip the package into the folder that holds the other `IntelliBI_*_Automation` folders (so you get `IntelliBI_Identity_Automation\identity_app`),
    double-click `identity_app\packaging\Install IntelliBI Identity.bat`, click Yes. It makes the Python environment, config.yaml, aligns the names, loads the people and the access matrix,
    installs the automatic start-up and sets up https://id.intellibi.internal (own address 192.168.1.205, port 443 forward, firewall for the office network only, hosts line, trust). Undone automatically if a check fails.
-4. **Every staff PC** that should use the IntelliBI button: `Setup IntelliBI Sign-in PC.bat` (with `setup_pc.ps1` and `intellibi_root_ca.crt` beside it) once. Router: keep 192.168.1.205 out of the DHCP range.
+4. **Every staff PC:** `Setup IntelliBI Sign-in PC.bat` (with `setup_pc.ps1` and `intellibi_root_ca.crt` beside it; the ready folder is `staff_pc_setup`) once. Since 29-Dec-2026 one run adds every IntelliBI name (id, hr, crm, ops), trusts the root certificate and checks each address; a name already on the PC is left as it is. A PC without it answers `DNS_PROBE_FINISHED_NXDOMAIN` for the names it does not know, so a password link sent to that person does not open. Router: keep 192.168.1.205 out of the DHCP range.
 5. **Office PC, shadow mode:** `Switch On IntelliBI Sign-in (shadow).bat`. Each application keeps its own login; an IntelliBI button appears beside it. Nobody can be locked out.
 6. After a few working days of clean counts (`/api/sso/stats`), the Director decides about enforce mode (per application, `tools/enable_sso.py --mode enforce --apply`).
 
@@ -45,7 +45,7 @@ Details of each step follow.
    use the application's own login in an emergency, e.g. while the identity service is down. Off by default; every use is logged.
 8. **People who lose or gain access** (see the proposal, section 4): Harish, Rajneesh and Arshkhan lose their OperationsIntel
    login at the OperationsIntel cut-over; Harish and Saurabh gain SalesIntel; the nine HRIntel users are created with the plain
-   Employee role on first sign-in. Each person sets one password from a one-time link given by the Director.
+   Employee role on first sign-in. Each person sets one password from a one-time link given by the Director. Since 29-Dec-2026 the Director can make that link on HRIntel's Users page as well (Create Login, Send IntelliBI Setup Link, Reset IntelliBI Password): HRIntel asks this service with its client secret and the Director's own IntelliBI session (`/api/app/setup-link`, `/api/app/people-status`; setting `setup_link_apps`, default `[hr]`), this service checks that the person may manage access, and HRIntel hands out no password of its own while the IntelliBI sign-in is on. Deploy Identity before HRIntel.
 
 ## OperationsIntel (Phase 3)
 Same command: `python tools/enable_sso.py --app ops --root <operations_app folder> --identity-url https://id.intellibi.internal --apply`
@@ -80,3 +80,20 @@ Both tools are in the `deploy` folder of the repository.
   `git init`, `git remote add origin <repo url>`, `git fetch origin`, `git checkout -f -B prod origin/prod`, start the service.
   After that only the .bat is needed.
 - Never touched by an update (not in git): `config.yaml`, `credentials\`, `certs\`, `data\`, `logs\`, `config\sso.json`, `config\identity_public.pem`.
+
+## PlacementIntel (added 30-Dec-2026)
+
+PlacementIntel (https://placement.intellibi.internal) is the fourth application, last in the header after OperationsIntel. It is a Flask
+application, so its copy of `sso_client.py` / `sso_switcher.py` / `intellibi_theme.py` (identical to ours, never edited) runs through a small
+bridge (`placementintel/crm/sso_glue.py`, a2wsgi) in front of the CRM; the CRM keeps its own users and roles and finds the person by
+**employee ID** (`users.employee_id`, set under Admin > Users or by the tool below).
+
+On the Office PC, after PlacementIntel has been updated to the release with the IntelliBI sign-in:
+1. Double-click `packaging\Switch On PlacementIntel Sign-in (shadow).bat`. It lists PlacementIntel in `config.yaml` (backed up), makes its client secret,
+   restarts the identity service, ties each CRM user to an employee ID by company e-mail, lets the people who hold an active CRM user open
+   PlacementIntel (`-NoGrant` skips that), switches PlacementIntel on in shadow mode, restarts the CRM and runs `check_setup.py`.
+2. Users it could not match are listed: an administrator sets their Employee ID in PlacementIntel (Admin > Users > Edit).
+3. Watch `/api/sso/stats` in PlacementIntel (Super Administrator / Administrator): `identity_matches` grows, `mismatch` stays 0.
+4. The Director decides about enforce later: `python tools\enable_sso.py --app placement --root <PlacementIntel folder> --mode enforce --apply`.
+Roll back: `python tools\enable_sso.py --app placement --root <PlacementIntel folder> --off --apply`, then restart the CRM.
+Tools: `tools\placement_setup.py` (`list-on`, `map-users [--grant]`), both dry-run by default.

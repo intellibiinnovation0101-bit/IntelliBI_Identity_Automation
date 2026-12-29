@@ -7,6 +7,8 @@ import hashlib
 import random
 from typing import Any, Dict, Iterable, List, Optional
 
+from .brand import brand_name
+
 THEMES = ["monday", "wednesday", "friday", "rain", "festive", "wellness", "gratitude", "growth"]
 
 HEAD = {
@@ -226,8 +228,14 @@ def _pick(emp: str, bank: str, items: List[Any], n: int) -> Any:
 
 
 def first_name(full: str) -> str:
+    """The name a card greets: the first word. A word typed all in small or all in capital letters gets one capital; a word that has
+    its own capitals is kept exactly as written. 29-Dec-2026: .capitalize() turned "IntelliBI Director" into "Intellibi" on the
+    Director's card; the company name is always written IntelliBI (BI = Business Intelligence)."""
     parts = (full or "").strip().split()
-    return parts[0].capitalize() if parts else "there"
+    if not parts:
+        return "there"
+    w = parts[0]
+    return brand_name(w.capitalize() if w in (w.lower(), w.upper()) else w)
 
 
 ALIASES = {"ramzan": "eid", "id-ul": "eid", "bakri": "eid", "id-e": "eid", "sankranti": "makar", "ashura": "muharram", "maharashtra": "may day", "gurpurab": "guru nanak", "navaratri": "navratri", "holika": "holi", "navratri": "navratri", "vijayadashami": "dussehra", "lakshmi": "diwali", "deepavali": "diwali"}

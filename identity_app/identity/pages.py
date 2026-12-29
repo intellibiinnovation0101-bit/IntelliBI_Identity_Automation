@@ -74,7 +74,7 @@ def message_page(title: str, text: str, buttons: str = "", user: str = "", logou
     if user:
         right = (f'<div class="chip"><div class="av">{escape("".join(w[0] for w in user.split()[:2]).upper())}</div>'
                  f'<div style="font-size:13px;font-weight:600">{escape(user)}</div></div>' + ('<a class="btn" href="/logout">Logout</a>' if logout else ""))
-    return shell(title, f'''<div class="top"><img src="{LOGO}" alt="IntelliBI"><div class="grow"></div>{right}</div>
+    return shell(title, f'''<div class="top"><a href="/" title="Home" aria-label="IntelliBI: Home" style="display:flex"><img src="{LOGO}" alt="IntelliBI"></a><div class="grow"></div>{right}</div>
 <div style="display:flex;justify-content:center;padding:64px 16px"><div class="card" style="max-width:480px;text-align:center">
 <div style="width:48px;height:48px;border-radius:50%;background:#eaf1ff;display:inline-flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" fill="none" stroke="#035fff" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="#035fff" stroke-width="2"/></svg></div>
 <h1 style="font-size:20px;margin:16px 0 8px">{escape(title)}</h1><p class="mut" style="margin:0;font-size:14px;line-height:1.55">{escape(text)}</p>
@@ -98,14 +98,14 @@ def home_page(name: str, apps: list, default: str, admin: bool) -> str:
                     f'<div style="font-size:19px;font-weight:700">{_bn(a["name"])}{" <span class=mut style=font-size:12px>(default)</span>" if a["key"] == default else ""}</div>'
                     f'<div class="mut" style="font-size:13px;margin-top:4px">{APPDESC.get(a["key"], "")}</div></a>' for a in apps)
     adm = '<a class="btn" href="/admin">Manage access</a>' if admin else ""
-    return shell("IntelliBI | Your applications", f'''<div class="top"><img src="{LOGO}" alt="IntelliBI"><div class="grow"></div>{adm}<a class="btn" href="/account">Change password</a>
+    return shell("IntelliBI | Your applications", f'''<div class="top"><a href="/" title="Home" aria-label="IntelliBI: Home" style="display:flex"><img src="{LOGO}" alt="IntelliBI"></a><div class="grow"></div>{adm}<a class="btn" href="/account">Change password</a>
 <div class="chip"><div class="av">{escape("".join(w[0] for w in name.split()[:2]).upper())}</div><div style="font-size:13px;font-weight:600">{escape(name)}</div></div><a class="btn" href="/logout">Logout</a></div>
 <div style="max-width:720px;margin:48px auto;padding:0 16px"><h1 style="margin:0 0 6px;font-size:26px;letter-spacing:-.5px">Your applications</h1><p class="mut" style="margin:0 0 22px">Choose where to go.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">{cards}</div></div>''')
 
 
 def account_page(name: str) -> str:
-    return shell("Change password", f'''<div class="top"><img src="{LOGO}" alt="IntelliBI"><div class="grow"></div><a class="btn" href="/">Back</a></div>
+    return shell("Change password", f'''<div class="top"><a href="/" title="Home" aria-label="IntelliBI: Home" style="display:flex"><img src="{LOGO}" alt="IntelliBI"></a><div class="grow"></div><a class="btn" href="/">Back</a></div>
 <div style="display:flex;justify-content:center;padding:48px 16px"><form id="f" class="card" style="width:100%;max-width:440px"><h1 style="margin:0;font-size:22px">Change password</h1>
 <p class="mut" style="font-size:14px">{escape(name)}. The new password applies to every IntelliBI application.</p>
 <div class="fld"><label for="o">Current password</label><input id="o" type="password" autocomplete="current-password" required></div>
@@ -141,7 +141,7 @@ function who(id){var p=DATA.filter(function(x){return x.emp_id===id;})[0];return
 function phrase(r){var n=who(r.emp_id),a=APPS[r.detail]||r.detail;
   switch(r.action){case 'access.granted':return 'granted '+a+' to '+n;case 'access.revoked':return 'removed '+a+' from '+n;case 'default.set':return 'set the default application of '+n+' to '+(a||'none');
   case 'person.suspended':return 'suspended '+n;case 'person.reinstated':return 'reinstated '+n;case 'person.added':return 'added '+n+' from the Employee Master';
-  case 'password.setup_link':return 'created a setup link for '+n;case 'password.set':return n+' set a password';case 'password.changed':return n+' changed the password';
+  case 'password.setup_link':return 'created a setup link for '+n+(r.detail?' ('+r.detail+')':'');case 'password.setup_link.refused':return 'was refused a setup link for '+n+(r.detail?' ('+r.detail+')':'');case 'password.set':return n+' set a password';case 'password.changed':return n+' changed the password';
   case 'sessions.ended':return 'ended all sessions of '+n+(r.detail?' ('+r.detail+')':'');default:return r.action+' '+n;}}
 function hist(){return api('/api/admin/audit').then(function(j){document.getElementById('hist').innerHTML=j.rows.map(function(r){var d=new Date(r.ts*1000);return '<div class="h"><span class="mut">'+d.toLocaleString([], {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</span><b>'+esc(r.actor===ME?'You':who(r.actor)||r.actor)+'</b><span>'+esc(phrase(r))+'</span></div>';}).join('')||'<div class="h mut">No changes yet.</div>';});}
 document.addEventListener('click',function(e){var b=e.target.closest('button.tg');if(b){var on=b.getAttribute('aria-checked')!=='true';
@@ -180,7 +180,7 @@ select{{border:1px solid #c5d0e0;border-radius:8px;padding:5px 8px;font-size:13p
 #toast{{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);color:#fff;border-radius:8px;padding:10px 18px;font-size:14px;display:none;z-index:10}}
 dialog{{border:1px solid var(--line);border-radius:12px;padding:24px;max-width:520px;width:92%}}'''
     return shell("IntelliBI | Application access", f'''<style>{css}</style>
-<div class="top"><img src="{LOGO}" alt="IntelliBI"><div class="sep"></div><b style="font-size:17px">Identity</b><span class="mut" style="font-size:14px">Access management</span><div class="grow"></div>
+<div class="top"><a href="/" title="Home" aria-label="IntelliBI: Home" style="display:flex"><img src="{LOGO}" alt="IntelliBI"></a><div class="sep"></div><b style="font-size:17px">Identity</b><span class="mut" style="font-size:14px">Access management</span><div class="grow"></div>
 <a class="btn" style="border:0;color:var(--blue)" href="/admin/cards">Daily cards</a><a class="btn" style="border:0;color:var(--blue)" href="/">Your applications</a><div class="chip"><div class="av">{escape("".join(w[0] for w in name.split()[:2]).upper())}</div><div style="font-size:13px;font-weight:600">{escape(name)}</div></div><a class="btn" href="/logout">Logout</a></div>
 <div style="padding:28px 40px;max-width:1500px"><h1 style="margin:0;font-size:26px;letter-spacing:-.5px">Application access</h1>
 <p class="mut" style="margin:6px 0 0;font-size:15px">A change applies to the person's next request; an open session follows within about a minute. People are added or relieved in HRIntel.</p>
@@ -239,7 +239,7 @@ select,input[type=date],.pr input:not([type=checkbox]){border:1px solid #c5d0e0;
 def cards_admin_page(name: str) -> str:
     ini = escape("".join(w[0] for w in name.split()[:2]).upper())
     body = f"""<style>{CARDS_ADMIN_CSS}</style>
-<div class="top"><img src="{LOGO}" alt="IntelliBI"><div class="sep"></div><b style="font-size:17px">Identity</b><span class="mut" style="font-size:14px">Daily cards</span><div class="grow"></div>
+<div class="top"><a href="/" title="Home" aria-label="IntelliBI: Home" style="display:flex"><img src="{LOGO}" alt="IntelliBI"></a><div class="sep"></div><b style="font-size:17px">Identity</b><span class="mut" style="font-size:14px">Daily cards</span><div class="grow"></div>
 <a class="btn" style="border:0;color:var(--blue)" href="/admin">Application access</a><div class="chip"><div class="av">{ini}</div><div style="font-size:13px;font-weight:600">{escape(name)}</div></div><a class="btn" href="/logout">Logout</a></div>
 <div style="padding:28px 40px;max-width:1100px"><h1 style="margin:0;font-size:26px;letter-spacing:-.5px">Daily cards</h1>
 <p class="mut" style="margin:6px 0 0;font-size:15px">Check what a person would see on any date, keep the festival calendar healthy, and honour preferences. Nothing here changes what people have already seen.</p>

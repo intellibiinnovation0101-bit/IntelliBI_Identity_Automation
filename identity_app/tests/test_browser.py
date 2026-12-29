@@ -65,7 +65,7 @@ def test_director_one_sign_in_four_apps_switch_without_password(browser, stack):
     nav.locator("a", has_text="HRIntel").click()
     page.wait_for_url(urls["hr"] + "/")                       # no login screen in between
     assert page.locator("nav.ibi-sw [aria-current=page]").inner_text() == "HRIntel"
-    assert "Intellibi Director" in page.inner_text("main")
+    assert "IntelliBI Director" in page.inner_text("main")        # 29-Dec-2026: was "Intellibi"; the name from the master keeps the company spelling
     shot(page, "director-hr")
     page.locator("nav.ibi-sw a", has_text="OperationsIntel").click()
     page.wait_for_url(urls["ops"] + "/")
@@ -250,7 +250,7 @@ def test_reminder_card_five_minutes_before_logoff_logs_off_only_on_the_button(br
     card = page.locator("#ibi-card-reminder")
     card.wait_for(timeout=8000)
     txt = card.inner_text()
-    assert "Intellibi" in txt and card.locator("button").all_inner_texts() == ["Acknowledge", "Log Off"]
+    assert "IntelliBI" in txt and "Intellibi" not in txt and card.locator("button").all_inner_texts() == ["Acknowledge", "Log Off"]
     assert not __import__("re").search(r"\d+\s*min", txt.lower()) and ":" not in txt.split("\n")[0]    # no countdown in the card (a quote may say "ten minutes")
     shot(page, "reminder-card")
     page.wait_for_timeout(3000)

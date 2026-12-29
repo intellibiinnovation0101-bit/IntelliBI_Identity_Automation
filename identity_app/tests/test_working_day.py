@@ -282,7 +282,7 @@ def test_application_claim_route_needs_the_browser_header_and_a_sign_in(env):
     assert browser_open(idc, c, "sales").status_code == 302
     assert c.post("/sso/day/claim", json={"kind": "welcome"}).status_code == 403          # a form on another site cannot send the header
     got = c.post("/sso/day/claim", json={"kind": "welcome"}, headers={"X-IBI": "1"}).json()
-    assert got["card"]["hi"] == "Good morning, Intellibi" and got["kind"] == "welcome"
+    assert got["card"]["hi"] == "Good morning, IntelliBI" and got["kind"] == "welcome"      # 29-Dec-2026: was "Intellibi"; the company name keeps its spelling
     assert c.post("/sso/day/claim", json={"kind": "welcome"}, headers={"X-IBI": "1"}).json() == {"card": None}
     assert c.post("/sso/day/claim", json={"kind": "bogus"}, headers={"X-IBI": "1"}).json() == {"card": None}
     js = c.get("/sso/cards.js")

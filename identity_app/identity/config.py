@@ -45,6 +45,7 @@ class Settings:
     login_limit: int = 5
     login_window: int = 900
     setup_hours: int = 48
+    setup_link_apps: List[str] = field(default_factory=lambda: ["hr"])   # 29-Dec-2026: applications that may ask for a setup link on behalf of the Director signed in there (HRIntel's Users page)
     break_glass_note: str = "Per-application Director emergency login; off by default (set in each application)."
     admin_roles: List[str] = field(default_factory=lambda: ["IBI-0001"])   # employee IDs allowed to manage access
     apps: Dict[str, AppDef] = field(default_factory=dict)

@@ -19,7 +19,9 @@ from typing import Any, Dict, List, Optional, Tuple
 import bcrypt
 
 from . import crypto, employees
+from .brand import brand_name
 from .config import APP_ORDER, Settings
+from .intellibi_theme import THEMES
 from .store import Store
 
 log = logging.getLogger("identity.cards")
@@ -29,6 +31,19 @@ _DUMMY = bcrypt.hashpw(b"not-a-login", bcrypt.gensalt(rounds=10)).decode()
 
 def sha(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
+
+
+def brand_card(x):
+    """29-Dec-2026: the company name is written IntelliBI in everything a card says: greeting, heading, lines, names of colleagues,
+    a preferred name typed by hand. Applied where a card leaves this service, so a card that was made and kept before the rule
+    (the nightly job stores them) is put right as well."""
+    if isinstance(x, str):
+        return brand_name(x)
+    if isinstance(x, list):
+        return [brand_card(v) for v in x]
+    if isinstance(x, dict):
+        return {k: brand_card(v) for k, v in x.items()}
+    return x
 
 
 def hash_password(plain: str) -> str:
@@ -233,7 +248,7 @@ class Service:
             card["theme"] = card["theme"] if card.get("theme") not in ("birthday", "anniversary") else "gratitude"
         card["slot"] = "morning" if (local % 86400) // 3600 < 12 else "afternoon"
         card["hi"] = greeting(card)
-        return {"card": card, "kind": kind}
+        return {"card": brand_card(card), "kind": kind}
 
     def _claim_alert(self, app: str, secret: str, sid: str, kind: str) -> Dict[str, Any]:
         """A tab that is in the background asks whether to alert. `owed` says the reminder card has not been shown yet, so every such tab may flash its title;
@@ -302,7 +317,7 @@ class Service:
         def make():
             from . import hr_lookup, occasions as oc
             raw = hr_lookup.people(self.s.path(self.s.hr_db_path)) if self.s.hr_db_path else {}
-            return {e: {"name": r["name"], "status": r["status"], "md": oc.parse_md(r["dob"]), "doj": oc.parse_date(r["doj"])} for e, r in raw.items()}
+            return {e: {"name": brand_name(r["name"]), "status": r["status"], "md": oc.parse_md(r["dob"]), "doj": oc.parse_date(r["doj"])} for e, r in raw.items()}
         return self._memo("people", 600, make)
 
     def _prefs(self) -> Dict[str, Any]:
@@ -641,8 +656,8 @@ class Service:
         so it is the same in every portal. Avoids anything they had in the last 30 days."""
         r = self.db.one("SELECT body FROM day_msg WHERE emp_id=? AND day=? AND kind=?", (emp_id, day, kind))
         if r:
-            return json.loads(r["body"])
-        card = self._build(emp_id, day, kind, tb or self._tables(branches))
+            return brand_card(json.loads(r["body"]))
+        card = brand_card(self._build(emp_id, day, kind, tb or self._tables(branches)))
         self.db.x("INSERT OR IGNORE INTO day_msg(emp_id,day,kind,body) VALUES(?,?,?,?)", (emp_id, day, kind, json.dumps(card)))
         return card
 
@@ -670,7 +685,7 @@ class Service:
         card = self._switches(card, "start" if kind != "end" else "end")
         if card.get("fx"):
             why.append("Celebration: %s%s." % (card["fx"] if isinstance(card["fx"], str) else "the occasion's own pieces", ", with sound" if card.get("snd") else ", silent (sound is off)"))
-        return {"card": card, "why": why or ["A normal day: the usual positive message and quote, nothing extra."]}
+        return {"card": brand_card(card), "why": why or ["A normal day: the usual positive message and quote, nothing extra."]}
 
     def calendar_health(self) -> Dict[str, Any]:
         """Is next year's festival list ready? Used by the Director's page and recorded by the nightly job."""
@@ -739,6 +754,28 @@ class Service:
             return {"ok": False}
         ok, _ = self.set_quiet(live["emp_id"], live["emp_id"], bool(on))
         return {"ok": ok}
+
+    def theme_for_session(self, app: str, secret: str, sid: str, op: str, value: str = "") -> Optional[Dict[str, Any]]:
+        """29-Dec-2026: the person's own appearance (Classic / Soft / Vibrant / Dark / System). An application asks on behalf of
+        a live session; the employee ID always comes from that session, never from the request. No row = Classic Light."""
+        if not self.client_ok(app, secret):
+            return None
+        live = self._live(self.db.one("SELECT * FROM session WHERE sid=?", (sid,)), touch=False)
+        if not live:
+            return {"ok": False, "theme": ""}
+        emp = live["emp_id"]
+        if op == "set":
+            value = (value or "").strip().lower()
+            if value and value not in THEMES:
+                return {"ok": False, "theme": ""}
+            if value and value != "classic":
+                self.db.x("INSERT OR REPLACE INTO person_theme(emp_id,theme,updated) VALUES(?,?,?)", (emp, value, int(self.now())))
+            else:
+                self.db.x("DELETE FROM person_theme WHERE emp_id=?", (emp,))
+                value = ""
+            return {"ok": True, "theme": value}
+        row = self.db.one("SELECT theme FROM person_theme WHERE emp_id=?", (emp,))
+        return {"ok": True, "theme": row["theme"] if row else ""}
 
     def prefs_list(self) -> List[Dict[str, Any]]:
         prefs = self._prefs()
@@ -936,14 +973,14 @@ class Service:
             threading.Thread(target=run, daemon=True).start()
 
     # ------------------------------------------------------------- passwords
-    def issue_setup(self, actor: str, emp_id: str, ip: str = "") -> Optional[str]:
+    def issue_setup(self, actor: str, emp_id: str, ip: str = "", detail: str = "") -> Optional[str]:
         """A one-time setup / reset token (48 hours). It is shown once to the Director to hand over; nothing is e-mailed."""
         p = self.person(emp_id)
         if not p:
             return None
         tok = secrets.token_urlsafe(24)
         self.db.x("UPDATE person SET setup_hash=?, setup_exp=? WHERE emp_id=?", (sha(tok), int(self.now()) + self.s.setup_hours * 3600, emp_id))
-        self.db.audit(actor, "password.setup_link", emp_id, "", ip)
+        self.db.audit(actor, "password.setup_link", emp_id, detail, ip)
         return tok
 
     def setup_person(self, token: str):
@@ -975,6 +1012,83 @@ class Service:
         self.db.x("UPDATE person SET password_hash=?, valid_from=? WHERE emp_id=?", (hash_password(new), int(self.now()) + 1, emp_id))
         self.db.audit(emp_id, "password.changed", emp_id, "", ip)
         return True, ""
+
+    # ------------------------------------------------- an application asks for the Director who is signed in there (29-Dec-2026)
+    # One password per person: HRIntel's Users page shows where each person stands and hands out the setup link, so nobody needs a
+    # second password of HRIntel's own. The application proves itself with its client secret and names the IntelliBI session of the
+    # person asking; THIS service decides whether that person may manage access (admin_roles). No password passes through the application.
+    def _asking(self, app: str, secret: str, sid: str) -> Tuple[Optional[bool], str, str]:
+        """(None, '', ''): not an application that may ask. (False, employee ID or '', why): the session has ended ('ended') or belongs to
+        someone who may not manage access ('not-admin'). (True, employee ID, ''): go ahead."""
+        if app not in self.s.setup_link_apps or not self.client_ok(app, secret):
+            return None, "", ""
+        live = self._live(self.db.one("SELECT * FROM session WHERE sid=?", (sid,)), touch=False)
+        if not live:
+            return False, "", "ended"
+        if not self.is_admin(live["emp_id"]):
+            return False, live["emp_id"], "not-admin"
+        return True, live["emp_id"], ""
+
+    def signin_state(self, p, t: int) -> str:
+        """Where a person stands with the IntelliBI sign-in: suspended, blocked (HR status is not a login status), set (has a password),
+        link (no password yet, a setup link is waiting), none (no password, no link)."""
+        if p["suspended"]:
+            return "suspended"
+        if p["hr_status"] not in self.s.login_statuses:
+            return "blocked"
+        if p["password_hash"]:
+            return "set"
+        return "link" if p["setup_hash"] and p["setup_exp"] > t else "none"
+
+    def people_status_for(self, app: str, secret: str, sid: str) -> Optional[Dict[str, Any]]:
+        """For the application's Users page: every person's sign-in state, sign-in e-mail and applications. Never a password or a link."""
+        ok, _who, why = self._asking(app, secret, sid)
+        if ok is None:
+            return None
+        if not ok:
+            return {"ok": False, "why": why}
+        t = int(self.now())
+        people = {}
+        for p in self.db.q("SELECT * FROM person ORDER BY emp_id"):
+            waiting = bool(p["setup_hash"]) and p["setup_exp"] > t
+            people[p["emp_id"]] = {"email": p["email"], "state": self.signin_state(p, t), "link_until": int(p["setup_exp"]) if waiting else 0,
+                                   "apps": self.apps_for(p["emp_id"]), "admin": self.is_admin(p["emp_id"])}
+        return {"ok": True, "people": people, "url": self.s.public_url.rstrip("/")}
+
+    def setup_link_for(self, app: str, secret: str, sid: str, emp_id: str, reset: bool = False, ip: str = "") -> Optional[Dict[str, Any]]:
+        """The same as the Director's "Send setup link" / "Reset password" on /admin, asked from the application. A person who already has
+        a password gets no link unless `reset`. The link of someone who manages access is never made this way (only on /admin itself
+        or with tools/setup_link.py), so an application can never be used to take over the Director's own sign-in."""
+        ok, who, why = self._asking(app, secret, sid)
+        if ok is None:
+            return None
+        emp_id = (emp_id or "").strip()
+        if not ok:
+            if why == "not-admin":
+                self.db.audit(who, "password.setup_link.refused", emp_id, f"from {app}", ip)
+            return {"ok": False, "why": why}
+        if not self.person(emp_id):                       # added to the Employee Master a moment ago: read it now
+            try:
+                self.sync_master(who)
+            except Exception:
+                pass
+        p = self.person(emp_id)
+        if not p:
+            return {"ok": False, "why": "unknown"}
+        if self.is_admin(emp_id):
+            return {"ok": False, "why": "admin"}
+        if p["suspended"]:
+            return {"ok": False, "why": "suspended"}
+        if p["hr_status"] not in self.s.login_statuses:
+            return {"ok": False, "why": "status", "hr_status": p["hr_status"]}
+        out = {"ok": True, "name": p["name"], "email": p["email"], "apps": self.apps_for(emp_id)}
+        if p["password_hash"] and not reset:
+            return dict(out, token="", state="set")
+        name = self.s.apps[app].name if app in self.s.apps else app
+        tok = self.issue_setup(who, emp_id, ip, f"from {name}")
+        if reset:
+            self.revoke_person(emp_id, "password reset by the Director", who)
+        return dict(out, token=tok, url=f"{self.s.public_url.rstrip('/')}/setup?token={tok}", until=int(self.now()) + self.s.setup_hours * 3600, state="link")
 
     # ---------------------------------------------------------------- admin
     def is_admin(self, emp_id: str) -> bool:
@@ -1030,7 +1144,7 @@ class Service:
         return n
 
     CHANGE_ACTIONS = ("access.granted", "access.revoked", "default.set", "person.suspended", "person.reinstated", "person.added",
-                      "password.setup_link", "password.set", "password.changed", "sessions.ended")
+                      "password.setup_link", "password.setup_link.refused", "password.set", "password.changed", "sessions.ended")
 
     def audit_rows(self, limit: int = 50, emp_id: str = "", changes_only: bool = False) -> List[Dict[str, Any]]:
         where, args = [], []
