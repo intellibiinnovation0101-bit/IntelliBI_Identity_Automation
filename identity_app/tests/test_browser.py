@@ -375,3 +375,23 @@ def test_reduced_motion_gets_a_still_silent_card(browser, stack):
     assert "cele" not in card.get_attribute("class").split() and page.locator(".ibi-fxl").count() == 0 and card.locator(".spk").count() == 0
     svc.set_card_setting("IBI-X", "sound", "off")
     ctx.close()
+
+
+def test_director_sees_no_clock_in_any_portal(browser, stack):
+    """28-Dec-2026: the Director's clock is gone in HRIntel and OperationsIntel too, not only in SalesIntel."""
+    urls, svc = stack
+    svc.s.workday_enabled = True
+    svc.s.workday_no_clock_for = ["IBI-0001"]
+    svc.s.apps["placement"].enabled = False
+    ctx = browser.new_context(viewport={"width": 1280, "height": 700})
+    page = ctx.new_page()
+    login(page, urls, "director")
+    page.wait_for_url(urls["sales"] + "/")
+    for name, key in (("HRIntel", "hr"), ("OperationsIntel", "ops")):
+        page.locator("nav.ibi-sw a", has_text=name).click()
+        page.wait_for_url(urls[key] + "/")
+        page.locator("nav.ibi-sw").wait_for()
+        page.wait_for_timeout(2500)
+        assert page.locator(".ibi-clock").count() == 0, key
+    ctx.close()
+    svc.s.workday_no_clock_for = []

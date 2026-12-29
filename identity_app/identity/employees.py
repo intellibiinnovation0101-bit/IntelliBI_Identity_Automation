@@ -7,6 +7,7 @@ import sqlite3
 import time
 from typing import Dict, List
 
+from .brand import brand_name
 from .store import Store
 
 
@@ -20,7 +21,7 @@ def read_master(hr_db_path: str) -> List[Dict[str, str]]:
 
 
 def clean_name(n: str) -> str:
-    return " ".join((n or "").split())
+    return brand_name(" ".join((n or "").split()))
 
 
 def sync(store: Store, rows: List[Dict[str, str]], actor: str = "system") -> Dict[str, object]:
