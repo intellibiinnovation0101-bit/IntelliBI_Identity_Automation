@@ -73,6 +73,11 @@ class Settings:
     festival_weekend_days: List[int] = field(default_factory=lambda: [5, 6])     # Monday = 0; the days that are skipped when looking for "the last working day before"
     wish_belated_days: int = 14            # a birthday or anniversary missed (leave, weekend) is still wished at the next sign-in for up to this many days
     wish_statuses: List[str] = field(default_factory=lambda: ["Active", "Probation"])    # who is wished (and listed); not people on notice
+    chat_enabled: bool = False             # 29-Dec-2026: IntelliBI Chat (Phase 1). Off = no chat ticket is issued and no directory is served; nothing else changes
+    chat_apps: List[str] = field(default_factory=lambda: ["hr", "sales", "ops", "placement"])     # applications that may ask for a chat ticket for the person signed in there (Phase 2: all four; an application still needs its own chat switch on)
+    chat_client: str = "chat"              # the chat service's own client name in credentials/clients.json (reads the directory and the sign-out list)
+    chat_exclude: List[str] = field(default_factory=list)            # employee IDs that never appear on chat (test accounts)
+    chat_ticket_seconds: int = 90          # a chat ticket opens one connection (or renews one) and is useless after this
 
     def path(self, p: str) -> str:
         return p if os.path.isabs(p) else os.path.join(base_dir(), p)

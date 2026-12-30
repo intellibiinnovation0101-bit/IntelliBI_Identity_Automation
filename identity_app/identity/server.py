@@ -23,7 +23,7 @@ from .store import Store
 COOKIE = "ibi_idp"
 STATE_RE = re.compile(r"^[A-Za-z0-9_\-]{8,200}$")
 S2S = ("/api/token", "/api/session/check", "/api/revocations", "/api/day", "/api/day/claim", "/api/day/quiet", "/api/theme",
-       "/api/app/people-status", "/api/app/setup-link")      # 29-Dec-2026: HRIntel's Users page, on behalf of the Director signed in there
+       "/api/app/people-status", "/api/app/setup-link", "/api/chat/ticket", "/api/chat/directory", "/api/chat/away")      # 29-Dec-2026: HRIntel's Users page, on behalf of the Director signed in there
 log = logging.getLogger("identity")
 
 
@@ -312,6 +312,24 @@ def create_app(settings: Optional[Settings] = None, service: Optional[Service] =
         r = svc.revocations(str(b.get("app", "")), str(b.get("secret", "")), int(b.get("since", 0) or 0))
         return JSONResponse(r) if r is not None else err("Not allowed.", 403)
 
+    @app.post("/api/chat/ticket")
+    async def api_chat_ticket(request: Request):          # 29-Dec-2026: IntelliBI Chat (dormant unless chat_enabled)
+        b = await request.json()
+        r = svc.chat_ticket(str(b.get("app", "")), str(b.get("secret", "")), str(b.get("sid", "")))
+        return JSONResponse(r, headers={"Cache-Control": "no-store"}) if r is not None else err("Not allowed.", 403)
+
+    @app.post("/api/chat/directory")
+    async def api_chat_directory(request: Request):
+        b = await request.json()
+        r = svc.chat_directory(str(b.get("app", "")), str(b.get("secret", "")))
+        return JSONResponse(r, headers={"Cache-Control": "no-store"}) if r is not None else err("Not allowed.", 403)
+
+    @app.post("/api/chat/away")                           # 30-Dec-2026: out of office, from HRIntel (employee ID and last day only)
+    async def api_chat_away(request: Request):
+        b = await request.json()
+        r = svc.chat_away(str(b.get("app", "")), str(b.get("secret", "")))
+        return JSONResponse(r, headers={"Cache-Control": "no-store"}) if r is not None else err("Not allowed.", 403)
+
     @app.post("/api/app/people-status")
     async def api_app_people(request: Request):
         b = await request.json()
@@ -373,6 +391,10 @@ def create_app(settings: Optional[Settings] = None, service: Optional[Service] =
     @app.post("/api/admin/access")
     async def a_access(request: Request):
         return await act(request, lambda who, b: svc.set_access(who, str(b.get("emp_id", "")), str(b.get("app", "")), bool(b.get("enabled")), ip(request)))
+
+    @app.post("/api/admin/chat-access")
+    async def a_chat_access(request: Request):
+        return await act(request, lambda who, b: svc.set_chat_access(who, str(b.get("emp_id", "")), bool(b.get("allowed")), ip(request)))
 
     @app.post("/api/admin/default")
     async def a_default(request: Request):

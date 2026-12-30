@@ -925,6 +925,76 @@ class Service:
         rows = self.db.q("SELECT id,ts,sid,emp_id FROM revocation WHERE id>? ORDER BY id LIMIT 500", (since,))
         return {"items": [dict(r) for r in rows], "last": rows[-1]["id"] if rows else since}
 
+    # ---------------------------------------------------------------- chat (29-Dec-2026)
+    def chat_eligible(self, p) -> bool:
+        """Phase 1: everyone who can sign in to IntelliBI (Active, Probation, Notice Period), except the listed test accounts."""
+        return bool(p) and self.can_sign_in(p) and p["emp_id"] not in self.s.chat_exclude and self.chat_allowed(p["emp_id"])
+
+    def chat_allowed(self, emp_id: str) -> bool:
+        """Phase 2: the Director's per-person chat switch. No row = allowed (chat follows who can sign in); a row with 0 = this person is off chat."""
+        r = self.db.one("SELECT allowed FROM chat_access WHERE emp_id=?", (emp_id,))
+        return True if r is None else bool(r["allowed"])
+
+    def set_chat_access(self, actor: str, emp_id: str, allowed: bool, ip: str = "") -> Tuple[bool, str]:
+        if not self.person(emp_id):
+            return False, "Unknown person."
+        self.db.x("INSERT INTO chat_access(emp_id,allowed,updated_by,updated_at) VALUES(?,?,?,?) "
+                  "ON CONFLICT(emp_id) DO UPDATE SET allowed=excluded.allowed, updated_by=excluded.updated_by, updated_at=excluded.updated_at",
+                  (emp_id, 1 if allowed else 0, actor, int(self.now())))
+        self.db.audit(actor, "chat.allowed" if allowed else "chat.blocked", emp_id, "", ip)
+        return True, ""
+
+    def chat_ticket(self, app: str, secret: str, sid: str) -> Optional[Dict[str, Any]]:
+        """A 90-second signed ticket that lets the signed-in person open ONE connection to the chat service. Only for an application listed in
+        `chat_apps`, for a live central session, and only while the person is allowed on chat. Nothing is stored; the chat service verifies it
+        with this service's public key."""
+        if not self.client_ok(app, secret) or app not in self.s.chat_apps:
+            return None
+        if not self.s.chat_enabled:
+            return {"ok": False, "why": "off"}
+        sess = self._live(self.db.one("SELECT * FROM session WHERE sid=?", (sid or "",)), touch=False)
+        if not sess:
+            return {"ok": False, "why": "signed-out"}
+        p = self.person(sess["emp_id"])
+        if app not in self.apps_for(sess["emp_id"]) or not self.chat_eligible(p):
+            return {"ok": False, "why": "not-eligible"}
+        t = int(self.now())
+        claims = {"iss": "intellibi-identity", "aud": "chat", "typ": "chat-ticket", "sub": p["emp_id"], "name": p["name"], "sid": sess["sid"],
+                  "iat": t, "exp": t + self.s.chat_ticket_seconds}
+        return {"ok": True, "ticket": crypto.sign(self.key, claims), "expires": claims["exp"]}
+
+    def chat_directory(self, app: str, secret: str) -> Optional[Dict[str, Any]]:
+        """Who may use chat right now, for the chat service (its own client credential). Name, department, designation, branch, manager, status."""
+        if app != self.s.chat_client or not self.client_ok(app, secret):
+            return None
+        if not self.s.chat_enabled:
+            return {"ok": False, "why": "off", "people": []}
+        from . import hr_lookup
+        extra = hr_lookup.directory(self.s.path(self.s.hr_db_path)) if self.s.hr_db_path else {}
+        out = []
+        for p in self.db.q("SELECT * FROM person ORDER BY name"):
+            if not self.chat_eligible(p):
+                continue
+            e = extra.get(p["emp_id"], {})
+            out.append({"emp_id": p["emp_id"], "name": brand_name(p["name"]), "dept": e.get("dept", ""), "desig": e.get("desig", ""),
+                        "branch": e.get("branch", ""), "mgr": e.get("mgr", ""), "status": p["hr_status"]})
+        return {"ok": True, "people": out}
+
+    def chat_away(self, app: str, secret: str) -> Optional[Dict[str, Any]]:
+        """30-Dec-2026 (chat, out of office): who is on leave today with no punch-in yet, from HRIntel: only the employee ID and the last day of the leave."""
+        if app != self.s.chat_client or not self.client_ok(app, secret):
+            return None
+        if not self.s.chat_enabled:
+            return {"ok": False, "why": "off", "people": []}
+        if not self.s.hr_db_path:
+            return {"ok": False, "why": "no-hr", "people": []}
+        from . import hr_lookup
+        rows, as_of = hr_lookup.away(self.s.path(self.s.hr_db_path), time.strftime("%Y-%m-%d", time.localtime(self.now())))
+        if rows is None:
+            return {"ok": False, "why": "no-list", "people": []}
+        ok = {p["emp_id"] for p in self.db.q("SELECT * FROM person") if self.chat_eligible(p)}
+        return {"ok": True, "as_of": as_of, "people": [{"emp_id": e, "until": u} for e, u in rows if e in ok]}
+
     # ---------------------------------------------------------------- logout
     def _revoke(self, where: str, args: tuple, why: str, emp_id: str, sid: str = "") -> List[str]:
         t = int(self.now())
@@ -1102,7 +1172,7 @@ class Service:
             out.append({"emp_id": p["emp_id"], "name": p["name"], "hr_status": p["hr_status"], "suspended": bool(p["suspended"]),
                         "access": {a: raw.get(a, False) for a in APP_ORDER}, "live_apps": sorted(apps, key=APP_ORDER.index),
                         "default_app": self.default_app(p["emp_id"]), "has_password": bool(p["password_hash"]),
-                        "last_login": p["last_login"]})
+                        "last_login": p["last_login"], "chat": self.chat_allowed(p["emp_id"])})
         return out
 
     def set_access(self, actor: str, emp_id: str, app: str, enabled: bool, ip: str = "") -> Tuple[bool, str]:
@@ -1143,7 +1213,7 @@ class Service:
                     n += 1
         return n
 
-    CHANGE_ACTIONS = ("access.granted", "access.revoked", "default.set", "person.suspended", "person.reinstated", "person.added",
+    CHANGE_ACTIONS = ("access.granted", "access.revoked", "chat.allowed", "chat.blocked", "default.set", "person.suspended", "person.reinstated", "person.added",
                       "password.setup_link", "password.setup_link.refused", "password.set", "password.changed", "sessions.ended")
 
     def audit_rows(self, limit: int = 50, emp_id: str = "", changes_only: bool = False) -> List[Dict[str, Any]]:

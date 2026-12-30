@@ -52,6 +52,27 @@ def people(path: str) -> Dict[str, Dict[str, str]]:
         return {}
 
 
+def directory(path: str) -> Dict[str, Dict[str, str]]:
+    """29-Dec-2026 (chat): employee ID -> department, designation, branch and reporting manager as written in the Employee Master
+    ('' when a column is missing). Read-only. Nothing personal (no birth date, pay or contact detail)."""
+    want = ("dept", "desig", "branch", "mgr")
+    try:
+        con = _con(path)
+        try:
+            have = {r[1] for r in con.execute("PRAGMA table_info(employee)")}
+            cols = [c for c in want if c in have]
+            if not cols:
+                return {}
+            out = {}
+            for r in con.execute("SELECT id,%s FROM employee" % ",".join(cols)):
+                out[r[0]] = {c: (v or "").strip() for c, v in zip(cols, r[1:])}
+            return out
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+
+
 def holiday_days(path: str, first: str, last: str) -> Dict[str, List[str]]:
     """Holiday names from HR's list, by date, for first <= date <= last (YYYY-MM-DD), cleaned for use in a greeting."""
     try:
@@ -92,4 +113,25 @@ def first_punch(path: str, emp_id: str, iso_date: str) -> str:
             con.close()
     except (sqlite3.Error, ValueError, TypeError):
         return ""
+
+
+def away(path: str, today: str):
+    """30-Dec-2026 (chat, out of office): (list of (employee ID, last day of leave) for today, when HRIntel last rebuilt the list as epoch seconds).
+    HRIntel works this out itself (approved leave today and no punch-in 30 minutes after the person's own shift start); only the employee ID and the
+    last day come through here: never the type of leave or the reason. Read-only. (None, 0.0) when the table or the time mark is missing, which
+    chat reads as "HR cannot say right now" (a status someone set by hand still works)."""
+    import time
+    try:
+        con = _con(path)
+        try:
+            mark = con.execute("SELECT v FROM setting WHERE k='chat_away_at'").fetchone()
+            rows = con.execute("SELECT emp_id, until FROM chat_away WHERE d=?", (today,)).fetchall()
+        finally:
+            con.close()
+        if not mark or not mark[0]:
+            return None, 0.0
+        as_of = time.mktime(time.strptime(mark[0], "%Y-%m-%d %H:%M:%S"))
+        return [(r[0], (r[1] or "").strip()) for r in rows], as_of
+    except (sqlite3.Error, ValueError, OverflowError):
+        return None, 0.0
 

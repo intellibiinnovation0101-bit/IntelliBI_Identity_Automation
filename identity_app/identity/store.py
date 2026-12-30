@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS person(
   created_at INTEGER NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS person_email ON person(lower(email));
 CREATE TABLE IF NOT EXISTS alias(email TEXT PRIMARY KEY, emp_id TEXT NOT NULL, expires INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS chat_access(emp_id TEXT PRIMARY KEY, allowed INTEGER NOT NULL, updated_by TEXT NOT NULL DEFAULT '', updated_at INTEGER NOT NULL DEFAULT 0);   -- 29-Dec-2026: IntelliBI Chat, per person; no row = allowed
 CREATE TABLE IF NOT EXISTS app_access(emp_id TEXT NOT NULL, app TEXT NOT NULL, enabled INTEGER NOT NULL,
   updated_by TEXT NOT NULL DEFAULT '', updated_at INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(emp_id, app));
 CREATE TABLE IF NOT EXISTS session(

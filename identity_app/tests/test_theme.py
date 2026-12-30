@@ -40,10 +40,10 @@ def test_restore_deletes_the_row_and_unknown_names_are_refused(idc):
     svc, c, s = idc
     W.central_sign_in(c, "neha@co.test")
     a = sid_of(svc, "IBI-0002")
-    call(c, a, "set", "soft")
-    assert svc.db.one("SELECT theme FROM person_theme WHERE emp_id='IBI-0002'")["theme"] == "soft"
+    call(c, a, "set", "sand")
+    assert svc.db.one("SELECT theme FROM person_theme WHERE emp_id='IBI-0002'")["theme"] == "sand"
     assert call(c, a, "set", "neon").json()["ok"] is False
-    assert call(c, a, "get").json()["theme"] == "soft"
+    assert call(c, a, "get").json()["theme"] == "sand"
     assert call(c, a, "set", "").json() == {"ok": True, "theme": ""}
     assert svc.db.one("SELECT theme FROM person_theme WHERE emp_id='IBI-0002'") is None
     call(c, a, "set", "classic")                                                # Classic is stored as no row, too
@@ -62,7 +62,7 @@ def test_needs_the_application_secret_and_a_live_session(idc):
 def test_the_shared_theme_file_exists_and_is_light_theme_safe():
     from identity import intellibi_theme as T
     css = T.css()
-    assert T.THEMES == ("classic", "soft", "vibrant", "dark", "system")
+    assert T.THEMES == ("classic", "sand", "ocean", "forest", "indigo", "rose", "graphite", "dark", "system")
     # Classic Light is the page as it is: every rule in the theme file is scoped to a chosen theme, except the Appearance row
     for sel in re.findall(r"(?m)^([^{]+)\{", css):
         assert sel.startswith("html[data-theme=") or sel.startswith(".ibi-ap"), sel

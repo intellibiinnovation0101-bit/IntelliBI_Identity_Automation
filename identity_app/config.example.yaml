@@ -35,3 +35,9 @@ celebration_sound_enabled: false      # the celebration sound; off until the Dir
 celebration_sound_level: normal       # soft | normal | lively
 festival_calendar_path: config/festival_calendar.json    # HR's yearly list of festivals that are not holidays
 wish_belated_days: 14                 # a missed birthday or anniversary is wished at the next sign-in, for up to this many days
+
+# 29-Dec-2026: IntelliBI Chat (Phase 1). Everything below is off until chat_enabled is true.
+# chat_enabled: false
+# chat_apps: [hr]                 # applications that may ask for a chat ticket (Phase 1: HRIntel only)
+# chat_exclude: []                # employee IDs that never appear on chat (test accounts)
+# chat_ticket_seconds: 90

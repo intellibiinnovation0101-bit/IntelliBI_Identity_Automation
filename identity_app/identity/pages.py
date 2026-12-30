@@ -134,17 +134,20 @@ function draw(){
     var opts=p.live_apps.map(function(a){return '<option value="'+a+'"'+(a===p.default_app?' selected':'')+'>'+esc(APPS[a])+'</option>';}).join('')||'<option value="">None</option>';
     var st=p.suspended?'<span class="pill bad">Suspended</span>':(p.hr_status==='Relieved'?'<span class="pill bad">Relieved</span>':'<span class="pill ok">'+esc(p.hr_status==='Probation'?'Active':p.hr_status)+'</span>');
     return '<div class="row"><div><b>'+esc(p.name)+'</b>'+(none?' <span class="tag">No applications</span>':'')+(p.has_password?'':' <span class="tag">No password yet</span>')+'<div class="mut s">'+esc(p.hr_status)+'</div></div><div class="mut s">'+p.emp_id+'</div>'+tg+
+      '<div><button class="tg'+(p.chat?' on':'')+'" role="switch" aria-checked="'+p.chat+'" aria-label="Chat for '+esc(p.name)+'" data-chat="'+p.emp_id+'"><span></span></button></div>'+
       '<div><select data-d="'+p.emp_id+'" aria-label="Default application for '+esc(p.name)+'"'+(none?' disabled':'')+'>'+opts+'</select></div><div>'+st+'</div>'+
       '<div><select class="act" data-x="'+p.emp_id+'" aria-label="Actions for '+esc(p.name)+'"><option value="">Actions</option><option value="setup">Send setup link</option><option value="reset">Reset password</option><option value="signout">Sign out everywhere</option><option value="'+(p.suspended?'unsuspend':'suspend')+'">'+(p.suspended?'Reinstate':'Suspend')+'</option></select></div></div>';}).join('');
 }
 function who(id){var p=DATA.filter(function(x){return x.emp_id===id;})[0];return p?p.name:(id||'');}
 function phrase(r){var n=who(r.emp_id),a=APPS[r.detail]||r.detail;
-  switch(r.action){case 'access.granted':return 'granted '+a+' to '+n;case 'access.revoked':return 'removed '+a+' from '+n;case 'default.set':return 'set the default application of '+n+' to '+(a||'none');
+  switch(r.action){case 'access.granted':return 'granted '+a+' to '+n;case 'access.revoked':return 'removed '+a+' from '+n;case 'chat.allowed':return 'switched chat on for '+n;case 'chat.blocked':return 'switched chat off for '+n;case 'default.set':return 'set the default application of '+n+' to '+(a||'none');
   case 'person.suspended':return 'suspended '+n;case 'person.reinstated':return 'reinstated '+n;case 'person.added':return 'added '+n+' from the Employee Master';
   case 'password.setup_link':return 'created a setup link for '+n+(r.detail?' ('+r.detail+')':'');case 'password.setup_link.refused':return 'was refused a setup link for '+n+(r.detail?' ('+r.detail+')':'');case 'password.set':return n+' set a password';case 'password.changed':return n+' changed the password';
   case 'sessions.ended':return 'ended all sessions of '+n+(r.detail?' ('+r.detail+')':'');default:return r.action+' '+n;}}
 function hist(){return api('/api/admin/audit').then(function(j){document.getElementById('hist').innerHTML=j.rows.map(function(r){var d=new Date(r.ts*1000);return '<div class="h"><span class="mut">'+d.toLocaleString([], {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</span><b>'+esc(r.actor===ME?'You':who(r.actor)||r.actor)+'</b><span>'+esc(phrase(r))+'</span></div>';}).join('')||'<div class="h mut">No changes yet.</div>';});}
-document.addEventListener('click',function(e){var b=e.target.closest('button.tg');if(b){var on=b.getAttribute('aria-checked')!=='true';
+document.addEventListener('click',function(e){var b=e.target.closest('button.tg');if(b&&b.dataset.chat){var cn=b.getAttribute('aria-checked')!=='true';if(!cn&&!confirm('Remove chat from '+who(b.dataset.chat)+'? They will not see or send messages until it is switched on again.'))return;
+  api('/api/admin/chat-access',{emp_id:b.dataset.chat,allowed:cn}).then(function(){toast('Saved');return load();}).catch(function(x){toast(x.message,1);});return;}
+  if(b){var on=b.getAttribute('aria-checked')!=='true';
   if(!on&&!confirm('Remove '+(APPS[b.dataset.a])+' from '+b.dataset.e+'?'))return;
   api('/api/admin/access',{emp_id:b.dataset.e,app:b.dataset.a,enabled:on}).then(function(){toast('Saved');return load();}).catch(function(x){toast(x.message,1);});}
   var f=e.target.closest('[data-f]');if(f){FILTER=f.dataset.f;document.querySelectorAll('[data-f]').forEach(function(c){c.classList.toggle('sel',c===f);});draw();}});
@@ -165,8 +168,8 @@ def admin_page(name: str, me: str, apps: dict) -> str:
     import json
     labels = {k: a.name for k, a in apps.items() if a.enabled}
     js = ADMIN_JS.replace("%APPS%", json.dumps(labels)).replace("%ME%", json.dumps(me))
-    cols = "230px 80px 84px 84px 134px 120px 160px 100px minmax(120px,1fr)"
-    th = "".join(f'<div>{escape(t)}</div>' for t in ["Employee", "ID", "SalesIntel", "HRIntel", "OperationsIntel", "PlacementIntel", "Default application", "Status", "Actions"])
+    cols = "230px 80px 84px 84px 134px 120px 62px 160px 100px minmax(120px,1fr)"
+    th = "".join(f'<div>{escape(t)}</div>' for t in ["Employee", "ID", "SalesIntel", "HRIntel", "OperationsIntel", "PlacementIntel", "Chat", "Default application", "Status", "Actions"])
     css = f'''.row,.thead{{display:grid;grid-template-columns:{cols};column-gap:12px;align-items:center;padding:0 20px;border-top:1px solid var(--line);min-height:54px}}
 .thead{{background:#f7f9fc;border-top:0;min-height:42px;font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--mut)}}
 .s{{font-size:12px}}.tg{{width:42px;height:24px;border-radius:12px;border:0;background:#c3cddb;position:relative;cursor:pointer;padding:0}}
@@ -186,7 +189,7 @@ dialog{{border:1px solid var(--line);border-radius:12px;padding:24px;max-width:5
 <p class="mut" style="margin:6px 0 0;font-size:15px">A change applies to the person's next request; an open session follows within about a minute. People are added or relieved in HRIntel.</p>
 <div style="display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap"><input id="q" placeholder="Search employee or ID" aria-label="Search employee or ID" style="width:300px;height:38px;border:1px solid #b7c4d8;border-radius:8px;padding:0 12px;font-size:14px">
 <button class="chipf sel" data-f="all" id="cAll">All</button><button class="chipf" data-f="none" id="cNone">No application</button><div class="grow"></div><button class="btn" id="sync">Read Employee Master</button></div>
-<div style="margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto"><div style="min-width:1200px"><div class="thead">{th}</div><div id="rows"></div></div></div>
+<div style="margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto"><div style="min-width:1330px"><div class="thead">{th}</div><div id="rows"></div></div></div>
 <div style="margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden"><div style="padding:11px 20px;font-size:14px;font-weight:700">Recent changes</div><div id="hist"></div></div></div>
 <dialog id="dlg"><h2 style="margin:0 0 8px;font-size:18px">Setup link</h2><p class="mut" style="font-size:14px;line-height:1.5">Give this link to the person. It works once, for 48 hours, and is shown only now. Nothing has been e-mailed.</p>
 <input id="lnk" readonly style="width:100%;height:42px;border:1px solid #b7c4d8;border-radius:8px;padding:0 10px;font-size:13px"><div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="cp">Select link</button><form method="dialog"><button class="btn pri">Close</button></form></div></dialog>

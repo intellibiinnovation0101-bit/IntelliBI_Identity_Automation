@@ -245,3 +245,20 @@ def test_director_screen_and_api(world):
     assert {"access.granted", "default.set", "password.setup_link"} <= {r["action"] for r in audit}
     r = idc.post("/api/admin/access", json={"emp_id": "IBI-0003", "app": "hr", "enabled": False}, headers=H)
     assert svc.apps_for("IBI-0003") == []
+
+
+def test_director_chat_switch_screen_and_api(world):
+    """29-Dec-2026 (chat Phase 2): the Chat column on the access screen; only the Director can change it; the change is in the history."""
+    svc, clock, s, idc = world
+    sign_in(idc, "harish@co.test")
+    assert idc.post("/api/admin/chat-access", json={"emp_id": "IBI-0003", "allowed": False}, headers=H).status_code == 403
+    idc.get("/logout")
+    sign_in(idc, "director@co.test")
+    page = idc.get("/admin").text
+    assert ">Chat<" in page and "data-chat" in page and "/api/admin/chat-access" in page
+    assert all(p["chat"] is True for p in idc.get("/api/admin/matrix").json()["people"])
+    assert idc.post("/api/admin/chat-access", json={"emp_id": "IBI-0003", "allowed": False}, headers=H).status_code == 200
+    assert svc.chat_allowed("IBI-0003") is False and [p["chat"] for p in idc.get("/api/admin/matrix").json()["people"] if p["emp_id"] == "IBI-0003"] == [False]
+    assert idc.post("/api/admin/chat-access", json={"emp_id": "NOBODY", "allowed": False}, headers=H).status_code == 400
+    assert "chat.blocked" in {r["action"] for r in idc.get("/api/admin/audit").json()["rows"]}
+
