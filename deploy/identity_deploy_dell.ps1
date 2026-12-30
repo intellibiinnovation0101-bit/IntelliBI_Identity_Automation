@@ -7,12 +7,14 @@
 #    5. push dev -> main -> prod.
 #  Ends with a banner: PUBLISHED / NOT PUBLISHED. It never force-pushes.
 # ===========================================================================
+param([switch]$Retest, [switch]$Serial)
 $ErrorActionPreference = 'Continue'
 $env:GIT_TERMINAL_PROMPT = '0'
 $Here = $PSScriptRoot
 $Repo = Split-Path $Here -Parent
 $App  = Join-Path $Repo 'identity_app'
 $Url  = 'https://github.com/intellibiinnovation0101-bit/IntelliBI_Identity_Automation.git'
+. (Join-Path $PSScriptRoot 'fasttest.ps1')        # 30-Dec-2026: parallel tests, failures re-run alone, skipped when nothing changed
 $LogDir = Join-Path $Here 'logs'
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $Log = Join-Path $LogDir ("dell_{0}.log" -f (Get-Date -Format 'yyyyMMdd_HHmmss'))
@@ -24,7 +26,9 @@ function Git([string[]]$GitArgs) {
     $out = & cmd.exe /c "git -c safe.directory=* -C `"$Repo`" $($GitArgs -join ' ') 2>&1"
     return @{ code = $LASTEXITCODE; out = ($out -join "`n") }
 }
-function Step([string]$t) { Write-Host ""; Write-Host $t -ForegroundColor Cyan }
+$script:StepTimes = @(); $script:StepCur = $null
+function Close-Step { if ($script:StepCur) { $script:StepTimes += ,@($script:StepCur[0], ((Get-Date) - $script:StepCur[1]).TotalSeconds); $script:StepCur = $null } }
+function Step([string]$t) { Close-Step; $script:StepCur = @($t, (Get-Date)); Write-Host ""; Write-Host $t -ForegroundColor Cyan }
 function Ok([string]$t)   { Write-Host "      OK  $t" -ForegroundColor Green }
 function Warn([string]$t) { Write-Host "      !   $t" -ForegroundColor Yellow }
 function Done([bool]$ok, [string]$detail) {
@@ -33,6 +37,9 @@ function Done([bool]$ok, [string]$detail) {
     Write-Host ("=" * 78)
     if ($ok) { Write-Host "  PUBLISHED" -ForegroundColor Green } else { Write-Host "  NOT PUBLISHED" -ForegroundColor Red }
     Write-Host "  $detail"
+    Close-Step
+    $slow = @($script:StepTimes | Where-Object { $_[1] -ge 5 } | ForEach-Object { "{0} {1}:{2:00}" -f ((($_[0] -replace '^\[\d+/\d+\] ', '') -split ' \(')[0]), [int][Math]::Floor($_[1] / 60), [int]($_[1] % 60) })
+    if ($slow.Count) { Write-Host ("  Time per step: " + ($slow -join ' | ')) -ForegroundColor DarkGray }
     Write-Host "  ($secs s - log: $Log)"
     Write-Host ("=" * 78)
     try { Stop-Transcript | Out-Null } catch {}
@@ -96,10 +103,12 @@ if (-not (Test-Path $stamp) -or ((Get-Content $stamp -ErrorAction SilentlyContin
     Set-Content -Path $stamp -Value $h
 }
 Push-Location $App
-$lines = & $vpy -m pytest -o addopts="" -q -p no:cacheprovider --ignore=tests\test_browser.py --ignore=tests\test_alerts_browser.py 2>&1
-$code = $LASTEXITCODE
+$ft = Invoke-FastPytest -Py $vpy -BaseArgs @('-m','pytest','-o','addopts=','-q','-p','no:cacheprovider','--ignore=tests\test_browser.py','--ignore=tests\test_alerts_browser.py') `
+    -Repo $Repo -WorkDir $App -StateFile (Join-Path $LogDir 'tests_ok.json') -Retest:$Retest -Serial:$Serial -Extra ($h)
+$code = $ft.Rc
+$lines = $ft.Output
 Pop-Location
-$summary = ($lines | Where-Object { $_ -match '\d+ (passed|failed|error)' } | Select-Object -Last 1)
+$summary = $ft.Summary
 if ($code -ne 0) {
     $lines | Select-Object -Last 25 | ForEach-Object { Write-Host "      $_" }
     Git @('reset','-q') | Out-Null
