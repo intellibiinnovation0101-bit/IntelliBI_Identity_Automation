@@ -53,7 +53,7 @@ function Get-PytestSummary([string[]]$Out) {
 
 # -> object with Rc (0 = passed), Summary, Output. BaseArgs is the full serial command after python (e.g. -m pytest -q ... tests).
 function Invoke-FastPytest([string]$Py, [string[]]$BaseArgs, [string]$Repo, [string]$WorkDir, [string]$StateFile,
-                           [switch]$Retest, [switch]$Serial, [string]$Extra = "") {
+                           [switch]$Retest, [switch]$Serial, [string]$Extra = "", [string[]]$Paths = @()) {
     $fp = Get-CodeFingerprint $Repo $Extra
     $state = $null
     if (Test-Path $StateFile) { try { $state = Get-Content $StateFile -Raw | ConvertFrom-Json } catch { $state = $null } }
@@ -85,7 +85,8 @@ function Invoke-FastPytest([string]$Py, [string[]]$BaseArgs, [string]$Repo, [str
         foreach ($line in $out) { if ($line -match '^(?:FAILED|ERROR) (.+?)(?: - .*)?$' -and ($ids -notcontains $Matches[1])) { $ids += $Matches[1] } }
         if ($ids.Count -gt 0 -and $ids.Count -le 80) {
             Write-FastInfo "$($ids.Count) test(s) failed in the parallel run - running them again on their own to be sure ..."
-            $r2 = Invoke-PytestLines $Py (@($BaseArgs) + @("-rfE") + $ids) $WorkDir
+            $alone = @($BaseArgs | Where-Object { $Paths -notcontains $_ })     # the failed test ids replace the folder argument (e.g. tests)
+            $r2 = Invoke-PytestLines $Py ($alone + @("-rfE") + $ids) $WorkDir
             if ($r2.Rc -eq 0) { $summary = "$summary; the $($ids.Count) that failed passed again on their own"; $rc = 0 }
             else { $out = $r2.Out; $rc = $r2.Rc; $summary = Get-PytestSummary $out }
         } else {
