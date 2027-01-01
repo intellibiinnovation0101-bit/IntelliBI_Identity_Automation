@@ -221,7 +221,8 @@ class SSOClient:
         t = self.now()
         hit = self._day.get(sid)
         if hit and t - hit[0] < 15:
-            return hit[1]
+            b = hit[1]
+            return dict(b, now=int(b["now"] + (t - hit[0]))) if isinstance(b, dict) and "now" in b else b     # the server's clock moves on while the answer is kept: every portal draws the same second
         r = self._post("/api/day", {"app": self.cfg.app, "secret": self.cfg.secret, "sid": sid})
         if r is None:
             return hit[1] if hit else {"enabled": False}

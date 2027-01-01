@@ -22,6 +22,7 @@ def owe_reminder(svc, seconds_left, emp="IBI-0001"):
     svc.db.x("DELETE FROM work_alert WHERE emp_id=?", (emp,))
     svc.db.x("INSERT OR REPLACE INTO work_day(emp_id,day,first_login,welcome,reminder) VALUES(?,?,?,?,?)",
              (emp, svc._day_key(now), now - 9 * 3600 + seconds_left, "1", ""))
+    svc.db.x("INSERT OR REPLACE INTO work_punch(emp_id,day,at) VALUES(?,?,?)", (emp, svc._day_key(now), now - 9 * 3600 + seconds_left))     # the day started at this punch-in
 
 
 def open_hidden(browser, mode):

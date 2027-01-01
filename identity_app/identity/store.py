@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS person_theme(emp_id TEXT PRIMARY KEY, theme TEXT NOT 
 CREATE TABLE IF NOT EXISTS work_alert(emp_id TEXT NOT NULL, day TEXT NOT NULL, stage TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(emp_id, day, stage));
 CREATE TABLE IF NOT EXISTS work_day(emp_id TEXT NOT NULL, day TEXT NOT NULL, first_login INTEGER NOT NULL,
   welcome TEXT NOT NULL DEFAULT '', reminder TEXT NOT NULL DEFAULT '', PRIMARY KEY(emp_id, day));
+CREATE TABLE IF NOT EXISTS work_punch(emp_id TEXT NOT NULL, day TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(emp_id, day));   -- 01-Jan-2027: the punch-in once seen, so a later failed read of HRIntel never takes it away
 """
 
 

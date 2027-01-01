@@ -1,7 +1,7 @@
 """Header clock (working day): the daily record, the application route, and that reading it never keeps a session alive."""
 from conftest import SECRETS
 from fastapi.testclient import TestClient
-from world import browser_open, central_sign_in, identity_client, identity_poster
+from world import browser_open, central_sign_in, identity_client, identity_poster, punch
 
 from identity.sso_client import SSOClient, SSOConfig
 from fastapi import FastAPI
@@ -12,6 +12,7 @@ IST = 330 * 60
 
 def sid_of(svc, emp="IBI-0002"):
     _tok, sid = svc.new_session(emp)
+    punch(svc, emp)                                        # the day starts at the biometric punch-in: this person punches in as they sign in
     return sid
 
 
@@ -307,48 +308,103 @@ def _punches(svc, rows, emp="IBI-0002", bio="23", in_m=None):
     con.close()
 
 
+def signin_only(svc, emp="IBI-0002"):
+    _tok, sid = svc.new_session(emp)                       # signs in without punching
+    return sid
+
+
 def test_day_starts_at_the_first_punch_of_the_day(env):
     svc, clock, s = env
     _punches(svc, ["2027-01-15 09:05:30", "2027-01-15 13:00:00", "2027-01-14 18:30:00"])
-    sid = sid_of(svc)                                      # signs in at 13:30 India time
+    sid = signin_only(svc)                                 # signs in at 13:30 India time
     d = svc.day("sales", SECRETS["sales"], sid)
-    assert d["src"] == "punch" and d["start"] == int(clock.t) - (4 * HOUR + 24 * 60 + 30)
-    assert d["logoff"] == d["start"] + 9 * HOUR
+    assert d["state"] == "ok" and d["src"] == "punch" and d["start"] == int(clock.t) - (4 * HOUR + 24 * 60 + 30)
+    assert d["logoff"] == d["start"] + 9 * HOUR and d["th"] == [330 * 60, 530 * 60]
 
 
-def test_no_punch_yet_falls_back_to_the_sign_in_and_then_switches(env):
+def test_not_yet_loaded_is_a_wait_never_a_missing_punch(env):
+    """1-Jan-2027: a person punched in, signed in, and the portal said "Punch-In Not Detected", because somebody else's punch was already in
+    HRIntel. The loader runs on a schedule: a punch newer than HRIntel's data is not loaded yet, which is a wait."""
     svc, clock, s = env
-    sid = sid_of(svc)
+    _punches(svc, ["2027-01-15 09:00:00"], emp="IBI-0003", bio="24")          # others' punches from the 9:20 load are in; this person punched after that load
+    d = svc.day("sales", SECRETS["sales"], signin_only(svc))                   # signs in at 13:30, data reaches only 09:00
+    assert d["state"] == "sync" and d["start"] is None
+    _punches(svc, ["2027-01-15 13:35:00"], emp="IBI-0003", bio="24")          # the data reaches past the sign-in but by less than the grace minutes
+    assert svc.day("sales", SECRETS["sales"], signin_only(svc))["state"] == "sync"
+
+
+def test_no_punch_means_no_countdown_and_the_portal_sign_in_never_starts_it(env):
+    svc, clock, s = env
+    sid = signin_only(svc)                                 # signs in at 13:30 India time
+    clock.t += 20 * 60
+    _punches(svc, ["2027-01-15 13:50:00"], emp="IBI-0003", bio="24")          # HRIntel's data now reaches well past the sign-in, and this person is not in it
     d = svc.day("sales", SECRETS["sales"], sid)
-    assert d["src"] == "signin" and d["start"] == int(clock.t)
-    _punches(svc, ["2027-01-15 09:00:00"])                 # the hourly load brings the punch in
-    d2 = svc.day("sales", SECRETS["sales"], sid)
-    assert d2["src"] == "punch" and d2["start"] < d["start"]
+    assert d["enabled"] and d["state"] == "missing" and d["start"] is None and d["logoff"] is None and d["src"] == "none"
+    assert d["r"] == 0 and d["al"] == 0 and d["w"] == 1                       # no reminder or alert without a logoff time; the welcome is not affected
+    assert svc.claim_card("sales", SECRETS["sales"], sid, "reminder") == {"card": None}
+    assert svc.claim_card("sales", SECRETS["sales"], sid, "alert1") == {"alert": 0, "owed": 0}
+    clock.t += 3 * HOUR
+    assert svc.day("sales", SECRETS["sales"], signin_only(svc))["state"] == "missing"       # a later sign-in does not start it either
+    clock.t -= 3 * HOUR + 20 * 60
+
+
+def test_nobody_has_punched_yet_is_a_sync_delay_not_a_missing_punch(env):
+    svc, clock, s = env
+    d = svc.day("sales", SECRETS["sales"], signin_only(svc))
+    assert d["state"] == "sync" and d["start"] is None and d["logoff"] is None
+    svc.s.hr_db_path = svc.s.hr_db_path + ".missing"                           # HRIntel's data cannot be read at all
+    d2 = svc.day("sales", SECRETS["sales"], signin_only(svc, "IBI-0003"))
+    assert d2["state"] == "sync" and d2["start"] is None
+
+
+def test_a_punch_that_arrives_later_starts_the_timer_from_the_actual_punch_time(env):
+    svc, clock, s = env
+    _punches(svc, ["2027-01-15 09:30:00"], emp="IBI-0003", bio="24")
+    sid = signin_only(svc)
+    assert svc.day("sales", SECRETS["sales"], sid)["state"] == "sync"             # punched a moment ago: not loaded yet
+    clock.t += 20                                                              # the attendance load brings this person's punch in; same session, no new sign-in
+    _punches(svc, ["2027-01-15 09:00:00"])
+    d = svc.day("sales", SECRETS["sales"], sid)
+    assert d["state"] == "ok" and d["start"] == int(1800000000) - (4 * HOUR + 30 * 60) and d["r"] == 1
+    assert svc.day("hr", SECRETS["hr"], sid)["start"] == d["start"] and svc.day("ops", SECRETS["ops"], sid)["start"] == d["start"]   # the same start in every portal
+
+
+def test_a_punch_once_seen_is_kept_when_hrintel_cannot_be_read_later(env):
+    svc, clock, s = env
+    _punches(svc, ["2027-01-15 09:00:00"])
+    sid = signin_only(svc)
+    first = svc.day("sales", SECRETS["sales"], sid)
+    assert first["state"] == "ok"
+    svc.s.hr_db_path = svc.s.hr_db_path + ".missing"
+    again = svc.day("sales", SECRETS["sales"], sid)
+    assert again["state"] == "ok" and again["start"] == first["start"]         # a failed attendance read never resets or hides the timer
 
 
 def test_in_time_of_the_attendance_day_is_used_when_there_is_no_raw_punch(env):
     svc, clock, s = env
     _punches(svc, [], in_m=9 * 60 + 10)
-    d = svc.day("sales", SECRETS["sales"], sid_of(svc))
-    assert d["src"] == "punch" and d["start"] == int(clock.t) - (4 * HOUR + 20 * 60)
+    d = svc.day("sales", SECRETS["sales"], signin_only(svc))
+    assert d["state"] == "ok" and d["src"] == "punch" and d["start"] == int(clock.t) - (4 * HOUR + 20 * 60)
 
 
-def test_person_without_a_device_id_or_unreadable_hr_data_uses_the_sign_in(env):
+def test_person_without_a_device_id_or_a_future_punch_is_missing_not_signed_in(env):
     svc, clock, s = env
+    sid = signin_only(svc)
+    sid3 = signin_only(svc, "IBI-0003")
+    clock.t += 20 * 60
+    _punches(svc, ["2027-01-15 13:50:00"], emp="IBI-0004", bio="25")           # HRIntel's data reaches past both sign-ins
     _punches(svc, ["2027-01-15 09:00:00"], bio="")
-    assert svc.day("sales", SECRETS["sales"], sid_of(svc))["src"] == "signin"
-    svc.s.hr_db_path = svc.s.hr_db_path + ".missing"
-    assert svc.day("sales", SECRETS["sales"], sid_of(svc, "IBI-0003"))["src"] == "signin"
+    assert svc.day("sales", SECRETS["sales"], sid)["state"] == "missing"
+    _punches(svc, ["2027-01-15 23:00:00"], emp="IBI-0003", bio="24")           # later than now: not plausible
+    d = svc.day("sales", SECRETS["sales"], sid3)
+    assert d["state"] == "missing" and d["start"] is None and d["w"] == 1
 
 
-def test_a_punch_in_the_future_is_ignored_and_the_welcome_still_follows_the_sign_in(env):
+def test_a_late_punch_on_a_person_with_a_sign_in_keeps_the_welcome_following_the_sign_in(env):
     svc, clock, s = env
-    _punches(svc, ["2027-01-15 23:00:00"])                 # later than now: not plausible
-    assert svc.day("sales", SECRETS["sales"], sid_of(svc))["src"] == "signin"
-    svc2_punch = ["2027-01-15 08:00:00"]
-    _punches(svc, svc2_punch, emp="IBI-0003", bio="24")
-    d = svc.day("sales", SECRETS["sales"], sid_of(svc, "IBI-0003"))       # punched at 08:00, signs in at 13:30 -> day started long ago
-    assert d["src"] == "punch" and d["w"] == 1                               # the welcome is owed for a first sign-in, whatever the punch time
+    _punches(svc, ["2027-01-15 08:00:00"], emp="IBI-0003", bio="24")
+    d = svc.day("sales", SECRETS["sales"], signin_only(svc, "IBI-0003"))       # punched at 08:00, signs in at 13:30 -> day started long ago
+    assert d["state"] == "ok" and d["w"] == 1                                    # the welcome is owed for a first sign-in, whatever the punch time
 
 
 # ---------------------------------------------------------------- the Director gets no clock, no logoff reminder and no alert

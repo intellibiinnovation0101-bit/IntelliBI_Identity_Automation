@@ -53,6 +53,9 @@ class Settings:
     workday_enabled: bool = True           # the header clock; false removes it in every portal at the next page load
     workday_no_clock_for: List[str] = field(default_factory=lambda: ["IBI-0001"])   # employee IDs (the Director) who get no clock, no logoff time and no logoff reminder or alert; the welcome card stays
     workday_hours: float = 9.0             # length of the working day counted from the first sign-in of the day
+    workday_amber_after_minutes: int = 330     # the clock is red until this much time has been worked (5 h 30 min), then amber
+    workday_green_after_minutes: int = 530     # ... and green from here (8 h 50 min, 10 minutes before the 9 hours are done); after 9 h it counts up as +HH:MM:SS
+    workday_punch_grace_minutes: int = 10  # "Punch-In Not Detected" (red) only once HRIntel's attendance data reaches this far past the person's sign-in; before that the punch may just not be loaded yet (amber)
     workday_cards_enabled: bool = True     # the start-of-day welcome and the logoff reminder; false keeps only the clock
     workday_reminder_minutes: int = 5      # how long before the logoff time the reminder appears
     reminder_alerts_enabled: bool = True   # a system notification and a flashing tab title before logoff when the person is in another tab; the Director can switch it off

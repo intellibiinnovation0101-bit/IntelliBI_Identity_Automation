@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -38,6 +39,23 @@ def make_hr_db(path):
     con = sqlite3.connect(path)
     con.execute("CREATE TABLE employee(id TEXT PRIMARY KEY,name TEXT,email TEXT,status TEXT,desig TEXT,dept TEXT,mgr TEXT)")
     con.executemany("INSERT INTO employee VALUES(?,?,?,?,?,?,?)", [(i, n, e, s, "", "", "") for i, n, e, s in PEOPLE])
+    con.commit()
+    con.close()
+
+
+def punch(svc, emp_id, at=None):
+    """A biometric punch for this person at epoch `at` (default: now), stored the way HRIntel keeps it (India time, device user id = the Employee Master's `bio`).
+    Since 1-Jan-2027 the working-day clock starts only from a punch-in, so a test that needs a running clock punches in first."""
+    t = svc.now() if at is None else at
+    con = sqlite3.connect(svc.s.hr_db_path)
+    try:
+        con.execute("ALTER TABLE employee ADD COLUMN bio TEXT")
+    except sqlite3.OperationalError:
+        pass
+    bio = emp_id[-4:]
+    con.execute("UPDATE employee SET bio=? WHERE id=?", (bio, emp_id))
+    con.execute("CREATE TABLE IF NOT EXISTS raw_punch(id INTEGER PRIMARY KEY, user_id TEXT, at TEXT)")
+    con.execute("INSERT INTO raw_punch(user_id,at) VALUES(?,?)", (bio, time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t + 330 * 60))))
     con.commit()
     con.close()
 

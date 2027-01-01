@@ -178,8 +178,20 @@ def test_tentative_dates_are_listed_for_the_director(world):
 def test_celebration_code_is_a_separate_file_only_asked_for_on_a_celebration_day():
     from identity.sso_switcher import cards_script, script
     core, fx = cards_script(), cards_script(True)
-    assert len(core) < 15000 and len(fx) < 32000
+    assert len(core) < 16000 and len(fx) < 32000
     for word in ("AudioContext", "ibi-fxl", "ibi-fw", "repeating-conic-gradient", "createOscillator", "th-diwali"):
         assert word not in core and word in fx or word == "th-diwali" and word not in core
     assert "?fx=1" in core and "window.__ibiFx" in core and "window.__ibiFx" in fx          # the card asks for it, and shows without it if it cannot be had
-    assert len(script()) < 13500                                                           # the header script grew only by the background-tab alert
+    assert len(script()) < 15000                                                           # the header script grew by the background-tab alert and (1-Jan-2027) the clock colours and states
+
+
+def test_card_layers_stack_in_the_right_order_and_the_card_is_centred_by_a_stage():
+    """1-Jan-2027: the confetti and fireworks layer was drawn over the card text; the card sat fixed at the top right."""
+    import re
+    from identity.sso_switcher import CARDS_CSS, CARDS_FX_CSS
+    stage = int(re.search(r"\.ibi-stage\{[^}]*z-index:(\d+)", CARDS_CSS).group(1))
+    fxl = int(re.search(r"\.ibi-fxl\{[^}]*z-index:(\d+)", CARDS_FX_CSS).group(1))
+    assert stage > fxl                                       # the celebration plays behind the card, never over its words
+    assert "top:66px" not in CARDS_CSS and "right:16px" not in CARDS_CSS
+    assert "position:relative" in re.search(r"^\.ibi-pop\{[^}]*\}", CARDS_CSS, re.M).group(0)
+    assert ".ibi-pop .mono" in CARDS_FX_CSS and ".ibi-pop .mot" in CARDS_FX_CSS     # the occasion-kit layers are styled, not left as loose inline text

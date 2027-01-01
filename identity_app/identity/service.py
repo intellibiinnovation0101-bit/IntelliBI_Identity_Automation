@@ -175,20 +175,43 @@ class Service:
         if self.s.workday_enabled:
             self._work_row(emp_id, self.now(), create=True)
 
-    def _punch_in(self, emp_id: str, day: str, t: float) -> int:
-        """The person's first punch of that working day from HRIntel (read-only), as a UTC timestamp; 0 when there is none yet, the
-        person has no device id, HRIntel's data cannot be read, or the punch is not plausible (in the future, or more than a day old)."""
-        if not self.s.hr_db_path:
-            return 0
-        try:
-            from . import hr_lookup
-            at = hr_lookup.first_punch(self.s.path(self.s.hr_db_path), emp_id, day)
-            if not at:
-                return 0
-            ts = calendar.timegm(time.strptime(at, "%Y-%m-%d %H:%M:%S")) - self.s.workday_utc_offset_minutes * 60
-        except Exception:
-            return 0
-        return int(ts) if t - 86400 < ts <= t + 120 else 0
+    def _punch(self, emp_id: str, day: str, t: float, signed: float = 0) -> Tuple[int, str]:
+        """(punch time as a UTC timestamp, state) for that working day, read from HRIntel (read-only).
+        state: 'ok' the first biometric punch is known; 'missing' the person has no valid punch although HRIntel's attendance data already reaches
+        past their sign-in (by the grace minutes), so a punch made before signing in would be there; 'sync' it cannot be told yet: HRIntel's data
+        cannot be read, or it does not yet reach the sign-in (the biometric loader runs on a schedule, so a punch made a few minutes ago is often
+        not loaded yet: that is a wait, never "missing"). A punch once seen is kept, so a later failed read never takes it away."""
+        kept = self.db.one("SELECT at FROM work_punch WHERE emp_id=? AND day=?", (emp_id, day))
+        kept_ts = int(kept["at"]) if kept else 0
+        ts, state = 0, "sync"
+        if self.s.hr_db_path:
+            try:
+                from . import hr_lookup
+                path = self.s.path(self.s.hr_db_path)
+                at, st = hr_lookup.first_punch_state(path, emp_id, day)
+                if st == "ok":
+                    ts = calendar.timegm(time.strptime(at, "%Y-%m-%d %H:%M:%S")) - self.s.workday_utc_offset_minutes * 60
+                    if t - 86400 < ts <= t + 120:
+                        state = "ok"
+                    else:
+                        ts, state = 0, "missing"
+                elif st == "missing":
+                    state = "sync"
+                    mark = hr_lookup.punch_watermark(path)
+                    if mark and mark != "x" and signed:
+                        reach = calendar.timegm(time.strptime(mark, "%Y-%m-%d %H:%M:%S")) - self.s.workday_utc_offset_minutes * 60
+                        if reach >= signed + self.s.workday_punch_grace_minutes * 60:
+                            state = "missing"
+            except Exception:
+                ts, state = 0, "sync"
+        if state == "ok":
+            if not kept_ts or ts < kept_ts:
+                self.db.x("INSERT OR REPLACE INTO work_punch(emp_id,day,at) VALUES(?,?,?)", (emp_id, day, int(ts)))
+            return int(min(ts, kept_ts) if kept_ts else ts), "ok"           # the first punch of the day, even if a later read no longer lists an earlier one
+        if kept_ts:
+            return kept_ts, "ok"
+        return 0, state
+
 
     def day(self, app: str, secret: str, sid: str) -> Optional[Dict[str, Any]]:
         """Application call for the header clock: when the person first signed in today and when the day ends.
@@ -203,16 +226,21 @@ class Service:
         t = self.now()
         row = self._work_row(live["emp_id"], t, create=True)
         signed = int(row["first_login"])
-        punch = self._punch_in(row["emp_id"], row["day"], t)
-        start = punch or signed                            # the day starts at the biometric punch-in; the first sign-in only until the punch is known
-        logoff = int(start + self.s.workday_hours * 3600)
-        out = {"enabled": True, "start": start, "logoff": logoff, "hours": self.s.workday_hours, "now": int(t), "src": "punch" if punch else "signin"}
+        punch, state = self._punch(row["emp_id"], row["day"], t, signed)
+        # the day starts ONLY at the biometric punch-in, never at the portal sign-in: with no valid punch there is no countdown, and the clock says why
+        out = {"enabled": True, "hours": self.s.workday_hours, "now": int(t), "state": state,
+               "th": [self.s.workday_amber_after_minutes * 60, self.s.workday_green_after_minutes * 60]}
+        if state == "ok":
+            out.update({"start": punch, "logoff": int(punch + self.s.workday_hours * 3600), "src": "punch"})
+        else:
+            out.update({"start": None, "logoff": None, "src": "none"})
+        logoff = out["logoff"]
         if self.s.workday_cards_enabled:                   # which cards are still owed today (the text is fetched only when one is shown)
             local_hour = int(((signed + self.s.workday_utc_offset_minutes * 60) % 86400) // 3600)
             out["w"] = int(not row["welcome"] and t - signed < 45 * 60 and local_hour < self.s.workday_welcome_until_hour)
-            out["r"] = int(not row["reminder"] and t - logoff < 2 * 3600)           # owed; it is shown when the time left reaches `rm` minutes
+            out["r"] = int(state == "ok" and not row["reminder"] and t - logoff < 2 * 3600)   # owed; it is shown when the time left reaches `rm` minutes (never without a punch-in)
             out["rm"] = self.s.workday_reminder_minutes
-            out["al"] = int(self.card_settings()["alert"])           # whether a person in another tab is alerted (notification, flashing title)
+            out["al"] = int(state == "ok" and self.card_settings()["alert"])           # whether a person in another tab is alerted (notification, flashing title)
         if live["emp_id"] in self.s.workday_no_clock_for:             # the Director: no clock, no logoff reminder, no alert (the welcome card is kept)
             out["clock"], out["r"], out["al"] = 0, 0, 0
         return out
@@ -226,7 +254,7 @@ class Service:
         d = self.day(app, secret, sid)
         if not d or not d.get("enabled") or kind not in ("welcome", "reminder") or not d.get("w" if kind == "welcome" else "r"):
             return {"card": None}
-        if kind == "reminder" and d["logoff"] - d["now"] > self.s.workday_reminder_minutes * 60 + 10:      # not yet time (10 s of clock tolerance)
+        if kind == "reminder" and (d.get("logoff") is None or d["logoff"] - d["now"] > self.s.workday_reminder_minutes * 60 + 10):      # not yet time (10 s of clock tolerance)
             return {"card": None}
         live = self._live(self.db.one("SELECT * FROM session WHERE sid=?", (sid,)), touch=False)
         row = self._work_row(live["emp_id"], self.now(), create=False)
@@ -256,6 +284,8 @@ class Service:
         none = {"alert": 0, "owed": 0}
         d = self.day(app, secret, sid)
         if not d or not d.get("enabled") or not d.get("al") or not d.get("r"):
+            return none
+        if d.get("logoff") is None:
             return none
         left = d["logoff"] - d["now"]
         if left <= 0 or left > (self.s.workday_reminder_minutes * 60 if kind == "alert1" else 60) + 10:

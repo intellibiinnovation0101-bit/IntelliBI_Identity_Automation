@@ -104,6 +104,14 @@ def build(tmp: str):
     con = sqlite3.connect(hr)
     con.execute("CREATE TABLE employee(id TEXT PRIMARY KEY,name TEXT,email TEXT,status TEXT,desig TEXT,dept TEXT,mgr TEXT)")
     con.executemany("INSERT INTO employee VALUES(?,?,?,?,?,?,?)", [(i, n, f"{e}@demo.intellibi.test", st, "", "", "") for i, n, e, st in PEOPLE])
+    # everybody has punched in a little while ago (India time), so the demo clocks run; the working-day clock starts only from a biometric punch-in
+    con.execute("ALTER TABLE employee ADD COLUMN bio TEXT")
+    con.execute("CREATE TABLE raw_punch(id INTEGER PRIMARY KEY, user_id TEXT, at TEXT)")
+    ist = time.time() + 330 * 60
+    at = max(ist - 9000, ist - ist % 86400 + 60)
+    for i, *_ in PEOPLE:
+        con.execute("UPDATE employee SET bio=? WHERE id=?", (i[-4:], i))
+        con.execute("INSERT INTO raw_punch(user_id,at) VALUES(?,?)", (i[-4:], time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(at))))
     con.commit()
     con.close()
     os.makedirs(os.path.join(tmp, "credentials"), exist_ok=True)

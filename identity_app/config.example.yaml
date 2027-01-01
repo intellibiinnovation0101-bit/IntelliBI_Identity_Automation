@@ -14,6 +14,9 @@ setup_link_apps: [hr]                 # applications that may ask for a setup li
 # Working-hours clock and daily cards (all optional; the values shown are the defaults)
 workday_enabled: true                 # the header clock; false removes it from every portal
 workday_hours: 9                      # length of the working day, counted from the first sign-in of the day
+workday_amber_after_minutes: 330      # the clock is red until this much has been worked (5 h 30 min), then amber
+workday_green_after_minutes: 530      # green from 8 h 50 min; after the 9 hours it counts up as +HH:MM:SS, still green
+workday_punch_grace_minutes: 10       # "Punch-In Not Detected" (red) only once HRIntel's attendance data reaches this far past the sign-in; before that: amber "Attendance sync pending"
 workday_cards_enabled: true           # the start-of-day welcome and the logoff reminder
 workday_reminder_minutes: 5           # how long before the logoff time the reminder appears
 reminder_alerts_enabled: true         # a notification and a flashing tab title when the person is in another tab; the Director can switch it off

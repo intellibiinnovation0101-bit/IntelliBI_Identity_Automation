@@ -21,6 +21,8 @@ CSS = r"""
 .ibi-dd-note{padding:9px 14px;font-size:12px;color:#52627a;border-top:1px solid #dfe5ee}
 .ibi-clock{display:inline-flex;align-items:center;gap:6px;margin-left:14px;padding:7px 0 7px 14px;border-left:1px solid #dfe5ee;align-self:center;font-family:Inter,"Segoe UI",system-ui,Roboto,Arial,sans-serif;font-size:16px;line-height:1;font-weight:600;color:#07234a;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default}
 .ibi-clock svg{width:16px;height:16px;color:#035fff;flex:none}.ibi-ck-l{font-weight:500;color:#52627a}
+.ibi-clock.ibi-ck-r,.ibi-clock.ibi-ck-r svg{color:#c62828}.ibi-clock.ibi-ck-a,.ibi-clock.ibi-ck-a svg{color:#b86e00}.ibi-clock.ibi-ck-g,.ibi-clock.ibi-ck-g svg{color:#0b8a5b}
+.ibi-clock .ibi-ck-l{color:#52627a}
 @media (max-width:899px){.ibi-ck-l{display:none}}@media (max-width:520px){.ibi-clock{margin-left:8px;padding-left:8px}}
 .topbar .brand img{flex:none;height:28px;width:auto}
 @media (min-width:900px){.topbar .in{max-width:none!important;margin:0!important;padding-left:16px!important;padding-right:16px!important}}
@@ -79,11 +81,20 @@ JS = r"""
   var CK={d:null,skew:0,el:null,tick:null,poll:null,busy:false,off:false,claiming:false,retry:0};
   function pad(n){return (n<10?'0':'')+n;}
   function hm(s){var d=new Date(s*1000);return pad(d.getHours())+':'+pad(d.getMinutes());}
-  function left(){return Math.max(0,Math.floor((CK.d.logoff*1000-(Date.now()+CK.skew))/1000));}
+  function rem(){return Math.floor((CK.d.logoff*1000-(Date.now()+CK.skew))/1000);}   // seconds to the end of the working hours; negative once they are done
+  function left(){return CK.d.logoff==null?0:Math.max(0,rem());}
+  function hms(s){return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);}
+  function isOk(d){return !d.state||d.state==='ok';}
   function paint(){
-    if(!CK.el||!CK.d)return; var s=left(), t=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60), n=CK.el.firstChild.nextSibling;
+    if(!CK.el||!CK.d)return; var d=CK.d, n=CK.el.firstChild.nextSibling, t, k;
+    if(!isOk(d)){k=d.state==='sync'?'a':'r'; t=d.state==='sync'?'Attendance sync pending':'Punch-In Not Detected';}     // no valid punch-in: no countdown is started
+    else{
+      var r=rem(), w=(Date.now()+CK.skew)/1000-d.start, th=d.th||[19800,31800];
+      t=(r<0?'+':'')+hms(Math.abs(r)); k=w>=th[1]?'g':(w>=th[0]?'a':'r');     // counts down, then up as +HH:MM:SS; red until 5:30 worked, amber until 8:50, green after
+    }
     if(n.textContent!==t)n.textContent=t;
-    if(CK.d.r&&s<=CK.d.rm*60)cards();
+    var c='ibi-clock ibi-ck-'+k; if(CK.el.className!==c)CK.el.className=c;
+    if(d.r&&left()<=d.rm*60)cards();
   }
   function stopTick(){if(CK.tick){clearInterval(CK.tick);CK.tick=null;}}
   function place(){
@@ -94,7 +105,9 @@ JS = r"""
       e.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.5"/></svg><span></span><span class="ibi-ck-l"></span>';
       CK.el=e;
     }
-    CK.el.title=(CK.d.src==='punch'?'Punched in at ':'Signed in at ')+hm(CK.d.start); CK.el.lastChild.textContent='\u00B7 logoff '+hm(CK.d.logoff);
+    var ok=isOk(CK.d);
+    CK.el.title=ok?((CK.d.src==='signin'?'Signed in at ':'Punched in at ')+hm(CK.d.start)):(CK.d.state==='sync'?'Your Punch-In has not reached HRIntel yet. The timer starts by itself as soon as it does.':'No valid biometric Punch-In was found for today. If you have punched in, the timer starts by itself after the next attendance sync.');
+    CK.el.lastChild.textContent=ok?'\u00B7 logoff '+hm(CK.d.logoff):'';
     if(CK.el.parentNode!==host||CK.el!==host.lastElementChild)host.appendChild(CK.el);
     paint(); if(!CK.tick&&!document.hidden)CK.tick=setInterval(paint,1000);
   }
@@ -159,11 +172,12 @@ JS = r"""
   function readDay(){
     if(CK.busy||CK.off||(document.hidden&&CK.d))return; CK.busy=true;
     fetch('/sso/day',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-      CK.busy=false; if(!d)return; CK.d=d; if(d.enabled)CK.skew=d.now*1000-Date.now(); place(); cards(); arm();
+      CK.busy=false; if(!d)return; CK.d=d; if(d.enabled)CK.skew=d.now*1000-Date.now(); place(); cards(); arm(); sched();
     }).catch(function(){CK.busy=false;});
   }
+  function sched(){clearTimeout(CK.poll); CK.poll=setTimeout(function(){readDay();sched();},(CK.d&&CK.d.enabled&&!isOk(CK.d)?20000:60000)+Math.floor(Math.random()*5000));}   // a missing punch-in is looked for every 20 s, so the timer starts by itself when the attendance sync brings it in
   function startClock(){
-    readDay(); CK.poll=setInterval(readDay,60000+Math.floor(Math.random()*5000));
+    readDay(); sched();
     document.addEventListener('visibilitychange',function(){if(document.hidden){stopTick();arm();}else{unarm();readDay();if(CK.d&&CK.d.enabled&&!CK.tick){paint();CK.tick=setInterval(paint,1000);}}});
   }
   // a one-page application draws or shows its header after sign-in, so the header is watched for rather than looked for once
@@ -177,22 +191,25 @@ JS = r"""
 
 
 CARDS_CSS = r"""
-.ibi-pop{position:fixed;top:66px;right:16px;z-index:2147483000;width:340px;max-width:calc(100vw - 24px);border-radius:18px;overflow:hidden;background:#fff;color:#07234a;font-family:inherit;box-shadow:0 14px 40px rgba(7,35,74,.26),0 2px 6px rgba(7,35,74,.12);animation:ibi-in .45s ease both}
+.ibi-stage{position:fixed;inset:0;z-index:2147483002;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px;box-sizing:border-box;overflow:auto;pointer-events:none}
+.ibi-stage .ibi-pop{margin:auto;flex:none}
+.ibi-pop{position:relative;z-index:1;pointer-events:auto;isolation:isolate;display:flex;flex-direction:column;box-sizing:border-box;width:340px;max-width:100%;max-height:100%;border-radius:18px;overflow:hidden;background:#fff;color:#07234a;font-family:inherit;box-shadow:0 14px 40px rgba(7,35,74,.26),0 2px 6px rgba(7,35,74,.12);animation:ibi-in .45s ease both}
 .ibi-pop.ibi-out{animation:ibi-outa .35s ease both}
-@keyframes ibi-in{from{opacity:0;transform:translateY(-14px)}
+@keyframes ibi-in{from{opacity:0;transform:translateY(12px) scale(.97)}
 to{opacity:1;transform:none}
 }
 @keyframes ibi-outa{from{opacity:1}
-to{opacity:0;transform:translateY(-10px)}
+to{opacity:0;transform:translateY(8px) scale(.98)}
 }
-.ibi-pop .art{height:92px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center}
+.ibi-pop .art{flex:none;height:92px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center}
 .ibi-pop .art::after{content:"";position:absolute;inset:0;pointer-events:none}
 .ibi-pop.tod-m .art::after{background:linear-gradient(180deg,rgba(255,196,110,.30),transparent)}
 .ibi-pop.tod-e .art::after{background:linear-gradient(180deg,rgba(20,40,110,.24),transparent)}
-.ibi-pop .mk{position:absolute;left:14px;top:10px;font-size:12px;font-weight:800;color:var(--accT);letter-spacing:-.2px;z-index:3}
+.ibi-pop .mk{position:absolute;left:12px;top:10px;font-size:12px;font-weight:800;line-height:1.3;color:var(--accT);letter-spacing:-.2px;z-index:3;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 1px 3px rgba(7,35,74,.2)}
 .ibi-pop .mk b{color:#f45e1e}
 .ibi-pop svg.ic{width:56px;height:56px;position:relative;z-index:2;color:var(--acc)}
-.ibi-pop .bd{padding:14px 18px 16px;background:linear-gradient(180deg,#fff,var(--bg0))}
+.ibi-pop .bd{min-height:0;overflow-y:auto;padding:14px 18px 16px;background:linear-gradient(180deg,#fff,var(--bg0))}
+.ibi-pop h3,.ibi-pop p{position:static;float:none;transform:none;text-align:left;text-indent:0}
 .ibi-pop .hi{font-size:12px;font-weight:700;color:var(--accT);letter-spacing:.3px;margin:0 0 2px}
 .ibi-pop h3{font-size:21px;font-weight:700;line-height:1.2;margin:0 0 8px;color:#07234a}
 .ibi-pop p{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#26354d}
@@ -259,6 +276,8 @@ var RI={book:'<path d="M4 5h7a3 3 0 013 3v11a2 2 0 00-2-2H4zM20 5h-7a3 3 0 00-3 
 function remIcon(t){return /scien|physic|nobel|astronom|invent|vaccin|dna|genetic|electric|comput|space|telephone|web|antibiotic|relativity|evolution|penicillin|telescope|wheat|polio|periodic|radio/i.test(t)?'atom':/country|freedom|constitution|martyr|republic|independence|national|shaheed|youth|diwas|maharaj/i.test(t)?'flag':'book';}
 var MQ=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'), SVGNS='http://www.w3.org/2000/svg';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function stage(){var s=document.getElementById('ibi-stage');if(!s){s=el('div','ibi-stage');s.id='ibi-stage';(window.__stage||document.body).appendChild(s);}return s;}   // the centre of the screen; the page behind stays usable
+function drop(p){var s=p.parentNode;if(s)s.removeChild(p);if(s&&s.id==='ibi-stage'&&!s.firstChild&&s.parentNode)s.parentNode.removeChild(s);}
 function css(){if(document.getElementById('ibi-cd-css'))return;var s=document.createElement('style');s.id='ibi-cd-css';s.textContent=CSSTEXT;document.head.appendChild(s);}
 function svgOf(inner,cls){var s=document.createElementNS(SVGNS,'svg');if(cls)s.setAttribute('class',cls);s.setAttribute('viewBox',cls?'0 0 64 64':'0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=inner;return s;}
 var SPK_ON='<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
@@ -274,7 +293,7 @@ document.head.appendChild(s);
 }
 function show(c,kind){if(kind==='welcome'&&need(c))load(function(X){draw(c,kind,X);});else draw(c,kind,null);}
 function draw(c,kind,X){
-css(); if(X)X.css(); var old=document.getElementById('ibi-card-'+kind); if(old&&old._end)old._end(); if(old&&old.parentNode)old.parentNode.removeChild(old);
+css(); if(X)X.css(); var old=document.getElementById('ibi-card-'+kind); if(old&&old._end)old._end(); if(old)drop(old);
 function IC(k){return ICONS[k]||(X&&X.icons[k])||'';}
 var welcome=kind==='welcome', th=ICONS[c.theme]?c.theme:'growth', look=(welcome&&c.look&&IC(c.look))?c.look:th;
 var cele=!!(X&&welcome&&c.fx&&c.tone!=='quiet'&&!(MQ&&MQ.matches)), pop=el('div','ibi-pop th-'+look+(cele?' cele':'')+(welcome?' tod-m':' tod-e')); pop.id='ibi-card-'+kind; pop.setAttribute('role','dialog'); pop.setAttribute('tabindex','-1');
@@ -291,7 +310,7 @@ var row=el('div','row'), ack=el('button','ack',welcome?'Start my day':'Acknowled
 var H=null, tmo=[], closed=false;
 function end(){closed=true;if(H)H.end();tmo.forEach(clearTimeout);}
 pop._end=end;
-function close(){if(closed)return;end();pop.className+=' ibi-out'; setTimeout(function(){if(pop.parentNode)pop.parentNode.removeChild(pop);},380);}
+function close(){if(closed)return;end();pop.className+=' ibi-out'; setTimeout(function(){drop(pop);},380);}
 ack.addEventListener('click',close);
 if(!welcome){var off=el('button','off','Log Off'); off.type='button'; off.addEventListener('click',function(){location.href='/sso/logout';}); row.appendChild(off);}   // never automatic: only this button logs off
 bd.appendChild(row);
@@ -300,7 +319,7 @@ ql.addEventListener('click',function(){ql.disabled=true;fetch('/sso/day/quiet',{
 bd.appendChild(ql);}
 pop.appendChild(art); pop.appendChild(bd);
 var cd=null; if(welcome){cd=el('div','cd'); pop.appendChild(cd);}
-(window.__stage||document.body).appendChild(pop);
+stage().appendChild(pop);
 pop.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 if(welcome){                               // the welcome tidies itself away when the thin line runs out (hover or keyboard focus pauses it); the reminder stays until it is answered
 cd.addEventListener('animationend',close);
@@ -328,6 +347,8 @@ CARDS_FX_CSS = r"""
 .ibi-pop .rib{position:absolute;right:-30px;top:12px;width:120px;text-align:center;transform:rotate(38deg);z-index:4;font-size:10px;font-weight:800;letter-spacing:.8px;color:#5a3a00;padding:3px 0;background:linear-gradient(90deg,#e7b43c,#fff0a8,#e7b43c);overflow:hidden}
 .ibi-pop .spk{position:absolute;right:10px;bottom:8px;z-index:5;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--accT);cursor:pointer;display:grid;place-items:center;padding:0}
 .ibi-pop .spk svg{width:17px;height:17px}
+.ibi-pop .mot{position:absolute;inset:0;z-index:0;opacity:.45;pointer-events:none}
+.ibi-pop .mono{position:absolute;left:14px;bottom:8px;z-index:2;font-size:15px;font-weight:800;letter-spacing:.5px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(7,35,74,.45);pointer-events:none}
 .ibi-pop .hint{margin:-6px 0 8px;font-size:11.5px;color:var(--accT);text-align:center;font-weight:600}
 .ibi-fxl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483001}
 .ibi-fxl i{position:absolute;display:block;will-change:transform,opacity}

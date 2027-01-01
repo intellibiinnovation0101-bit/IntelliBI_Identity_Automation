@@ -191,6 +191,8 @@ def test_claim_card_survives_a_failure_and_still_hands_out_the_card(world, monke
 
 def test_claim_welcome_then_reminder_end_to_end(world):
     svc, clock, s, tmp = world
+    from world import punch
+    punch(svc, "IBI-0002")                                 # the logoff reminder needs a punch-in to count from
     _t, sid = svc.new_session("IBI-0002")
     w = svc.claim_card("sales", SECRETS["sales"], sid, "welcome")["card"]
     assert w["theme"] == "birthday" and w["hi"].startswith("Good") and "wish" not in w
